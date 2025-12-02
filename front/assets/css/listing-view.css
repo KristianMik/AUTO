@@ -1,0 +1,193 @@
+.view-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.gallery { display:grid; grid-template-columns: 1fr; gap:10px; }
+.gallery .hero { width:100%; aspect-ratio: 16/9; object-fit:cover; border-radius:12px; background:#111; }
+.thumbs { display:flex; gap:8px; overflow:auto; padding-bottom:2px; }
+.thumbs img { width:110px; height:74px; object-fit:cover; border-radius:8px; opacity:.8; cursor:pointer; }
+.thumbs img.active { outline:2px solid var(--primary,#0af); opacity:1; }
+.kv { display:grid; grid-template-columns: max-content 1fr; gap:6px 12px; }
+.divider { border-top:1px solid rgba(255,255,255,.08); margin:14px 0; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); }
+.seller { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+@media (min-width: 960px){
+  .layout { display:grid; grid-template-columns: 2fr 1fr; gap:16px; }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* Більше повітря в картках справа */
+.layout > div:last-child .card{
+  padding:16px 20px;          /* було менше – тепер з усіх боків є запас */
+}
+
+/* Сітка характеристик: більші проміжки між колонками та рядками */
+.layout > div:last-child .card .kv{
+  column-gap:18px;
+  row-gap:6px;
+}
+
+/* Щоб рядки не злипались один з одним */
+.layout > div:last-child .card .kv > div{
+  padding:2px 0;
+}
+
+/* Контакти продавця – трохи більше проміжку між двома колонками */
+.seller{
+  column-gap:20px;
+  row-gap:10px;
+}
+
+/* Більше повітря у всіх картках сторінки оголошення */
+.section .card{
+  padding:18px 22px;
+}
+
+/* Для галереї – трохи менше падінгів, щоб фото не стискалось */
+.section .card.gallery{
+  padding:12px 14px;
+}
+
+/* Сітка характеристик – комфортні відступи між колонками і рядками */
+.section .card .kv{
+  column-gap:20px;
+  row-gap:6px;
+}
+
+.section .card .kv > div{
+  padding:2px 0;
+}
+
+/* Заголовок з діями */
+.view-head{
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.view-head .head-actions{ display:flex; gap:8px; align-items:center; }
+
+/* ПОМІТНА “піґулка” для збереження */
+.btn.save-cta{
+  background:#0ea5e9;
+  border-color:#0ea5e9;
+  color:#fff;
+  font-weight:700;
+  padding:10px 14px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 6px 20px rgba(14,165,233,.35);
+  transition:transform .05s ease, filter .15s ease, box-shadow .15s ease;
+}
+.btn.save-cta .star{ font-size:18px; line-height:1; }
+.btn.save-cta:hover{ filter:brightness(1.06); }
+.btn.save-cta:active{ transform:translateY(1px) scale(0.98); }
+
+/* Активний стан — золотий */
+#saveBtn[aria-pressed="true"]{
+  background:#f59e0b;
+  border-color:#f59e0b;
+  color:#111827;
+  box-shadow:0 6px 20px rgba(245,158,11,.35);
+}
+
+/* Мʼякий пульс після кліку */
+.btn.save-cta.pulse{ animation:pulseGlow .5s ease; }
+@keyframes pulseGlow{
+  0%{ transform:scale(1); box-shadow:0 6px 20px rgba(14,165,233,.35); }
+  50%{ transform:scale(1.06); box-shadow:0 10px 26px rgba(14,165,233,.5); }
+  100%{ transform:scale(1); box-shadow:0 6px 20px rgba(14,165,233,.35); }
+}
+
+/* Адаптив: на вузьких екранах кнопка розтягується */
+@media (max-width: 600px){
+  .view-head .head-actions{ width:100%; justify-content:space-between; }
+  #saveBtn.save-cta{ flex:1; justify-content:center; }
+}
+
+/* Заголовок з діями */
+.view-head{
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.view-head .head-actions{ display:flex; gap:8px; align-items:center; }
+
+/* БАЗОВИЙ колір зірки залежно від теми */
+:root{ --star-off-color: #ffffff; }              /* dark за замовчуванням */
+body[data-theme="light"]{ --star-off-color:#111827; } /* light */
+
+/* ПОМІТНА “піґулка” для збереження */
+.btn.save-cta{
+  background:#0ea5e9;
+  border-color:#0ea5e9;
+  color:#fff;
+  font-weight:700;
+  padding:10px 14px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 6px 20px rgba(14,165,233,.35);
+  transition:transform .05s ease, filter .15s ease, box-shadow .15s ease;
+  line-height:1.1;
+}
+
+/* Зірка — більша і чітка */
+.btn.save-cta .star{
+  font-size:22px;         /* більше, щоб краще балансувала з текстом */
+  line-height:1;
+  color: var(--star-off-color);
+  transform: translateY(1px); /* легке вирівнювання по оптичній осі */
+}
+
+.btn.save-cta:hover{ filter:brightness(1.06); }
+.btn.save-cta:active{ transform:translateY(1px) scale(0.98); }
+
+/* Активний стан: золота зірка + тепле тло */
+#saveBtn[aria-pressed="true"]{
+  background:#f59e0b;     /* amber-500 */
+  border-color:#f59e0b;
+  color:#111827;          /* темний текст на теплому фоні */
+  box-shadow:0 6px 20px rgba(245,158,11,.35);
+}
+#saveBtn[aria-pressed="true"] .star{
+  color:#fbbf24;          /* amber-400 для зірки */
+  text-shadow:0 0 6px rgba(251,191,36,.55);
+}
+
+/* Мʼякий пульс після кліку */
+.btn.save-cta.pulse{ animation:pulseGlow .5s ease; }
+@keyframes pulseGlow{
+  0%{ transform:scale(1); box-shadow:0 6px 20px rgba(14,165,233,.35); }
+  50%{ transform:scale(1.06); box-shadow:0 10px 26px rgba(14,165,233,.5); }
+  100%{ transform:scale(1); box-shadow:0 6px 20px rgba(14,165,233,.35); }
+}
+
+/* Адаптив: на вузьких екранах кнопка розтягується */
+@media (max-width: 600px){
+  .view-head .head-actions{ width:100%; justify-content:space-between; }
+  #saveBtn.save-cta{ flex:1; justify-content:center; }
+}
+
+/* 🔹 Відступ між хедером і контентом (як на інших сторінках) */
+main.container > .section{
+  margin-top:24px; /* можеш змінити на 20/32 за бажанням */
+}
+
+/* 🔹 Трохи відступу між заголовком оголошення і контентом */
+.section .view-head{
+  margin-bottom:16px;
+}
+
+/* 🔹 Вертикальні відступи між картками в лівій колонці */
+.layout > div:first-child > .card{
+  margin-top:16px;
+}
+.layout > div:first-child > .card:first-of-type{
+  margin-top:0; /* галерея притиснута до верху, а далі йде відступ */
+}
+
+/* 🔹 Вертикальні відступи між картками в правій колонці */
+.layout > div:last-child > .card{
+  margin-top:16px;
+}
+.layout > div:last-child > .card:first-of-type{
+  margin-top:0;
+}

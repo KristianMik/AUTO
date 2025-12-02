@@ -1,0 +1,4 @@
+/* У світлій темі в hero кнопка "Знайти авто" з білим текстом */
+html[data-theme="light"] .hero .btn.primary{
+  color:#ffffff !important;
+}

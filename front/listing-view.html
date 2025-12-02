@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Оголошення – AutoMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+  <link rel="stylesheet" href="assets/css/listing-view.css"/>
+  <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="brand"><span class="logo"></span> AutoMind</div>
+    <nav class="links">
+      <a href="index.html">Головна</a>
+      <a href="listing.html" class="active">Оголошення</a>
+      <a href="search.html">Пошук</a>
+      <a href="analytics.html">Аналітика</a>
+      <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+      <a class="btn" href="login.html">Увійти</a>
+      <a class="btn primary" href="register.html">Реєстрація</a>
+    </nav>
+    <button id="themeToggle" class="btn ghost" type="button" aria-label="Перемкнути тему">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="section">
+    <div class="view-head">
+      <h2 id="title">Оголошення</h2>
+      <div class="head-actions">
+        <!-- ПОМІТНА КНОПКА ЗБЕРЕЖЕННЯ -->
+        <button id="saveBtn" class="btn save-cta" type="button" aria-pressed="false" aria-label="Додати в збережені">
+          <span class="star">☆</span> Додати в збережені
+        </button>
+        <a class="btn" href="listing.html">← До списку</a>
+      </div>
+    </div>
+
+    <div id="msg" class="note" style="display:none"></div>
+
+    <div class="layout" id="view" style="display:none">
+      <!-- Ліва колонка -->
+      <div>
+        <div class="gallery card">
+          <img id="hero" class="hero" src="https://placehold.co/1200x675?text=No+photo" alt="">
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="card">
+          <h3>Характеристики</h3>
+          <div class="kv" id="specs"></div>
+        </div>
+
+        <div class="card" id="descWrap" style="display:none">
+          <h3>Опис</h3>
+          <p id="description" class="muted"></p>
+        </div>
+      </div>
+
+      <!-- Права колонка -->
+      <div>
+        <div class="card">
+          <div class="badges" id="topBadges"></div>
+          <div class="divider"></div>
+          <div class="kv">
+            <div class="muted">Ціна</div><div id="price" class="badge good" style="width:max-content">$ —</div>
+            <div class="muted">Місто</div><div id="city">—</div>
+            <div class="muted">Пробіг</div><div id="mileage">—</div>
+            <div class="muted">Кузов / Паливо</div><div id="bfuel">—</div>
+            <div class="muted">Привід / КПП</div><div id="dtr">—</div>
+          </div>
+        </div>
+
+        <div class="card" id="featuresWrap" style="display:none">
+          <h3>Опції</h3>
+          <div class="chips" id="features"></div>
+        </div>
+
+        <div class="card seller">
+          <div>
+            <h3>Контакти продавця</h3>
+            <div class="kv">
+              <div class="muted">Тип</div><div id="sellerType">—</div>
+              <div class="muted">Телефон</div><div id="contactPhone">—</div>
+              <div class="muted">Email</div><div id="contactEmail">—</div>
+              <div class="muted">Месенджери</div><div id="messengers">—</div>
+              <div class="muted">Зручний час</div><div id="contactHours">—</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+            <a id="btnCall" class="btn primary" href="#">Подзвонити</a>
+            <a id="btnTg" class="btn" href="#" target="_blank" rel="noopener" style="display:none">Написати в Telegram</a>
+            <a id="btnViber" class="btn" href="#" target="_blank" rel="noopener" style="display:none">Написати у Viber</a>
+            <a id="btnWa" class="btn" href="#" target="_blank" rel="noopener" style="display:none">Написати у WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/listing-view.js?v=3"></script>
+<script type="module" src="assets/js/auth.js"></script>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

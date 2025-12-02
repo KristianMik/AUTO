@@ -1,0 +1,125 @@
+/* Світла тема — окремий файл, який просто перевизначає змінні та кілька фонів */
+
+:root{
+  color-scheme: light;
+
+  --bg:#F3F4F6;
+  --bg-2:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel-2:#F1F5F9;
+  --text:#020617;
+  --muted:#64748B;
+  --primary:#0EA5E9;
+  --primary-2:#0284C7;
+  --border:#CBD5E1;
+  --line:#CBD5E1;
+  --good:#16A34A;
+  --warn:#EA580C;
+  --bad:#DC2626;
+  --info:#2563EB;
+}
+
+/* Світлий фон для хедера, hero і футера */
+
+.header{
+  background:rgba(255,255,255,.9);
+}
+
+.hero{
+  background:radial-gradient(1200px 600px at 80% -10%, rgba(14,165,233,.18), #e5f4ff 70%);
+}
+
+/* Кнопка "Знайти авто" в hero — білий текст у світлій темі */
+.hero .btn.primary{
+  color:#ffffff;
+}
+
+.footer{
+  background:#E5E7EB;
+}
+
+/* Текст у футері */
+.footer small{
+  color:var(--muted);
+}
+
+.footer a{
+  color:var(--primary);
+}
+
+.footer a:hover{
+  color:#0284C7;
+}
+
+/* Чіпи на світлому — темніший текст */
+.chip{
+  color:#0f172a;
+}
+
+/* ===== СПИСОК ОГОЛОШЕНЬ – ДОДАТКОВО ============================= */
+
+/* Весь текст в картках оголошень робимо темним */
+.card,
+.card *{
+  color:#020617;
+}
+
+/* muted в описі – трохи світліший */
+.card .muted{
+  color:#4b5563;
+}
+
+/* Бейджі під світлу тему */
+.badge{
+  background:#E5E7EB;
+  border-color:#CBD5E1;
+  color:#020617;
+}
+
+.badge.good{
+  background:#DCFCE7;
+  color:#166534;
+}
+
+.badge.warn{
+  background:#FFEDD5;
+  color:#9A3412;
+}
+
+.badge.info{
+  background:#DBEAFE;
+  color:#1D4ED8;
+}
+
+/* Пагінація */
+.pagination{
+  color:#020617;
+}
+
+.page-btn{
+  padding:6px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  color:var(--text);
+  cursor:pointer;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.page-btn[disabled]{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.page-btn.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#001018;
+  cursor:default;
+}
+
+.page-ellipsis{
+  padding:6px 8px;
+  opacity:.7;
+}
+

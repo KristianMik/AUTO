@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Кабінет – AutoMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+    <link rel="stylesheet" href="assets/css/profile.css"/>
+  <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="brand"><span class="logo"></span> AutoMind</div>
+    <nav class="links">
+      <a href="index.html">Головна</a>
+      <a href="listing.html">Оголошення</a>
+      <a href="search.html">Пошук</a>
+      <a href="analytics.html">Аналітика</a>
+      <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+      <a class="btn" href="login.html">Увійти</a>
+      <a class="btn primary" href="register.html">Реєстрація</a>
+    </nav>
+    <button id="themeToggle" class="btn ghost" type="button" aria-label="Перемкнути тему">🌙</button>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="cab-layout section">
+      <aside class="cab-sidebar">
+        <div class="greet">
+          <h2>Привіт, <span id="uName">користувач</span>!</h2>
+          <p class="muted">Email: <span id="uEmail"></span></p>
+        </div>
+
+        <nav class="menu" id="sideMenu" aria-label="Меню кабінету">
+          <button class="menu-item active" data-tab="profile">Профіль</button>
+          <button class="menu-item" data-tab="mylistings">Мої оголошення</button>
+          <button class="menu-item" data-tab="saved">Збережені</button>
+          
+        </nav>
+      </aside>
+
+      <section class="cab-content">
+        <section id="profileView">
+          <h3>Профіль</h3>
+          <div class="kv">
+            <div>Імʼя</div><div id="vName">—</div>
+            <div>Email</div><div id="vEmail">—</div>
+            <div>Місто</div><div id="vCity">—</div>
+            <div>Телефон</div><div id="vPhone">—</div>
+            <div>Побажання</div><div id="vPref">—</div>
+          </div>
+          <div class="mt-3"><button class="btn" id="editBtn">Змінити</button></div>
+        </section>
+
+        <section class="form-card mt-4" id="profileEdit" style="display:none">
+          <h3>Редагувати профіль</h3>
+          <form id="profileForm">
+            <div class="form-row"><label for="city">Місто</label><input class="input" id="city" name="city" placeholder="Київ"></div>
+            <div class="form-row"><label for="phone">Телефон</label><input class="input" id="phone" name="phone" placeholder="+380 ..."></div>
+            <div class="form-row"><label for="pref">Побажання</label><input class="input" id="pref" name="pref" placeholder="Напр.: седан, автомат, дизель"></div>
+            <button class="btn primary" type="submit">Зберегти</button>
+            <button class="btn" type="button" id="cancelEditBtn" style="margin-left:8px">Скасувати</button>
+            <div class="note" id="savedMsg" style="display:none; margin-top:8px">Збережено ✔</div>
+          </form>
+        </section>
+
+<section class="mt-4" id="myListings" style="display:none">
+  <div class="toolbar" id="myToolbar">
+    <h3>Мої оголошення</h3>
+    <p class="muted small" id="myListingsHint">
+      Тут зібрані всі авто, які ви продаєте через AutoMind.
+      Створюйте нові оголошення та керуйте вже існуючими в одному місці.
+    </p>
+    <a class="btn primary" href="add-listing.html">+ Додати оголошення</a>
+  </div>
+
+  <div id="myList" class="list-grid"></div>
+  <nav id="myPager" class="pagination" aria-label="Навігація сторінками"></nav>
+
+  <div id="myEmpty" class="empty-state" style="display:none">
+    <h4>У вас ще немає оголошень</h4>
+    <p class="muted">
+      Зараз у вас немає жодного активного оголошення.
+    </p>
+    <a class="btn primary mt-3" href="add-listing.html">+ Додати оголошення</a>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+        <section class="mt-4" id="savedListings" style="display:none">
+          <div class="toolbar">
+            <h3>Збережені</h3>
+            <button id="clearSavedBtn" class="btn">Очистити список</button>
+          </div>
+          <div id="savedList" class="list-grid"></div>
+          <div id="savedEmpty" class="muted" style="display:none">Поки що немає збережених оголошень.</div>
+        </section>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/auth.js"></script>
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/cabinet.js?v=3"></script>
+<script type="module" src="assets/js/saved.js"></script>
+</body>
+</html>

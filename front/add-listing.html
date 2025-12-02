@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Додати оголошення – AutoMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+    <link rel="stylesheet" href="assets/css/add-listing.css"/>
+      <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="brand"><span class="logo"></span> AutoMind</div>
+    <nav class="links">
+      <a href="index.html">Головна</a>
+      <a href="listing.html">Оголошення</a>
+      <a href="search.html">Пошук</a>
+      <a href="analytics.html">Аналітика</a>
+      <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+      <a class="btn" href="login.html">Увійти</a>
+      <a class="btn primary" href="register.html">Реєстрація</a>
+    </nav>
+ 
+
+  <!-- Кнопка теми ВЖЕ НЕ в <nav>, а окремо, справа -->
+    <button id="themeToggle"
+            class="btn ghost"
+            type="button"
+            aria-label="Перемкнути тему">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="section">
+    <h2>Додати оголошення</h2>
+
+    <form id="listingForm" class="grid" style="gap:12px" enctype="multipart/form-data">
+      <!-- База -->
+      <input class="input" name="title" placeholder="Заголовок (напр. Corolla 1.6 AT)" required>
+
+      <div class="grid-2">
+        <input class="input" name="make"  placeholder="Марка">
+        <input class="input" name="model" placeholder="Модель">
+      </div>
+
+      <div class="grid-3">
+        <input class="input" name="year" type="number" placeholder="Рік" required>
+        <input class="input" name="mileage_km" type="number" placeholder="Пробіг, км">
+        <input class="input" name="price_usd" type="number" placeholder="Ціна, $" required>
+      </div>
+
+      <!-- Тип/паливо/привід/КПП -->
+      <div class="grid-4">
+        <select class="input" name="body">
+          <option value="">Кузов</option>
+          <option>sedan</option><option>hatchback</option><option>wagon</option>
+          <option>suv</option><option>coupe</option><option>minivan</option><option>pickup</option>
+        </select>
+        <select class="input" name="fuel">
+          <option value="">Пальне</option>
+          <option>бензин</option><option>дизель</option><option>гібрид</option><option>електро</option><option>газ/бензин</option>
+        </select>
+        <select class="input" name="drive">
+          <option value="">Привід</option>
+          <option>FWD</option><option>RWD</option><option>AWD</option><option>4x4</option>
+        </select>
+        <select class="input" name="transmission">
+          <option value="">КПП</option>
+          <option>MT</option><option>AT</option><option>CVT</option><option>DCT</option>
+        </select>
+      </div>
+
+      <!-- Локація -->
+      <div class="grid-3">
+        <select class="input" id="region" name="region">
+          <option value="">Область</option>
+        </select>
+        <select class="input" id="city" name="city">
+          <option value="">Місто</option>
+        </select>
+        <input class="input" name="district" placeholder="Район/масив (необов'язково)">
+      </div>
+
+      <textarea class="input" name="description" placeholder="Опис" rows="5"></textarea>
+
+      <!-- Фото -->
+      <div class="uploader">
+        <div id="dropzone" class="dropzone">
+          <div class="row-between">
+            <strong>Фото</strong>
+            <small id="imgCount" class="muted">(0/10)</small>
+          </div>
+          <p class="muted" style="margin:8px 0 12px">Перетягніть сюди або натисніть кнопку</p>
+          <label for="imagesInput" id="pickBtn" class="btn">Обрати файли</label>
+          <input id="imagesInput" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden">
+          <small class="muted" style="display:block;margin-top:8px">JPG/PNG/WebP, до 6 МБ кожне, максимум 10 фото</small>
+        </div>
+        <div id="previews" class="thumbs"></div>
+        <div id="imgErr" class="note warn" style="display:none;margin-top:8px"></div>
+      </div>
+
+      <!-- Технічні -->
+      <details class="section-subtle">
+        <summary><strong>Технічні характеристики</strong></summary>
+        <div class="grid-3" style="margin-top:10px">
+          <input class="input" name="vin" placeholder="VIN (17 символів)" pattern="[A-HJ-NPR-Z0-9]{17}">
+          <label class="check"><input type="checkbox" name="vin_public" value="1" checked><span>Показувати VIN</span></label>
+          <select class="input" name="euro_class">
+            <option value="">Екостандарт</option>
+            <option>Euro 2</option><option>Euro 3</option><option>Euro 4</option><option>Euro 5</option><option>Euro 6</option><option>Euro 6d</option>
+          </select>
+
+          <input class="input" name="engine_capacity_cc" type="number" placeholder="Об'єм, см³">
+          <input class="input" name="engine_power_hp" type="number" placeholder="Потужність, к.с.">
+          <input class="input" name="engine_power_kw" type="number" placeholder="Потужність, кВт">
+
+          <input class="input" name="consumption_city" type="number" step="0.1" placeholder="Витрата місто, л/100км">
+          <input class="input" name="consumption_highway" type="number" step="0.1" placeholder="Витрата траса, л/100км">
+          <input class="input" name="consumption_mixed" type="number" step="0.1" placeholder="Витрата зміш., л/100км">
+
+          <input class="input" name="wheel_size" placeholder="Диски (напр. R18)">
+          <select class="input" name="tire_season">
+            <option value="">Сезон гуми</option>
+            <option value="summer">Літня</option><option value="winter">Зимова</option><option value="allseason">Всесезон</option>
+          </select>
+          <div class="grid-2">
+            <input class="input" name="tire_year" type="number" placeholder="Рік гуми">
+            <select class="input" name="tire_condition">
+              <option value="">Стан гуми</option>
+              <option value="new">Нова</option><option value="good">Добра</option><option value="used">Вживана</option>
+            </select>
+          </div>
+
+          <input class="input" name="color_ext" placeholder="Колір кузова">
+          <input class="input" name="color_int" placeholder="Колір салону">
+          <input class="input" name="seats" type="number" placeholder="Місць">
+          <input class="input" name="doors" type="number" placeholder="Дверей">
+        </div>
+      </details>
+
+      <!-- Документи -->
+      <details class="section-subtle">
+        <summary><strong>Документи та історія</strong></summary>
+        <div class="grid-3" style="margin-top:10px">
+          <label class="check"><input type="checkbox" name="customs_cleared" value="1" checked><span>Розмитнено</span></label>
+          <label class="check"><input type="checkbox" name="first_reg_ua" value="1"><span>Перша реєстрація в Україні</span></label>
+          <input class="input" name="inspection_valid" type="date" placeholder="ТО дійсний до">
+
+          <input class="input" name="insurance_valid" type="date" placeholder="Страховка дійсна до">
+          <input class="input" name="owners_count" type="number" min="0" placeholder="Кількість власників">
+          <input class="input" name="keys_count" type="number" min="0" placeholder="Ключі, шт">
+
+          <label class="check"><input type="checkbox" name="service_book" value="1"><span>Є сервісна книжка</span></label>
+      <textarea class="input no-resize" name="service_history" rows="3" placeholder="Сервісна історія"></textarea>
+<textarea class="input no-resize" name="accident_notes" rows="3" placeholder="ДТП/ремонти/фарбування"></textarea>
+        </div>
+      </details>
+
+      <!-- Опції -->
+      <details class="section-subtle">
+        <summary><strong>Опції та безпека</strong></summary>
+        <div class="checklist" style="margin-top:10px">
+          <label class="check"><input type="checkbox" name="features[]" value="climate_2zone"><span>2-зонний клімат</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="seat_heat_front"><span>Підігрів передніх сидінь</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="steering_heat"><span>Підігрів керма</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="keyless"><span>Безключовий доступ</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="remote_start"><span>Дистанційний запуск</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="adaptive_cruise"><span>Адаптивний круїз</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="carplay"><span>Apple CarPlay</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="android_auto"><span>Android Auto</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="wireless_charge"><span>Бездротова зарядка</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="premium_audio"><span>Преміум аудіо</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="led_headlights"><span>LED фари</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="camera_360"><span>Камера 360°</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="rear_camera"><span>Задня камера</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="parking_sensors_front"><span>Парктроніки перед</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="parking_sensors_rear"><span>Парктроніки зад</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="lane_assist"><span>Утримання смуги</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="blind_spot"><span>Сліпі зони</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="aeb"><span>Екстрене гальмування</span></label>
+          <label class="check"><input type="checkbox" name="features[]" value="isofix"><span>ISOFIX</span></label>
+        </div>
+      </details>
+
+      <!-- Контакти -->
+      <details class="section-subtle">
+        <summary><strong>Контакти та умови продажу</strong></summary>
+        <div class="grid-3" style="margin-top:10px">
+          <select class="input" name="seller_type">
+            <option value="">Тип продавця</option>
+            <option value="private">Приватна особа</option>
+            <option value="dealer">Дилер/салон</option>
+            <option value="broker">Посередник</option>
+          </select>
+          <input class="input" name="contact_phone" placeholder="+380…">
+          <input class="input" name="contact_email" placeholder="email">
+
+          <input class="input" name="contact_telegram" placeholder="@telegram">
+          <input class="input" name="contact_viber" placeholder="Viber">
+          <input class="input" name="contact_whatsapp" placeholder="WhatsApp">
+
+          <input class="input" name="contact_hours" placeholder="Зручний час (10:00–19:00)">
+
+          <label class="check"><input type="checkbox" name="price_negotiable" value="1"><span>Торг</span></label>
+          <label class="check"><input type="checkbox" name="trade_in_possible" value="1"><span>Обмін</span></label>
+          <label class="check"><input type="checkbox" name="financing_possible" value="1"><span>Кредит/лізинг</span></label>
+        </div>
+      </details>
+
+      <div>
+        <button class="btn primary" type="submit">Зберегти</button>
+        <span id="msg" class="note" style="display:none;margin-left:10px"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+
+<script src="assets/js/app.js" type="module"></script>
+<script src="assets/js/auth.js" type="module"></script>
+<script src="assets/js/add-listing.js?v=50"></script>
+<script src="assets/js/theme.js"></script>
+
+<!-- Лайтбокс -->
+<div id="imgViewer" class="lightbox" hidden>
+  <button type="button" class="lb-btn lb-close" aria-label="Закрити">&times;</button>
+  <button type="button" class="lb-btn lb-prev"  aria-label="Попереднє">&#10094;</button>
+  <img id="imgViewerImg" alt="">
+  <button type="button" class="lb-btn lb-next"  aria-label="Наступне">&#10095;</button>
+  <div id="imgViewerCap" class="lb-cap"></div>
+</div>
+</body>
+</html>

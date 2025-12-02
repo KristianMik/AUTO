@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Увійти – AutoMind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+     <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+</head>
+<body>
+<header class="header">
+<div class="container nav">
+<div class="brand"><span class="logo"></span> AutoMind</div>
+  <nav class="links">
+  <a href="index.html">Головна</a>
+        <a href="listing.html">Оголошення</a>
+  <a href="search.html">Пошук</a>
+  <a href="analytics.html">Аналітика</a>
+
+  <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+  <a class="btn" href="login.html">Увійти</a>
+  <a class="btn primary" href="register.html">Реєстрація</a>
+</nav>
+  <button id="themeToggle"
+            class="btn ghost"
+            type="button"
+            aria-label="Перемкнути тему">🌙</button>
+  </div>
+
+</header>
+<main>
+<div class="container">
+<div class="form-card">
+<h2>Вхід</h2>
+<form id="loginForm">
+<div class="form-row">
+<label for="email">Email</label>
+<input class="input" type="email" id="email" name="email" placeholder="you@example.com" required>
+<div class="error" id="emailErr"></div>
+</div>
+<div class="form-row">
+<label for="password">Пароль</label>
+<input class="input" type="password" id="password" name="password" placeholder="••••••••" required>
+<div class="error" id="passwordErr"></div>
+</div>
+<button class="btn primary" type="submit">Увійти</button>
+<p class="note">Немає акаунта? <a href="register.html">Зареєструватися</a></p>
+</form>
+</div>
+</div>
+</main>
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/auth.js"></script>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

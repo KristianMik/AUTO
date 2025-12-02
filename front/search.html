@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Пошук авто – AutoMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+  <link rel="stylesheet" href="assets/css/search.css"/>
+  <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="brand"><span class="logo"></span> AutoMind</div>
+    <nav class="links">
+      <a href="index.html">Головна</a>
+      <a href="listing.html">Оголошення</a>
+      <a href="search.html" class="active">Пошук</a>
+      <a href="analytics.html">Аналітика</a>
+      <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+      <a class="btn" href="login.html">Увійти</a>
+      <a class="btn primary" href="register.html">Реєстрація</a>
+    </nav>
+    <button id="themeToggle" class="btn ghost" type="button" aria-label="Перемкнути тему">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="section">
+    <h2>Пошук авто</h2>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <form id="filtersForm" class="filters card">
+          <div class="group"><input class="input" name="q" placeholder="Пошук (марка/модель/місто)"></div>
+
+          <div class="group grid2">
+            <input class="input" name="make"  placeholder="Марка">
+            <input class="input" name="model" placeholder="Модель">
+          </div>
+
+          <div class="group grid2">
+            <select class="input" name="body">
+              <option value="">Кузов</option>
+              <option>sedan</option><option>hatchback</option><option>wagon</option>
+              <option>suv</option><option>coupe</option><option>minivan</option><option>pickup</option>
+            </select>
+            <select class="input" name="fuel">
+              <option value="">Пальне</option>
+              <option>бензин</option><option>дизель</option><option>гібрид</option><option>електро</option><option>газ/бензин</option>
+            </select>
+          </div>
+
+          <div class="group grid2">
+            <select class="input" name="drive">
+              <option value="">Привід</option>
+              <option>FWD</option><option>RWD</option><option>AWD</option><option>4x4</option>
+            </select>
+            <select class="input" name="transmission">
+              <option value="">КПП</option>
+              <option>MT</option><option>AT</option><option>CVT</option><option>DCT</option>
+            </select>
+          </div>
+
+          <div class="group grid2">
+            <input class="input" type="number" name="year_min" placeholder="Рік від">
+            <input class="input" type="number" name="year_max" placeholder="до">
+          </div>
+
+          <div class="group grid2">
+            <input class="input" type="number" name="price_min" placeholder="Ціна від">
+            <input class="input" type="number" name="price_max" placeholder="до">
+          </div>
+
+          <div class="group grid2">
+            <input class="input" type="number" name="mileage_min" placeholder="Пробіг від">
+            <input class="input" type="number" name="mileage_max" placeholder="до">
+          </div>
+
+          <div class="group grid2">
+            <input class="input" name="region" placeholder="Область">
+            <input class="input" name="city" placeholder="Місто">
+          </div>
+
+          <div class="row">
+            <button class="btn primary" type="submit">Застосувати</button>
+            <button id="resetBtn" class="btn" type="button">Скинути</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="content">
+        <div class="toolbar">
+          <div id="summary" class="muted">Завантаження…</div>
+          <div class="row" style="gap:8px">
+            <div class="chips" id="activeChips"></div>
+            <select id="sort" class="input" style="min-width:180px">
+              <option value="new">Нові спочатку</option>
+              <option value="price_asc">Ціна: зростання</option>
+              <option value="price_desc">Ціна: спадання</option>
+              <option value="year_desc">Рік: новіші</option>
+              <option value="year_asc">Рік: старіші</option>
+              <option value="mileage_asc">Пробіг: менший</option>
+              <option value="mileage_desc">Пробіг: більший</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="list"></div>
+        <nav id="pager" class="pagination" aria-label="Навігація сторінками"></nav>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/auth.js"></script>
+<script type="module" src="assets/js/search.js?v=8"></script>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Аналітика – AutoMind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>#map{height:360px;border-radius:14px;border:1px solid var(--border);overflow:hidden}</style>
+</head>
+<body>
+<header class="header">
+<div class="container nav">
+<div class="brand"><span class="logo"></span> AutoMind</div>
+  <nav class="links">
+  <a href="index.html">Головна</a>
+        <a href="listing.html">Оголошення</a>
+  <a href="search.html">Пошук</a>
+  <a href="analytics.html">Аналітика</a>
+
+  <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+  <a class="btn" href="login.html">Увійти</a>
+  <a class="btn primary" href="register.html">Реєстрація</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="container mt-4">
+<div class="section">
+<h2>Середні ціни за моделями</h2>
+<canvas id="avgChart" height="120"></canvas>
+</div>
+<div class="section mt-4">
+<h2>Карта оголошень (демо)</h2>
+<div id="map"></div>
+</div>
+</div>
+</main>
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/data.js"></script>
+<script type="module" src="assets/js/analytics.js"></script>
+</body>
+</html>

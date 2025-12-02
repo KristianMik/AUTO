@@ -1,0 +1,56 @@
+:root{
+  --panel:#0f172a; --line:#1f2937; --text:#e2e8f0; --muted:#94a3b8; --primary:#0ea5e9;
+}
+.visually-hidden{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+.row-between{display:flex;justify-content:space-between;align-items:center}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width: 900px){ .grid-4{grid-template-columns:repeat(2,1fr)} .grid-3{grid-template-columns:repeat(2,1fr)} }
+@media (max-width: 640px){ .grid-4,.grid-3,.grid-2{grid-template-columns:1fr} }
+
+/* узгоджуємо <details> з базовими інпутами */
+.section-subtle{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)}
+.section-subtle summary{cursor:pointer;list-style:none;color:var(--text)}
+.section-subtle summary::-webkit-details-marker{display:none}
+.section-subtle summary::before{content:"▸ ";color:var(--muted)}
+.section-subtle[open] summary::before{content:"▾ "}
+.section-subtle .input{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.section-subtle .input::placeholder{color:var(--muted)}
+
+/* “чіпи”-чекбокси */
+.checklist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width: 900px){ .checklist{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width: 640px){ .checklist{grid-template-columns:1fr} }
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);user-select:none}
+.check input[type="checkbox"]{appearance:none;width:18px;height:18px;border-radius:6px;border:1.5px solid #334155;background:#0b1220;display:inline-grid;place-items:center;transition:.15s}
+.check input[type="checkbox"]::after{content:"";width:12px;height:12px;transform:scale(0);transition:transform .12s ease-out;background:#fff;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/contain no-repeat}
+.check input[type="checkbox"]:checked{background:var(--primary);border-color:var(--primary)}
+.check input[type="checkbox"]:checked::after{transform:scale(1)}
+
+/* превʼю + лайтбокс */
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbx{position:relative;width:120px;height:90px;border-radius:8px;overflow:hidden;background:#0b1220}
+.thumbx img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.thumbx button{position:absolute;right:4px;top:4px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;cursor:pointer;padding:2px 6px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.lb-btn{position:fixed;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:28px;line-height:1;padding:8px 12px;border-radius:10px;cursor:pointer}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:16px}
+.lb-next{right:16px}
+.lb-cap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;opacity:.85;font-size:14px}
+.lb-cap a{color:#fff;text-decoration:underline}
+
+/* лише ці два поля оголошення */
+#listingForm textarea[name="service_history"],
+#listingForm textarea[name="accident_notes"]{
+  resize: none !important;  /* забороняємо тягнути за куток */
+  overflow: auto;           /* якщо текст довший — буде скрол */
+}
+
+/* Відступ між хедером і контентом сторінки "Додати оголошення" */
+main.container > .section{
+  margin-top:24px;  /* можна змінити на 20/32 — як більше подобається */
+}

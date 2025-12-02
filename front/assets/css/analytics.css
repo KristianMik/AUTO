@@ -1,0 +1,6 @@
+#map{height:360px;border-radius:14px;border:1px solid var(--border);overflow:hidden}
+
+/* Відступ між хедером і контентом на сторінці Аналітики */
+main > .container.mt-4{
+  margin-top:24px; /* можеш змінити на 20/32, якщо хочеш більше/менше */
+}

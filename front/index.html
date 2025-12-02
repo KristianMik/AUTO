@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AutoMind – розумний пошук авто</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Темна тема + верстка -->
+  <link rel="stylesheet" href="assets/css/styles.css"/>
+
+
+  <!-- Окремий CSS для світлої теми (спочатку вимкнений) -->
+  <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+  <link rel="stylesheet" href="assets/css/index.css"/>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <div class="brand"><span class="logo"></span> AutoMind</div>
+
+    <!-- Усі лінки / кнопки авторизації тут -->
+    <nav class="links">
+      <a href="index.html">Головна</a>
+      <a href="listing.html">Оголошення</a>
+      <a href="search.html">Пошук</a>
+      <a href="analytics.html">Аналітика</a>
+      <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+      <a class="btn" href="login.html">Увійти</a>
+      <a class="btn primary" href="register.html">Реєстрація</a>
+    </nav>
+
+    <!-- Кнопка теми ВЖЕ НЕ в <nav>, а окремо, справа -->
+    <button id="themeToggle"
+            class="btn ghost"
+            type="button"
+            aria-label="Перемкнути тему">🌙</button>
+  </div>
+</header>
+
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Знайди своє авто розумніше, ніж просто по ціні</h1>
+      <p>Створюй оголошення, знаходь покупців, керуй продажем — все в одному місці.</p>
+
+      <form class="search-bar" action="search.html" method="get">
+        <input class="input" type="text" name="q" placeholder="Марка / модель / ключові слова…"/>
+        <div style="display:flex; gap:10px">
+          <input class="input" type="number" name="price_min" placeholder="Ціна від"/>
+          <input class="input" type="number" name="price_max" placeholder="до"/>
+        </div>
+        <button class="btn primary" type="submit">Знайти авто</button>
+      </form>
+
+      <div class="chips">
+        <a class="chip"
+           href="search.html?body=hatchback&transmission=AT&year_min=2012&mileage_max=160000&sort=new">
+          Для міста
+        </a>
+        <a class="chip"
+           href="search.html?body=SUV&year_min=2010&price_max=15000&sort=new">
+          Сімейне
+        </a>
+        <a class="chip"
+           href="search.html?body=suv&drive=AWD&year_min=2008&mileage_max=250000&sort=new">
+          Погані дороги
+        </a>
+        <a class="chip"
+           href="search.html?body=hatchback&price_max=7000&year_min=2005&mileage_max=200000&sort=new">
+          Перший автомобіль
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <h2>Популярні категорії</h2>
+    <div class="cards">
+      <a class="btn" href="search.html?body=sedan">Седан</a>
+      <a class="btn" href="search.html?body=hatchback">Хетчбек</a>
+      <a class="btn" href="search.html?body=suv">SUV/Кросовер</a>
+      <a class="btn" href="search.html?fuel=електро">Електро</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <div class="brand"><span class="logo"></span> AutoMind</div>
+        <p><small>Розумний пошук авто. Аналітика, підбір, імпорт.</small></p>
+      </div>
+      <div>
+        <strong>Навігація</strong>
+        <div><a href="search.html">Пошук авто</a></div>
+        <div><a href="analytics.html">Аналітика ринку</a></div>
+        <div><a href="#">Про проєкт</a></div>
+      </div>
+      <div>
+        <strong>Джерела даних</strong>
+        <div><small>Дані, фото та ціни публікують продавці. Перевіряйте VIN і документи перед угодою.</small></div>
+      </div>
+      <div>
+        <strong>Юридично</strong>
+        <div><a href="#">Політика конфіденційності</a></div>
+        <div><a href="#">Умови використання</a></div>
+      </div>
+    </div>
+    <div class="mt-3"><small>© 2025 AutoMind</small></div>
+  </div>
+</footer>
+
+<!-- Скрипт теми — БЕЗ type="module" -->
+
+
+<!-- Якщо потрібні інші скрипти — підключай нижче -->
+<script src="assets/js/auth.js"></script> 
+<script src="assets/js/search.js"></script>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

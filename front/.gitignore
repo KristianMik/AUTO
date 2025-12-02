@@ -1,0 +1,14 @@
+/vendor/
+/vendor/*
+/node_modules/
+/node_modules/*
+/.idea/
+/.vscode/
+/env/
+/.env
+.env.*
+/uploads/*
+/cache/
+/tmp/
+.DS_Store
+Thumbs.db

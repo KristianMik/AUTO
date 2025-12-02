@@ -1,0 +1,181 @@
+/* ===== СПИСОК ОГОЛОШЕНЬ ========================================= */
+
+/* секція списку */
+.section{
+  margin:24px 0;
+}
+
+/* верхня панель: заголовок + "Знайдено N..." */
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.toolbar h2{
+  margin:0;
+}
+.toolbar .muted{
+  font-size:14px;
+}
+
+/* контейнер із картками — базовий режим: список */
+#list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* режим "картки в ряд" (якщо JS додає клас .cards) */
+#list.cards{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* режим "сітка" для сторінки "Усі оголошення" */
+#list.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(520px,1fr));
+  gap:12px;
+}
+
+/* сама картка оголошення */
+.card{
+  border-radius:16px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:10px 14px;
+}
+
+/* рядок усередині картки: зліва картинка, справа текст */
+.rowh{
+  display:flex;
+  gap:16px;
+  align-items:stretch;
+}
+
+/* у режимі сітки — трохи компактніше й із внутрішнім відступом */
+#list.grid .rowh{
+  gap:12px;
+  padding:12px;
+}
+
+/* обгортка для прев’ю (загальний стиль) */
+.thumb-wrap{
+  flex:0 0 220px;
+  max-width:220px;
+  border-radius:12px;
+  overflow:hidden;
+  background:#020617;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.thumb{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* у режимі сітки — більша картинка й інший фон */
+#list.grid .thumb-wrap{
+  flex:0 0 260px;
+  width:260px;
+  height:170px;
+  border-radius:8px;
+  background:#0b1220;
+}
+
+#list.grid .thumb{
+  object-fit:contain;
+}
+
+/* текстова частина */
+.card-body{
+  color:var(--text);
+}
+
+.card-body h3{
+  margin:0 0 8px;
+  font-size:18px;
+}
+
+.card-body .muted{
+  margin-top:4px;
+  color:var(--muted);
+}
+
+/* бейджі під заголовком */
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:6px 0;
+}
+
+/* ===== ПАГІНАЦІЯ (така ж, як на search.html) ===================== */
+
+.pagination{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  margin-top:16px;
+}
+
+.page-btn{
+  min-width:32px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  color:var(--text);
+  font:500 14px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor:pointer;
+  transition:
+    background .15s ease,
+    color .15s ease,
+    transform .06s ease,
+    opacity .15s ease;
+}
+
+.page-btn:hover:not(:disabled){
+  transform:translateY(1px);
+  background:var(--panel);
+}
+
+.page-btn.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#001018;
+  cursor:default;
+}
+
+.page-btn:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+.page-ellipsis{
+  padding:0 4px;
+  color:var(--muted);
+}
+
+/* ===== АДАПТИВ =================================================== */
+
+@media (max-width: 768px){
+  .rowh{
+    flex-direction:column;
+  }
+
+  /* у сітці картинка на всю ширину на мобільних */
+  #list.grid .thumb-wrap{
+    width:100%;
+    max-width:none;
+  }
+}

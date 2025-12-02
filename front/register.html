@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Реєстрація – AutoMind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+</head>
+<body>
+<header class="header">
+<div class="container nav">
+<div class="brand"><span class="logo"></span> AutoMind</div>
+  <nav class="links">
+  <a href="index.html">Головна</a>
+     <a href="listing.html">Оголошення</a>
+  <a href="search.html">Пошук</a>
+  <a href="analytics.html">Аналітика</a>
+
+  <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
+  <a class="btn" href="login.html">Увійти</a>
+  <a class="btn primary" href="register.html">Реєстрація</a>
+</nav>
+  <button id="themeToggle"
+            class="btn ghost"
+            type="button"
+            aria-label="Перемкнути тему">🌙</button>
+  </div>
+</header>
+<main>
+<div class="container">
+<div class="form-card">
+<h2>Реєстрація</h2>
+<form id="registerForm">
+<div class="form-row">
+<label for="name">Імʼя</label>
+<input class="input" type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+<div class="error" id="nameErr"></div>
+</div>
+<div class="form-row">
+<label for="email">Email</label>
+<input class="input" type="email" id="email" name="email" placeholder="you@example.com" required>
+<div class="error" id="emailErr"></div>
+</div>
+<div class="form-row">
+<label for="password">Пароль</label>
+<input class="input" type="password" id="password" name="password" minlength="6" placeholder="мін. 6 символів" required>
+<div class="error" id="passwordErr"></div>
+</div>
+<div class="form-row">
+<label for="confirm">Підтвердження пароля</label>
+<input class="input" type="password" id="confirm" name="confirm" minlength="6" required>
+<div class="error" id="confirmErr"></div>
+</div>
+<button class="btn primary" type="submit">Створити акаунт</button>
+<p class="note">Вже є акаунт? <a href="login.html">Увійти</a></p>
+</form>
+</div>
+</div>
+</main>
+<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/auth.js"></script>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>
