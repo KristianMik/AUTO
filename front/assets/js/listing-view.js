@@ -1,4 +1,3 @@
-// assets/js/listing-view.js
 import { isSaved, toggleSaved, setSavedUser } from './saved.js';
 
 console.info('[listing-view.js] loaded');
@@ -7,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const msg  = $('msg');
 const view = $('view');
 
-/* ---- auth (для прив'язки saved до користувача) ---- */
+
 async function apiMe() {
   const r = await fetch('api/auth/me.php', {
     headers: { 'Accept': 'application/json' },
@@ -224,7 +223,7 @@ async function load(){
 
 document.addEventListener('DOMContentLoaded', async () => {
   const me = await apiMe();
-  // Прив'язуємо saved.js до цього користувача (або до "guest", якщо не залогінений)
+
   setSavedUser(me?.id ?? null);
   await load();
 });

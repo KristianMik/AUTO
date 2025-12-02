@@ -307,7 +307,7 @@ sortSel?.addEventListener('change', ()=>{
 
 /* старт */
 document.addEventListener('DOMContentLoaded', ()=>{
-  applyScenarioIfAny();          // важливо: ДО fillFormFromQuery()
+  applyScenarioIfAny();    
   const p = Math.max(1, parseInt(qs().get('page') || '1', 10));
   fillFormFromQuery();
   loadPage(p);

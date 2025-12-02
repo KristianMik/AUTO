@@ -1,5 +1,3 @@
-// assets/js/app.js
-
 const THEME_KEY = 'automind-theme';
 
 function getSavedTheme() {
@@ -14,7 +12,7 @@ function saveTheme(theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
-    // ігноруємо, якщо localStorage недоступний
+
   }
 }
 

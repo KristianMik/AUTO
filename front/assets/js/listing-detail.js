@@ -93,7 +93,6 @@ async function load(){
     return;
   }
 
-  // Збираємо фото: images[] або поле image
   images = Array.isArray(L.images) && L.images.length ? L.images.slice(0, 50) : (L.image ? [L.image] : []);
   if(!images.length){
     images = ['https://placehold.co/1200x800?text=No+photo'];

@@ -36,7 +36,7 @@ function renderNav(user) {
   const nav = document.querySelector('.links');
   if (!nav) return;
 
-  // Прибираємо попередні "авторизаційні" кнопки (як із HTML, так і з JS)
+
   [...nav.querySelectorAll('.btn')].forEach(b => {
     const txt = (b.textContent || '').trim();
     if (
@@ -50,7 +50,7 @@ function renderNav(user) {
   });
 
   if (user) {
-    // Користувач авторизований — показуємо "Кабінет" + "Вийти"
+
     const prof = document.createElement('a');
     prof.className = 'btn';
     prof.href = 'profile.html';
@@ -67,14 +67,14 @@ function renderNav(user) {
       try {
         await api('api/auth/logout.php', 'POST', {});
       } finally {
-        // Після виходу повертаємо на головну
+
         location.href = 'index.html';
       }
     });
 
     nav.appendChild(out);
   } else {
-    // Гість — показуємо "Увійти" + "Реєстрація"
+
     const login = document.createElement('a');
     login.className = 'btn';
     login.href = 'login.html';
@@ -190,7 +190,7 @@ async function initProfile(meFromNav) {
 
   let me = meFromNav || null;
 
-  // Якщо з хедера ще не приходив user – запитуємо тут
+  // Якщо з хедера ще не приходив user – запитую тут
   if (!me) {
     try { me = await getMe(); } catch { me = null; }
   }
@@ -298,7 +298,6 @@ async function initProfile(meFromNav) {
 
 // ===== STARTUP ====================================================
 
-// одразу ховаємо авторизаційні кнопки (CSS по класу .auth-pending)
 if (document.body) {
   document.body.classList.add('auth-pending');
 }
@@ -312,7 +311,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   initRegister();
   await initProfile(me);
 
-  // показуємо кнопки, коли все вже у правильному стані
+
   document.body.classList.remove('auth-pending');
   document.body.classList.add('auth-ready');
 });
