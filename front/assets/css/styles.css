@@ -467,3 +467,12 @@ html[data-theme="light"] .search-bar .input::placeholder{
 html[data-theme="light"] .hero p{
   color:#020617;
 }
+/* Поки не знаємо, авторизований юзер чи ні — ховаємо праві кнопки */
+body.auth-pending .links .btn{
+  visibility: hidden;
+}
+
+/* Коли auth.js все відрендерив — показуємо */
+body.auth-ready .links .btn{
+  visibility: visible;
+}
