@@ -8,9 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/styles.css"/>
-    <link rel="stylesheet" href="assets/css/add-listing.css"/>
-      <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
-
+  <link rel="stylesheet" href="assets/css/add-listing.css"/>
+  <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
 </head>
 <body>
 <header class="header">
@@ -25,8 +24,6 @@
       <a class="btn" href="login.html">Увійти</a>
       <a class="btn primary" href="register.html">Реєстрація</a>
     </nav>
- 
-
 
     <button id="themeToggle"
             class="btn ghost"
@@ -85,6 +82,10 @@
         </select>
         <input class="input" name="district" placeholder="Район/масив (необов'язково)">
       </div>
+
+      <!-- Приховані координати міста (записує add-listing.js) -->
+      <input type="hidden" name="lat" id="lat">
+      <input type="hidden" name="lng" id="lng">
 
       <textarea class="input" name="description" placeholder="Опис" rows="5"></textarea>
 
@@ -156,8 +157,8 @@
           <input class="input" name="keys_count" type="number" min="0" placeholder="Ключі, шт">
 
           <label class="check"><input type="checkbox" name="service_book" value="1"><span>Є сервісна книжка</span></label>
-      <textarea class="input no-resize" name="service_history" rows="3" placeholder="Сервісна історія"></textarea>
-<textarea class="input no-resize" name="accident_notes" rows="3" placeholder="ДТП/ремонти/фарбування"></textarea>
+          <textarea class="input no-resize" name="service_history" rows="3" placeholder="Сервісна історія"></textarea>
+          <textarea class="input no-resize" name="accident_notes" rows="3" placeholder="ДТП/ремонти/фарбування"></textarea>
         </div>
       </details>
 
@@ -220,7 +221,11 @@
   </section>
 </main>
 
-<footer class="footer"><div class="container"><small>© 2025 AutoMind</small></div></footer>
+<footer class="footer">
+  <div class="container">
+    <small>© 2025 AutoMind</small>
+  </div>
+</footer>
 
 <script src="assets/js/app.js" type="module"></script>
 <script src="assets/js/auth.js" type="module"></script>

@@ -1,6 +1,34 @@
-#map{height:360px;border-radius:14px;border:1px solid var(--border);overflow:hidden}
+/* analytics.css */
+
+#map{
+  height: 420px;      /* без цього мапи не буде видно */
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  margin-top: 12px;
+}
+
 
 /* Відступ між хедером і контентом на сторінці Аналітики */
 main > .container.mt-4{
   margin-top:24px; /* можеш змінити на 20/32, якщо хочеш більше/менше */
+}
+/* секція з графіком */
+.section {
+  margin: 24px 0;
+}
+
+/* Фіксована висота для графіка, щоб він не тягнув сторінку */
+#avgChart {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 320px;       /* можна 260–360px, як тобі більше подобається */
+}
+
+/* Карта, щоб теж мала адекватний розмір */
+#map {
+  width: 100%;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
 }

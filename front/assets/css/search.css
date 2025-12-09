@@ -1,60 +1,216 @@
-:root{ --header-h:74px; --bg:#0b1220; --line:#1f2937; }
+/* assets/css/search.css */
 
-.layout{ display:grid; grid-template-columns:300px 1fr; gap:16px; align-items:start; isolation:isolate; }
-@media (max-width:960px){ .layout{ grid-template-columns:1fr } }
-.sidebar{ position:relative; z-index:0; }
-.content{ position:relative; z-index:0; }
+/* Локальні змінні для сторінки пошуку */
+:root {
+  --header-h: 74px;
+}
 
-@media (min-width:961px){
-  .sidebar .filters{
-    position:sticky; top:calc(var(--header-h) + 10px); z-index:2;
-    background:var(--bg); border-radius:12px;
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  align-items: start;
+  isolation: isolate;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
   }
 }
-.filters .row{ display:flex; gap:8px }
-.filters .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:8px }
-.filters .group{ margin-bottom:10px }
 
-.toolbar{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px }
-.chips{ display:flex; flex-wrap:wrap; gap:6px }
-.chip.mini{ font-size:12px; padding:4px 8px }
+.sidebar {
+  position: relative;
+  z-index: 0;
+}
 
-#list{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(520px, 1fr));
-  gap:12px; align-items:start; position:relative; z-index:1;
+.content {
+  position: relative;
+  z-index: 0;
 }
-#list .card{ padding:0; overflow:hidden; position:relative; z-index:1 }
-#list .rowh{ display:flex; gap:12px; align-items:stretch; padding:12px; position:relative; }
-#list .thumb-wrap{
-  flex:0 0 260px; width:260px; height:170px;
-  border-radius:8px; overflow:hidden; background:#0b1220;
-  display:flex; align-items:center; justify-content:center; position:relative;
-}
-#list .thumb{ width:100%; height:100%; object-fit:contain; display:block; }
-#list .card-body{ flex:1 1 auto; padding:2px 2px }
-#list .card-body h3{ margin:0 0 6px 0 }
-#list .badges{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 }
 
-.save-btn{
-  position:absolute; top:8px; right:8px;
-  border:1px solid var(--line); background:rgba(0,0,0,.35);
-  color:#ffd43b; padding:6px 9px; border-radius:10px; cursor:pointer;
-  backdrop-filter:saturate(140%) blur(4px);
+@media (min-width: 961px) {
+  .sidebar .filters {
+    position: sticky;
+    top: calc(var(--header-h) + 10px);
+    z-index: 2;
+  }
 }
-.save-btn[aria-pressed="true"]{ background:#0ea5e9; border-color:#0ea5e9; color:#fff; }
 
-.pagination{
-  display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center; margin-top:16px;
+/* Фільтри */
+.filters.card {
+  /* фон форми = фон карток контенту (панель) */
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;          /* відстань між групами полів */
 }
-.page-btn{
-  padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:#e2e8f0; cursor:pointer; user-select:none;
-}
-.page-btn[disabled]{ opacity:.5; cursor:not-allowed }
-.page-btn.active{ background:#0ea5e9; border-color:#0ea5e9; color:#fff; cursor:default }
-.page-ellipsis{ padding:6px 8px; opacity:.7 }
 
-/* Відступ між хедером і блоком пошуку (як у кабінеті) */
-main.container > .section{
-  margin-top:24px;   /* можеш поставити 16/20/32 на свій смак */
+/* групи полів – без додаткових марджинів, використовуємо gap вище */
+.filters .group {
+  margin: 0;
+}
+
+/* двоколонкові групи – трохи більший проміжок між колонками */
+.filters .grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* рядок з кнопками та іншими елементами */
+.filters .row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip.mini {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+/* Список оголошень */
+#list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 12px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+#list .card {
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+#list .rowh {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  padding: 12px;
+  position: relative;
+}
+
+#list .thumb-wrap {
+  flex: 0 0 260px;
+  width: 260px;
+  height: 170px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);      /* фон превʼю – як фон сторінки */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#list .thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#list .card-body {
+  flex: 1 1 auto;
+  padding: 2px 2px;
+}
+
+#list .card-body h3 {
+  margin: 0 0 6px 0;
+}
+
+#list .badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+/* Кнопка збереження */
+.save-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffd43b;
+  padding: 6px 9px;
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: saturate(140%) blur(4px);
+}
+
+.save-btn[aria-pressed="true"] {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #fff;
+}
+
+/* Пагінація – базова (темна тема) */
+.pagination {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.page-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: #e2e8f0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.page-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-btn.active {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #fff;
+  cursor: default;
+}
+
+.page-ellipsis {
+  padding: 6px 8px;
+  opacity: 0.7;
+}
+
+main.container > .section {
+  margin-top: 24px;
+}
+
+.filters .btn.primary {
+  color: #000;
 }

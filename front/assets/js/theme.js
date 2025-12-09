@@ -58,3 +58,12 @@
     saveTheme(next);
   });
 })();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    highlightActiveNav();
+  });
+} else {
+  initTheme();
+  highlightActiveNav();
+}

@@ -107,15 +107,14 @@ if(count($uploads) > $MAX_FILES){
   echo json_encode(['error'=>"Забагато файлів, максимум $MAX_FILES"]); exit;
 }
 
-// === шляхи збереження (web-root = /front)
-$webRoot = realpath(dirname(__DIR__, 2)); // __DIR__ = /front/api/listings  -> 2 рівні вгору => /front
+$webRoot = realpath(dirname(__DIR__, 2)); 
 if ($webRoot === false) { throw new RuntimeException('Не знайдено web root'); }
 $dir = $webRoot . '/uploads/listings';
 if(!is_dir($dir) && !mkdir($dir,0777,true) && !is_dir($dir)){
   throw new RuntimeException('Не вдалося створити папку uploads/listings');
 }
 
-// === базові поля
+
 $data = [
   'user_id'       => $uid,
   'title'         => $title,
@@ -172,14 +171,21 @@ $map = [
   'contact_telegram'  => 'contact_telegram',
   'contact_viber'     => 'contact_viber',
   'contact_whatsapp'  => 'contact_whatsapp',
+  // ...
   'contact_hours'     => 'contact_hours',
   'price_negotiable'  => 'price_negotiable',  // bool
   'trade_in_possible' => 'trade_in_possible', // bool
   'financing_possible'=> 'financing_possible',// bool
 
+  // координати з форми
+  'lat'               => 'lat',               // float
+  'lng'               => 'lng',               // float
+
   // імпортні/системні поля:
   'source_url'        => 'source_url',
   'source_id'         => 'source_id',
+  // ...
+
   'detail'            => 'detail',
   'json'              => 'json',
   'slug'              => 'slug',
@@ -187,7 +193,7 @@ $map = [
 
 $boolKeys  = ['vin_public','customs_cleared','first_reg_ua','service_book','price_negotiable','trade_in_possible','financing_possible'];
 $intKeys   = ['engine_capacity_cc','engine_power_hp','engine_power_kw','seats','doors','owners_count','keys_count','tire_year'];
-$floatKeys = ['consumption_city','consumption_highway','consumption_mixed'];
+$floatKeys = ['consumption_city','consumption_highway','consumption_mixed','lat','lng'];
 $dateKeys  = ['inspection_valid','insurance_valid'];
 
 // фактичні колонки таблиці
