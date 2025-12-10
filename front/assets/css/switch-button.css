@@ -1,0 +1,98 @@
+/* ===== Перемикач теми ===== */
+
+:root {
+  --switch-track-light: #ffe7a3;
+  --switch-thumb-light: #ffcf3b;
+  --switch-track-dark: #062436;
+  --switch-thumb-dark: #1ea0ff;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.theme-switch__text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.theme-switch__track {
+  position: relative;
+  width: 72px;
+  height: 36px;
+  border-radius: 999px;
+  padding: 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  background: var(--switch-track-dark);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+
+.theme-switch__thumb {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--switch-thumb-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(32px); /* за замовчуванням – темна тема, кружечок справа */
+  transition: transform .25s ease, background .25s ease;
+}
+
+.theme-switch__icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.theme-switch__icon--sun {
+  opacity: 0;
+  transform: scale(.5) rotate(-20deg);
+}
+
+.theme-switch__icon--moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.theme-light .theme-switch__track {
+  background: var(--switch-track-light);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+}
+
+html.theme-light .theme-switch__thumb {
+  background: var(--switch-thumb-light);
+  transform: translateX(0); /* світла тема – кружечок зліва */
+}
+
+html.theme-light .theme-switch__icon--sun {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.theme-light .theme-switch__icon--moon {
+  opacity: 0;
+  transform: scale(.5) rotate(20deg);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--primary, #1ea0ff);
+  outline-offset: 3px;
+  border-radius: 999px;
+}

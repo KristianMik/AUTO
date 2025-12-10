@@ -167,7 +167,6 @@ async function load(){
     </div>
   `;
 
-  // Події галереї
   const gMain   = document.getElementById('gMain');
   const thumbs  = Array.from(document.querySelectorAll('#gThumbs img'));
   thumbs.forEach(img => {

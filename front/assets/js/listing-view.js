@@ -1,3 +1,4 @@
+// assets/js/listing-view.js
 import { isSaved, toggleSaved, setSavedUser } from './saved.js';
 
 console.info('[listing-view.js] loaded');
@@ -6,7 +7,10 @@ const $ = (id) => document.getElementById(id);
 const msg  = $('msg');
 const view = $('view');
 
+// поточний користувач
+let currentUser = null;
 
+/* ---- auth ---- */
 async function apiMe() {
   const r = await fetch('api/auth/me.php', {
     headers: { 'Accept': 'application/json' },
@@ -20,6 +24,7 @@ async function apiMe() {
   }
 }
 
+/* ---- helpers ---- */
 function qsId(){
   const id = new URLSearchParams(location.search).get('id');
   return id && /^\d+$/.test(id) ? Number(id) : null;
@@ -182,6 +187,72 @@ function setupSaveToggle(listingId){
   sync();
 }
 
+/* ---- DELETE API ---- */
+async function apiDeleteListing(id){
+  const res = await fetch('api/listings/delete.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type':'application/json',
+      'Accept':'application/json'
+    },
+    credentials:'include',
+    body: JSON.stringify({ id })
+  });
+
+  let data = null;
+  try { data = await res.json(); } catch {}
+
+  if(!res.ok || !data || !data.ok){
+    const err = (data && data.error) ? data.error : ('HTTP ' + res.status);
+    throw new Error(err);
+  }
+}
+
+/* ---- Кнопки "Редагувати" та "Видалити" (тільки для власника) ---- */
+function setupOwnerActions(listing){
+  const editBtn = $('editBtn');
+  const deleteBtn = $('deleteBtn');
+  if(!editBtn || !deleteBtn) return;
+
+  const me = currentUser;
+  // на бекенді має бути поле user_id (якщо інше — підлаштуй тут)
+  const ownerId = listing.user_id ?? listing.owner_id ?? listing.seller_id ?? null;
+
+  if(!me || !ownerId || Number(me.id) !== Number(ownerId)){
+    editBtn.style.display = 'none';
+    deleteBtn.style.display = 'none';
+    return;
+  }
+
+  // показуємо кнопки
+  editBtn.style.display = '';
+  deleteBtn.style.display = '';
+
+  // сторінка редагування: використовуємо той самий шаблон, що й додавання,
+  // просто на add-listing.html читаємо ?id і підтягуємо існуючі дані
+  editBtn.href = 'add-listing.html?id=' + encodeURIComponent(listing.id);
+
+  deleteBtn.addEventListener('click', async (e)=>{
+    e.preventDefault();
+    if(!confirm('Ви впевнені, що хочете видалити це оголошення? Цю дію не можна скасувати.')) return;
+
+    deleteBtn.disabled = true;
+    const oldText = deleteBtn.textContent;
+    deleteBtn.textContent = 'Видалення…';
+
+    try{
+      await apiDeleteListing(listing.id);
+      // після успішного видалення — повертаємося до списку
+      location.href = 'listing.html?deleted=1';
+    }catch(err){
+      deleteBtn.disabled = false;
+      deleteBtn.textContent = oldText;
+      setMsg(err.message || 'Не вдалося видалити оголошення', 'err');
+    }
+  }, { once:true });
+}
+
+/* ---- Завантаження оголошення ---- */
 async function load(){
   const id = qsId();
   if(!id){
@@ -215,15 +286,16 @@ async function load(){
   renderDesc(x);
   renderGallery(x.images || []);
 
-  setupSaveToggle(x.id); // ⭐
+  setupSaveToggle(x.id);
+  setupOwnerActions(x); // 👈 показати/налаштувати кнопки редагування/видалення
 
   clearMsg();
   view.style.display = '';
 }
 
+/* ---- старт ---- */
 document.addEventListener('DOMContentLoaded', async () => {
-  const me = await apiMe();
-
-  setSavedUser(me?.id ?? null);
+  currentUser = await apiMe();
+  setSavedUser(currentUser?.id ?? null);
   await load();
 });

@@ -1,8 +1,8 @@
 // assets/js/analytics.js
 
-// Завантаження оголошень для аналітики з бекенду
+// ===== ЗАВАНТАЖЕННЯ ОГОЛОШЕНЬ ДЛЯ АНАЛІТИКИ ====================
+
 async function loadListingsForAnalytics() {
-  // якщо analytics.html лежить у корені front/, то шлях такий:
   const url = 'api/listings/list.php?limit=50&with_total=0&sort=new';
 
   const res = await fetch(url, {
@@ -50,7 +50,6 @@ function buildTop10Avg(modelsSource) {
     });
   }
 
-  // Сортуємо за середньою ціною (від найдорожчої до найдешевшої)
   rows.sort((a, b) => b.avg - a.avg);
 
   // Топ-10
@@ -168,36 +167,77 @@ function getCoordsFromListing(c) {
   };
 
   const cityName = (c.city || '').trim();
-  if (cityName && fallbackCities[cityName]) {
+  if (cityName && Object.prototype.hasOwnProperty.call(fallbackCities, cityName)) {
     return fallbackCities[cityName];
   }
 
-  // нічого не знайшли
+
   return null;
 }
 
-// === Малюємо карту з мітками ===
-function renderMap(cars) {
+// ===== МАПА =====================================================
+
+let analyticsMap = null;
+let markersLayer = null;
+
+// Малюємо карту з мітками; userLocation – опційно {lat,lng}
+function renderMap(cars, userLocation) {
   const mapEl = document.getElementById('map');
   if (!mapEl || typeof L === 'undefined') return;
 
-  // Стартовий центр – умовний центр України
-  const map = L.map('map', {
-    scrollWheelZoom: false
-  }).setView([49.0, 31.0], 6);
+  // 1) ініціалізуємо карту один раз
+  if (!analyticsMap) {
+    analyticsMap = L.map('map', {
+      scrollWheelZoom: false
+    }).setView([49.0, 31.0], 6);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(analyticsMap);
+  }
+
+  // 2) шар з маркерами (очищаємо при кожному перемальовуванні)
+  if (!markersLayer) {
+    markersLayer = L.layerGroup().addTo(analyticsMap);
+  } else {
+    markersLayer.clearLayers();
+  }
 
   const bounds = [];
 
+  // === НОВЕ: щоб кілька оголошень з одного міста не лягали в одну точку ===
+  const coordCounter = new Map();
+  const MAX_PER_RING = 8;     // скільки маркерів в одному "кільці" навколо міста
+  const BASE_RADIUS_KM = 1.5; // базовий радіус ~1.5 км від центра міста
+
+  // мітки авто
   cars.forEach(c => {
     const coords = getCoordsFromListing(c);
     if (!coords) return;
 
-    const [lat, lng] = coords;
+    let [lat, lng] = coords;
+
+    // ключ координат для підрахунку дублікатів
+    const key = lat.toFixed(5) + ',' + lng.toFixed(5);
+    const dupIndex = coordCounter.get(key) || 0;
+    coordCounter.set(key, dupIndex + 1);
+
+    // якщо це не перший маркер у цій точці — трохи зсуваємо його
+    if (dupIndex > 0) {
+      const ringIndex = Math.floor(dupIndex / MAX_PER_RING);
+      const posInRing = dupIndex % MAX_PER_RING;
+
+      const angle = (2 * Math.PI / MAX_PER_RING) * posInRing;
+      const radiusKm = BASE_RADIUS_KM * (ringIndex + 1);
+
+      // грубе перетворення км -> градуси
+      const dLat = radiusKm / 111; // 1° широти ≈ 111 км
+      const dLng = radiusKm / (111 * Math.cos(lat * Math.PI / 180) || 1);
+
+      lat += dLat * Math.cos(angle);
+      lng += dLng * Math.sin(angle);
+    }
 
     const make  = (c.make  || '').trim();
     const model = (c.model || '').trim();
@@ -210,7 +250,7 @@ function renderMap(cars) {
     const title = [make, model, year].filter(Boolean).join(' ');
 
     L.marker([lat, lng])
-      .addTo(map)
+      .addTo(markersLayer)
       .bindPopup(`
         <strong>${title || 'Авто'}</strong><br>
         ${city ? city + '<br>' : ''}
@@ -220,13 +260,27 @@ function renderMap(cars) {
     bounds.push([lat, lng]);
   });
 
-  // Якщо є хоч одна мітка – підігнати карту під усі
+  // мітка місцезнаходження користувача (якщо є)
+  if (userLocation &&
+      Number.isFinite(Number(userLocation.lat)) &&
+      Number.isFinite(Number(userLocation.lng))) {
+
+    const ulat = Number(userLocation.lat);
+    const ulng = Number(userLocation.lng);
+
+    const userMarker = L.circleMarker([ulat, ulng], { radius: 7 });
+    userMarker.bindPopup('Ваше місцезнаходження');
+    userMarker.addTo(markersLayer);
+
+    bounds.push([ulat, ulng]);
+  }
+
+  // авто-масштаб під усі мітки
   if (bounds.length) {
-    map.fitBounds(bounds, { padding: [20, 20] });
+    analyticsMap.fitBounds(bounds, { padding: [20, 20] });
   } else {
-    // якщо даних нема – показати нотатку
     const section = mapEl.closest('.section') || mapEl.parentElement;
-    if (section) {
+    if (section && !section.querySelector('.note')) {
       const p = document.createElement('p');
       p.className = 'note';
       p.textContent = 'Поки що немає оголошень з координатами для відображення на мапі.';
@@ -235,7 +289,160 @@ function renderMap(cars) {
   }
 }
 
-// === Старт аналітики ===
+// ===== ГЕОЛОКАЦІЯ БРАУЗЕРА =====================================
+
+// Отримуємо координати з navigator.geolocation
+function getBrowserLocation(options = {}) {
+  const { timeout = 10000 } = options;
+
+  return new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) {
+      reject(new Error('Ваш браузер не підтримує геолокацію.'));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        resolve({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: pos.coords.accuracy
+        });
+      },
+      err => {
+        let msg = 'Не вдалося отримати місцезнаходження.';
+        if (err.code === err.PERMISSION_DENIED) {
+          msg = 'Доступ до геолокації заборонено. Дозвольте геолокацію в браузері або збережіть координати в профілі.';
+        } else if (err.code === err.POSITION_UNAVAILABLE) {
+          msg = 'Інформація про місцезнаходження недоступна.';
+        } else if (err.code === err.TIMEOUT) {
+          msg = 'Час очікування геолокації вичерпано.';
+        }
+        reject(new Error(msg));
+      },
+      {
+        enableHighAccuracy: true,
+        timeout,
+        maximumAge: 30000
+      }
+    );
+  });
+}
+
+// ===== НАЙБЛИЖЧІ АВТО ===========================================
+
+// завантажуємо дані з api/listings/nearest.php
+async function loadNearestFromApi(limit = 10, coords = null) {
+  const params = new URLSearchParams();
+  params.set('limit', String(limit));
+
+  if (coords &&
+      Number.isFinite(Number(coords.lat)) &&
+      Number.isFinite(Number(coords.lng))) {
+    params.set('lat', String(coords.lat));
+    params.set('lng', String(coords.lng));
+  }
+
+  const res = await fetch('api/listings/nearest.php?' + params.toString(), {
+    headers: { 'Accept':'application/json' },
+    credentials: 'include'
+  });
+
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {
+    data = {};
+  }
+
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || ('HTTP ' + res.status));
+  }
+
+  return data; // { ok, user_location, items: [...] }
+}
+
+async function handleNearestClick() {
+  const btn      = document.getElementById('nearestBtn');
+  const msgEl    = document.getElementById('nearestMsg');
+  const listEl   = document.getElementById('nearestList');
+
+  if (msgEl) {
+    msgEl.style.display = 'none';
+    msgEl.textContent = '';
+  }
+  if (listEl) listEl.innerHTML = '';
+
+  let coords = null;
+
+  try {
+    if (btn) btn.disabled = true;
+
+    // 1) пробуємо отримати геолокацію з браузера
+    try {
+      coords = await getBrowserLocation({ timeout: 10000 });
+    } catch (geoErr) {
+      console.warn('Помилка геолокації', geoErr);
+      if (msgEl) {
+        msgEl.textContent = geoErr.message +
+          ' Буде використано місцезнаходження з вашого профілю (якщо воно вказане).';
+        msgEl.style.display = 'block';
+      }
+      // coords залишаємо null -> бекенд візьме lat/lng з профілю
+    }
+
+    const data = await loadNearestFromApi(10, coords);
+    const cars = Array.isArray(data.items) ? data.items : [];
+
+    if (!cars.length) {
+      if (msgEl) {
+        msgEl.textContent = 'Немає оголошень з координатами поблизу вашого місцезнаходження.';
+        msgEl.style.display = 'block';
+      }
+      // намалюємо тільки точку користувача, якщо є
+      renderMap([], data.user_location || coords || null);
+      return;
+    }
+
+    // Перемальовуємо мапу лише з найближчими авто + точкою користувача
+    renderMap(cars, data.user_location || coords || null);
+
+    // Список під мапою — з посиланнями
+    if (listEl) {
+      cars.forEach(c => {
+        const li = document.createElement('li');
+
+        const title = [c.make, c.model, c.year].filter(Boolean).join(' ') || 'Авто';
+        const price = c.price_usd
+          ? '$' + Number(c.price_usd).toLocaleString('en-US')
+          : '—';
+
+        const distKm = c.distance_km != null
+          ? ` (~${Math.round(Number(c.distance_km))} км)`
+          : '';
+
+        const a = document.createElement('a');
+        a.href = 'listing-view.html?id=' + encodeURIComponent(c.id);
+        a.textContent = `${title} — ${price}${distKm}`;
+        a.className = 'near-link';
+
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+    }
+
+  } catch (e) {
+    console.error('Помилка пошуку найближчих авто', e);
+    if (msgEl) {
+      msgEl.textContent = e.message || 'Помилка пошуку найближчих авто';
+      msgEl.style.display = 'block';
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// ===== СТАРТ АНАЛІТИКИ ==========================================
 (async function initAnalytics() {
   let cars = [];
 
@@ -252,8 +459,14 @@ function renderMap(cars) {
   }
 
   try {
-    renderMap(cars);
+    // початково – показуємо всі авто, без привʼязки до користувача
+    renderMap(cars, null);
   } catch (e) {
     console.error('Помилка побудови карти аналітики', e);
+  }
+
+  const btnNearest = document.getElementById('nearestBtn');
+  if (btnNearest) {
+    btnNearest.addEventListener('click', handleNearestClick);
   }
 })();

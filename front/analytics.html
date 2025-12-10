@@ -28,7 +28,7 @@
       <a href="index.html">Головна</a>
       <a href="listing.html">Оголошення</a>
       <a href="search.html">Пошук</a>
-      <a href="analytics.html">Аналітика</a>
+      <a href="analytics.html" class="active">Аналітика</a>
 
       <a class="btn" href="add-listing.html" data-requires-auth>Додати оголошення</a>
       <a class="btn" href="login.html">Увійти</a>
@@ -51,7 +51,16 @@
 
     <div class="section mt-4">
       <h2>Карта оголошень</h2>
+
+      <button id="nearestBtn" class="btn" type="button">
+        Показати найближчі до мене
+      </button>
+
+      <div id="nearestMsg" class="note" style="display:none;margin-top:8px"></div>
+
       <div id="map"></div>
+
+      <ul id="nearestList" class="nearest-list mt-2"></ul>
     </div>
   </div>
 </main>
@@ -66,5 +75,7 @@
 <script type="module" src="assets/js/auth.js"></script>
 <script type="module" src="assets/js/analytics.js"></script>
 <script src="assets/js/theme.js"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script defer src="assets/js/nearby.js"></script>
 </body>
 </html>

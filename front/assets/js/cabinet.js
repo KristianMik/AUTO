@@ -1,6 +1,13 @@
 // assets/js/cabinet.js
 
-import { getSavedIds, isSaved, toggleSaved, clearSaved, onSavedChange, setSavedUser } from './saved.js';
+import {
+  getSavedIds,
+  isSaved,
+  toggleSaved,
+  clearSaved,
+  onSavedChange,
+  setSavedUser
+} from './saved.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -10,12 +17,21 @@ async function apiMe() {
     headers: { 'Accept': 'application/json' },
     credentials: 'include'
   });
+
+  const text = await r.text();
+  let j;
   try {
-    const j = await r.json();
-    return r.ok ? j.user : null;
+    j = JSON.parse(text);
   } catch {
     return null;
   }
+
+  if (!r.ok) return null;
+
+  // підтримуємо і {ok:true,user:{...}}, і просто {user:{...}}
+  if (j.user) return j.user;
+  if (j.ok && j.data && j.data.user) return j.data.user;
+  return null;
 }
 
 /* ---- nav ---- */
@@ -23,32 +39,46 @@ function setActiveTab(tab) {
   document.querySelectorAll('#sideMenu .menu-item').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
   });
-  $('profileView').style.display   = (tab === 'profile') ? '' : 'none';
-  $('profileEdit').style.display   = 'none';
-  $('myListings').style.display    = (tab === 'mylistings') ? '' : 'none';
-  $('savedListings').style.display = (tab === 'saved') ? '' : 'none';
+
+  if ($('profileView'))   $('profileView').style.display   = (tab === 'profile')    ? '' : 'none';
+  if ($('profileEdit'))   $('profileEdit').style.display   = 'none';
+  if ($('myListings'))    $('myListings').style.display    = (tab === 'mylistings') ? '' : 'none';
+  if ($('savedListings')) $('savedListings').style.display = (tab === 'saved')      ? '' : 'none';
 
   if (tab === 'mylistings') loadMyListings(1);
-  if (tab === 'saved') loadSaved();
+  if (tab === 'saved')      loadSaved();
 }
 
 /* ---- profile ---- */
 function fillProfile(u) {
-  $('uName').textContent = u?.name || 'користувач';
-  $('uEmail').textContent = u?.email || '';
-  $('vName').textContent = u?.name || '—';
-  $('vEmail').textContent = u?.email || '—';
-  $('vCity').textContent = u?.city || '—';
-  $('vPhone').textContent = u?.phone || '—';
-  $('vPref').textContent = u?.pref || '—';
-  $('city').value  = u?.city || '';
-  $('phone').value = u?.phone || '';
-  $('pref').value  = u?.pref || '';
+  if (!u) return;
+
+  const profile = u.profile || {};
+  const city  = profile.city  ?? u.city  ?? '';
+  const phone = profile.phone ?? u.phone ?? '';
+  const pref  = profile.pref  ?? u.pref  ?? '';
+
+  // шапка
+  if ($('uName'))  $('uName').textContent  = u.name  || 'користувач';
+  if ($('uEmail')) $('uEmail').textContent = u.email || '';
+
+  // перегляд
+  if ($('vName'))  $('vName').textContent  = u.name  || '—';
+  if ($('vEmail')) $('vEmail').textContent = u.email || '—';
+  if ($('vCity'))  $('vCity').textContent  = city    || '—';
+  if ($('vPhone')) $('vPhone').textContent = phone   || '—';
+  if ($('vPref'))  $('vPref').textContent  = pref    || '—';
+
+  // форма
+  if ($('name'))  $('name').value  = u.name  || '';
+  if ($('city'))  $('city').value  = city    || '';
+  if ($('phone')) $('phone').value = phone   || '';
+  if ($('pref'))  $('pref').value  = pref    || '';
 }
 
 /* ---- my listings ---- */
 const MY_LIMIT = 10;
-let myState = { page: 1, limit: MY_LIMIT, total: 0, pages: 1 };
+const myState = { page: 1, limit: MY_LIMIT, total: 0, pages: 1 };
 
 function cardHtml(x) {
   const img = x.image || 'https://placehold.co/520x340?text=No+photo';
@@ -81,6 +111,8 @@ function cardHtml(x) {
 
 function renderMyPager(page, total, limit) {
   const pager = $('myPager');
+  if (!pager) return;
+
   pager.innerHTML = '';
   const pages = Math.max(1, Math.ceil(total / limit));
   myState.pages = pages;
@@ -93,10 +125,8 @@ function renderMyPager(page, total, limit) {
   pager.style.display = 'flex';
 
   const windowPages = (() => {
-    const show = new Set(
-      [1, pages, page - 2, page - 1, page, page + 1, page + 2]
-        .filter(n => n >= 1 && n <= pages)
-    );
+    const show = new Set([1, pages, page - 2, page - 1, page, page + 1, page + 2]
+      .filter(n => n >= 1 && n <= pages));
     const arr = Array.from(show).sort((a, b) => a - b);
     const out = [];
     for (let i = 0; i < arr.length; i++) {
@@ -139,49 +169,48 @@ async function loadMyListings(page = 1, { scrollTop = false } = {}) {
     page: String(page),
     limit: String(MY_LIMIT)
   });
-  const res  = await fetch('api/listings/list.php?' + qs.toString(), { credentials: 'include' });
+
+  const res  = await fetch('api/listings/list.php?' + qs.toString(), {
+    credentials: 'include'
+  });
   const text = await res.text();
 
   let data;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    data = null;
-  }
+  try { data = JSON.parse(text); } catch { data = null; }
 
   const list    = $('myList');
   const empty   = $('myEmpty');
   const pager   = $('myPager');
   const toolbar = $('myToolbar');
 
+  if (!list || !empty || !pager) return;
+
   if (!data || !res.ok) {
-    list.innerHTML = `<div class="note danger">Помилка: ${(data && data.error) ? data.error : (text.replace(/<[^>]*>/g, ' ') || ('HTTP ' + res.status))}</div>`;
+    list.innerHTML =
+      `<div class="note danger">Помилка: ${
+        (data && data.error)
+          ? data.error
+          : (text.replace(/<[^>]*>/g, ' ') || ('HTTP ' + res.status))
+      }</div>`;
     empty.style.display = 'none';
     pager.innerHTML = '';
     pager.style.display = 'none';
-    if (toolbar) toolbar.style.display = ''; // хай заголовок лишається при помилці
+    if (toolbar) toolbar.style.display = '';
     return;
   }
 
   const items = data.items || [];
-  myState.page  = Number(data.page) || page;
+  myState.page  = Number(data.page)  || page;
   myState.limit = Number(data.limit) || MY_LIMIT;
   myState.total = Number(data.total ?? 0);
 
   if (!items.length) {
-    // ❌ Немає оголошень:
-    //  - список порожній
-    //  - ховаємо toolbar (нема "Мої оголошення")
-    //  - показуємо тільки empty-state з текстом і кнопкою
     list.innerHTML = '';
     empty.style.display = '';
     pager.innerHTML = '';
     pager.style.display = 'none';
     if (toolbar) toolbar.style.display = 'none';
   } else {
-    // ✅ Є оголошення:
-    //  - показуємо toolbar з заголовком і коротким описом
-    //  - ховаємо empty-state
     empty.style.display = 'none';
     if (toolbar) toolbar.style.display = '';
 
@@ -214,7 +243,13 @@ function savedCardHtml(x) {
   <article class="card">
     <a class="rowh" href="listing-view.html?id=${x.id}">
       <div class="thumb-wrap">
-        <button type="button" class="save-btn" data-id="${x.id}" aria-pressed="${pressed}" title="${pressed ? 'У збережених' : 'Зберегти'}">${pressed ? '★' : '☆'}</button>
+        <button type="button"
+                class="save-btn"
+                data-id="${x.id}"
+                aria-pressed="${pressed}"
+                title="${pressed ? 'У збережених' : 'Зберегти'}">
+          ${pressed ? '★' : '☆'}
+        </button>
         <img class="thumb" src="${img}" alt="" loading="lazy" width="260" height="170">
       </div>
       <div class="card-body">
@@ -232,22 +267,22 @@ function savedCardHtml(x) {
 }
 
 async function fetchListing(id) {
-  const r = await fetch('api/listings/get.php?id=' + encodeURIComponent(id), { credentials: 'include' });
+  const r = await fetch('api/listings/get.php?id=' + encodeURIComponent(id), {
+    credentials: 'include'
+  });
   const t = await r.text();
   let j;
-  try {
-    j = JSON.parse(t);
-  } catch {
-    j = null;
-  }
+  try { j = JSON.parse(t); } catch { j = null; }
   if (!j || !r.ok || !j.item) return null;
   return j.item;
 }
 
 async function loadSaved() {
-  const ids = getSavedIds();
+  const ids   = getSavedIds();
   const list  = $('savedList');
   const empty = $('savedEmpty');
+
+  if (!list || !empty) return;
 
   if (!ids.length) {
     list.innerHTML = '';
@@ -282,75 +317,155 @@ async function loadSaved() {
 
 /* взаємодія з кнопками у збережених */
 document.addEventListener('click', (e) => {
-  if (!$('savedListings') || $('savedListings').style.display === 'none') return;
+  const savedSection = $('savedListings');
+  if (!savedSection || savedSection.style.display === 'none') return;
+
   const btn = e.target.closest('.save-btn');
   if (!btn) return;
+
   e.preventDefault();
   e.stopPropagation();
+
   const id = btn.dataset.id;
   const pressed = toggleSaved(id);
+
   btn.setAttribute('aria-pressed', String(pressed));
   btn.textContent = pressed ? '★' : '☆';
   btn.title = pressed ? 'У збережених' : 'Зберегти';
+
   if (!pressed) {
     btn.closest('article')?.remove();
     if (!getSavedIds().length) {
-      $('savedList').innerHTML = '';
-      $('savedEmpty').style.display = '';
+      if ($('savedList'))  $('savedList').innerHTML = '';
+      if ($('savedEmpty')) $('savedEmpty').style.display = '';
     }
   }
 });
 
 onSavedChange(() => {
-  if (!$('savedListings') || $('savedListings').style.display === 'none') return;
+  const savedSection = $('savedListings');
+  if (!savedSection || savedSection.style.display === 'none') return;
   loadSaved();
 });
 
 $('clearSavedBtn')?.addEventListener('click', () => {
   clearSaved();
-  $('savedList').innerHTML = '';
-  $('savedEmpty').style.display = '';
+  if ($('savedList'))  $('savedList').innerHTML = '';
+  if ($('savedEmpty')) $('savedEmpty').style.display = '';
 });
 
 /* ---- init ---- */
 document.addEventListener('DOMContentLoaded', async () => {
   const me = await apiMe();
   if (!me) {
-    // якщо немає користувача – у кабінет не пускаємо
     setSavedUser(null);
-    location.href = 'login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
+    location.href =
+      'login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
     return;
   }
 
-  // Прив'язуємо saved до конкретного user.id
   setSavedUser(me.id);
-
   fillProfile(me);
 
   document.querySelectorAll('#sideMenu .menu-item').forEach(b => {
     b.addEventListener('click', () => setActiveTab(b.dataset.tab));
   });
 
-  $('editBtn').addEventListener('click', () => {
-    $('profileView').style.display = 'none';
-    $('profileEdit').style.display = '';
-  });
-  $('cancelEditBtn').addEventListener('click', () => {
-    $('profileEdit').style.display = 'none';
-    $('profileView').style.display = '';
-  });
-  $('profileForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const msg = $('savedMsg');
-    msg.style.display = 'inline-block';
-    setTimeout(() => msg.style.display = 'none', 1500);
-  });
+  if ($('editBtn')) {
+    $('editBtn').addEventListener('click', () => {
+      if ($('profileView')) $('profileView').style.display = 'none';
+      if ($('profileEdit')) $('profileEdit').style.display = '';
+    });
+  }
+
+  if ($('cancelEditBtn')) {
+    $('cancelEditBtn').addEventListener('click', () => {
+      if ($('profileEdit')) $('profileEdit').style.display = 'none';
+      if ($('profileView')) $('profileView').style.display = '';
+    });
+  }
+
+  if ($('profileForm')) {
+    $('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const msg = $('savedMsg');
+      const btn = e.submitter || $('saveProfileBtn');
+
+      if (btn) btn.disabled = true;
+      if (msg) {
+        msg.textContent = 'Збереження...';
+        msg.className = 'note info';
+        msg.style.display = 'inline-block';
+      }
+
+      const payload = {
+        name:  $('name')  ? $('name').value.trim()  || null : null,
+        city:  $('city')  ? $('city').value.trim()  : '',
+        phone: $('phone') ? $('phone').value.trim() : '',
+        pref:  $('pref')  ? $('pref').value.trim()  : ''
+      };
+
+      try {
+        const res  = await fetch('api/profile/save.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = null; }
+
+        const success = res.ok && data && !data.error &&
+                        (data.ok === true || !!data.user);
+
+        if (!success) {
+          if (msg) {
+            msg.textContent = data && data.error
+              ? data.error
+              : ('Помилка збереження профілю: ' + (text || ('HTTP ' + res.status)));
+            msg.className = 'note danger';
+          }
+          return;
+        }
+
+        const updatedUser = data.user || (data.data && data.data.user) || null;
+        if (updatedUser) fillProfile(updatedUser);
+
+        if ($('profileEdit')) $('profileEdit').style.display = 'none';
+        if ($('profileView')) $('profileView').style.display = '';
+
+        if (msg) {
+          msg.textContent = 'Профіль збережено';
+          msg.className = 'note success';
+          setTimeout(() => { msg.style.display = 'none'; }, 1500);
+        }
+
+      } catch (err) {
+        console.error(err);
+        if (msg) {
+          msg.textContent = 'Помилка мережі: ' + err.message;
+          msg.className = 'note danger';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
 
   const logoutBtn = $('logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
       try {
-        await fetch('api/auth/logout.php', { method: 'POST', credentials: 'include' });
+        await fetch('api/auth/logout.php', {
+          method: 'POST',
+          credentials: 'include'
+        });
       } catch {}
       location.href = 'index.html';
     });

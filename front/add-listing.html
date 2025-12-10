@@ -4,9 +4,11 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Додати оголошення – AutoMind</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+
   <link rel="stylesheet" href="assets/css/styles.css"/>
   <link rel="stylesheet" href="assets/css/add-listing.css"/>
   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
@@ -36,73 +38,110 @@
   <section class="section">
     <h2>Додати оголошення</h2>
 
-    <form id="listingForm" class="grid" style="gap:12px" enctype="multipart/form-data">
+    <form id="listingForm" class="listing-form" enctype="multipart/form-data">
+      <!-- Базова інформація -->
+      <div class="block">
+        <h3 class="block-title">Основна інформація</h3>
 
-      <input class="input" name="title" placeholder="Заголовок (напр. Corolla 1.6 AT)" required>
+        <input class="input" name="title" placeholder="Заголовок (напр. Corolla 1.6 AT)" required>
 
-      <div class="grid-2">
-        <input class="input" name="make"  placeholder="Марка">
-        <input class="input" name="model" placeholder="Модель">
-      </div>
+        <div class="grid-2">
+          <input class="input" name="make"  placeholder="Марка">
+          <input class="input" name="model" placeholder="Модель">
+        </div>
 
-      <div class="grid-3">
-        <input class="input" name="year" type="number" placeholder="Рік" required>
-        <input class="input" name="mileage_km" type="number" placeholder="Пробіг, км">
-        <input class="input" name="price_usd" type="number" placeholder="Ціна, $" required>
-      </div>
+        <div class="grid-3">
+          <input class="input" name="year" type="number" placeholder="Рік" required>
+          <input class="input" name="mileage_km" type="number" placeholder="Пробіг, км">
+          <input class="input" name="price_usd" type="number" placeholder="Ціна, $" required>
+        </div>
 
-      <!-- Тип/паливо/привід/КПП -->
-      <div class="grid-4">
-        <select class="input" name="body">
-          <option value="">Кузов</option>
-          <option>sedan</option><option>hatchback</option><option>wagon</option>
-          <option>suv</option><option>coupe</option><option>minivan</option><option>pickup</option>
-        </select>
-        <select class="input" name="fuel">
-          <option value="">Пальне</option>
-          <option>бензин</option><option>дизель</option><option>гібрид</option><option>електро</option><option>газ/бензин</option>
-        </select>
-        <select class="input" name="drive">
-          <option value="">Привід</option>
-          <option>FWD</option><option>RWD</option><option>AWD</option><option>4x4</option>
-        </select>
-        <select class="input" name="transmission">
-          <option value="">КПП</option>
-          <option>MT</option><option>AT</option><option>CVT</option><option>DCT</option>
-        </select>
+        <div class="grid-4">
+          <select class="input" name="body">
+            <option value="">Кузов</option>
+            <option>sedan</option>
+            <option>hatchback</option>
+            <option>wagon</option>
+            <option>suv</option>
+            <option>coupe</option>
+            <option>minivan</option>
+            <option>pickup</option>
+          </select>
+          <select class="input" name="fuel">
+            <option value="">Пальне</option>
+            <option>бензин</option>
+            <option>дизель</option>
+            <option>гібрид</option>
+            <option>електро</option>
+            <option>газ/бензин</option>
+          </select>
+          <select class="input" name="drive">
+            <option value="">Привід</option>
+            <option>FWD</option>
+            <option>RWD</option>
+            <option>AWD</option>
+            <option>4x4</option>
+          </select>
+          <select class="input" name="transmission">
+            <option value="">КПП</option>
+            <option>MT</option>
+            <option>AT</option>
+            <option>CVT</option>
+            <option>DCT</option>
+          </select>
+        </div>
       </div>
 
       <!-- Локація -->
-      <div class="grid-3">
-        <select class="input" id="region" name="region">
-          <option value="">Область</option>
-        </select>
-        <select class="input" id="city" name="city">
-          <option value="">Місто</option>
-        </select>
-        <input class="input" name="district" placeholder="Район/масив (необов'язково)">
+      <div class="block">
+        <h3 class="block-title">Локація</h3>
+
+        <div class="grid-3">
+          <select class="input" id="city" name="city">
+            <option value="">Місто</option>
+            <!-- Міста підставляються з add-listing.js -->
+ 
+        </div>
+
+        <!-- Приховані координати міста (записує add-listing.js) -->
+        <input type="hidden" name="lat" id="lat">
+        <input type="hidden" name="lng" id="lng">
       </div>
 
-      <!-- Приховані координати міста (записує add-listing.js) -->
-      <input type="hidden" name="lat" id="lat">
-      <input type="hidden" name="lng" id="lng">
-
-      <textarea class="input" name="description" placeholder="Опис" rows="5"></textarea>
+      <!-- Опис -->
+      <div class="block">
+        <h3 class="block-title">Опис авто</h3>
+        <textarea class="input" name="description" placeholder="Опишіть стан авто, комплектацію, історію обслуговування" rows="5"></textarea>
+      </div>
 
       <!-- Фото -->
-      <div class="uploader">
-        <div id="dropzone" class="dropzone">
-          <div class="row-between">
-            <strong>Фото</strong>
-            <small id="imgCount" class="muted">(0/10)</small>
+      <div class="block">
+        <h3 class="block-title">Фото</h3>
+
+        <div class="uploader">
+          <div id="dropzone" class="dropzone">
+            <div class="row-between">
+              <strong>Фото</strong>
+              <small id="imgCount" class="muted">(0/10)</small>
+            </div>
+            <p class="muted" style="margin:8px 0 12px">
+              Перетягніть сюди файли або натисніть кнопку
+            </p>
+            <label for="imagesInput" id="pickBtn" class="btn">Обрати файли</label>
+            <input id="imagesInput"
+                   type="file"
+                   name="images[]"
+                   accept="image/jpeg,image/png,image/webp"
+                   multiple
+                   class="visually-hidden">
+            <small class="muted" style="display:block;margin-top:8px">
+              JPG/PNG/WebP, до 6 МБ кожне, максимум 10 фото
+            </small>
           </div>
-          <p class="muted" style="margin:8px 0 12px">Перетягніть сюди або натисніть кнопку</p>
-          <label for="imagesInput" id="pickBtn" class="btn">Обрати файли</label>
-          <input id="imagesInput" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden">
-          <small class="muted" style="display:block;margin-top:8px">JPG/PNG/WebP, до 6 МБ кожне, максимум 10 фото</small>
+
+          <div id="previews" class="thumbs"></div>
+          <div id="imgErr" class="note warn" style="display:none;margin-top:8px"></div>
         </div>
-        <div id="previews" class="thumbs"></div>
-        <div id="imgErr" class="note warn" style="display:none;margin-top:8px"></div>
       </div>
 
       <!-- Технічні -->
@@ -110,10 +149,18 @@
         <summary><strong>Технічні характеристики</strong></summary>
         <div class="grid-3" style="margin-top:10px">
           <input class="input" name="vin" placeholder="VIN (17 символів)" pattern="[A-HJ-NPR-Z0-9]{17}">
-          <label class="check"><input type="checkbox" name="vin_public" value="1" checked><span>Показувати VIN</span></label>
+          <label class="check">
+            <input type="checkbox" name="vin_public" value="1" checked>
+            <span>Показувати VIN</span>
+          </label>
           <select class="input" name="euro_class">
             <option value="">Екостандарт</option>
-            <option>Euro 2</option><option>Euro 3</option><option>Euro 4</option><option>Euro 5</option><option>Euro 6</option><option>Euro 6d</option>
+            <option>Euro 2</option>
+            <option>Euro 3</option>
+            <option>Euro 4</option>
+            <option>Euro 5</option>
+            <option>Euro 6</option>
+            <option>Euro 6d</option>
           </select>
 
           <input class="input" name="engine_capacity_cc" type="number" placeholder="Об'єм, см³">
@@ -127,13 +174,17 @@
           <input class="input" name="wheel_size" placeholder="Диски (напр. R18)">
           <select class="input" name="tire_season">
             <option value="">Сезон гуми</option>
-            <option value="summer">Літня</option><option value="winter">Зимова</option><option value="allseason">Всесезон</option>
+            <option value="summer">Літня</option>
+            <option value="winter">Зимова</option>
+            <option value="allseason">Всесезон</option>
           </select>
           <div class="grid-2">
             <input class="input" name="tire_year" type="number" placeholder="Рік гуми">
             <select class="input" name="tire_condition">
               <option value="">Стан гуми</option>
-              <option value="new">Нова</option><option value="good">Добра</option><option value="used">Вживана</option>
+              <option value="new">Нова</option>
+              <option value="good">Добра</option>
+              <option value="used">Вживана</option>
             </select>
           </div>
 
@@ -148,15 +199,24 @@
       <details class="section-subtle">
         <summary><strong>Документи та історія</strong></summary>
         <div class="grid-3" style="margin-top:10px">
-          <label class="check"><input type="checkbox" name="customs_cleared" value="1" checked><span>Розмитнено</span></label>
-          <label class="check"><input type="checkbox" name="first_reg_ua" value="1"><span>Перша реєстрація в Україні</span></label>
+          <label class="check">
+            <input type="checkbox" name="customs_cleared" value="1" checked>
+            <span>Розмитнено</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="first_reg_ua" value="1">
+            <span>Перша реєстрація в Україні</span>
+          </label>
           <input class="input" name="inspection_valid" type="date" placeholder="ТО дійсний до">
 
           <input class="input" name="insurance_valid" type="date" placeholder="Страховка дійсна до">
           <input class="input" name="owners_count" type="number" min="0" placeholder="Кількість власників">
           <input class="input" name="keys_count" type="number" min="0" placeholder="Ключі, шт">
 
-          <label class="check"><input type="checkbox" name="service_book" value="1"><span>Є сервісна книжка</span></label>
+          <label class="check">
+            <input type="checkbox" name="service_book" value="1">
+            <span>Є сервісна книжка</span>
+          </label>
           <textarea class="input no-resize" name="service_history" rows="3" placeholder="Сервісна історія"></textarea>
           <textarea class="input no-resize" name="accident_notes" rows="3" placeholder="ДТП/ремонти/фарбування"></textarea>
         </div>
@@ -213,7 +273,8 @@
         </div>
       </details>
 
-      <div>
+      <!-- Кнопка збереження -->
+      <div class="form-actions">
         <button class="btn primary" type="submit">Зберегти</button>
         <span id="msg" class="note" style="display:none;margin-left:10px"></span>
       </div>
