@@ -1,5 +1,4 @@
-// assets/js/cabinet.js
-
+ 
 import {
   getSavedIds,
   isSaved,
@@ -11,7 +10,9 @@ import {
 
 const $ = (id) => document.getElementById(id);
 
-/* ---- auth ---- */
+let currentUser = null;
+
+ 
 async function apiMe() {
   const r = await fetch('api/auth/me.php', {
     headers: { 'Accept': 'application/json' },
@@ -20,21 +21,29 @@ async function apiMe() {
 
   const text = await r.text();
   let j;
-  try {
-    j = JSON.parse(text);
-  } catch {
-    return null;
-  }
+  try { j = JSON.parse(text); } catch { return null; }
 
   if (!r.ok) return null;
 
-  // підтримуємо і {ok:true,user:{...}}, і просто {user:{...}}
   if (j.user) return j.user;
   if (j.ok && j.data && j.data.user) return j.data.user;
+  if (j.ok && j.user) return j.user;
   return null;
 }
 
-/* ---- nav ---- */
+ 
+function fmtUah(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '0.00';
+  return n.toFixed(2);
+}
+
+function fmtPriceUSD(v){
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? ('$ ' + n.toLocaleString('en-US')) : '—';
+}
+
+ 
 function setActiveTab(tab) {
   document.querySelectorAll('#sideMenu .menu-item').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
@@ -49,7 +58,7 @@ function setActiveTab(tab) {
   if (tab === 'saved')      loadSaved();
 }
 
-/* ---- profile ---- */
+ 
 function fillProfile(u) {
   if (!u) return;
 
@@ -58,32 +67,44 @@ function fillProfile(u) {
   const phone = profile.phone ?? u.phone ?? '';
   const pref  = profile.pref  ?? u.pref  ?? '';
 
-  // шапка
-  if ($('uName'))  $('uName').textContent  = u.name  || 'користувач';
-  if ($('uEmail')) $('uEmail').textContent = u.email || '';
+   
+  const bal = u.balance_uah ?? u.balance ?? 0;
 
-  // перегляд
-  if ($('vName'))  $('vName').textContent  = u.name  || '—';
-  if ($('vEmail')) $('vEmail').textContent = u.email || '—';
-  if ($('vCity'))  $('vCity').textContent  = city    || '—';
-  if ($('vPhone')) $('vPhone').textContent = phone   || '—';
-  if ($('vPref'))  $('vPref').textContent  = pref    || '—';
+   
+  if ($('uName'))    $('uName').textContent  = u.name  || 'користувач';
+  if ($('uEmail'))   $('uEmail').textContent = u.email || '';
+  if ($('uBalance')) $('uBalance').textContent = fmtUah(bal);
 
-  // форма
+   
+  if ($('vName'))    $('vName').textContent  = u.name  || '—';
+  if ($('vEmail'))   $('vEmail').textContent = u.email || '—';
+  if ($('vCity'))    $('vCity').textContent  = city    || '—';
+  if ($('vPhone'))   $('vPhone').textContent = phone   || '—';
+  if ($('vPref'))    $('vPref').textContent  = pref    || '—';
+  if ($('vBalance')) $('vBalance').textContent = fmtUah(bal) + ' грн';
+
+   
   if ($('name'))  $('name').value  = u.name  || '';
   if ($('city'))  $('city').value  = city    || '';
   if ($('phone')) $('phone').value = phone   || '';
   if ($('pref'))  $('pref').value  = pref    || '';
 }
 
-/* ---- my listings ---- */
+function setBalanceUI(newBal){
+  if (!currentUser) currentUser = {};
+  currentUser.balance_uah = newBal;
+  if ($('uBalance')) $('uBalance').textContent = fmtUah(newBal);
+  if ($('vBalance')) $('vBalance').textContent = fmtUah(newBal) + ' грн';
+}
+
+ 
 const MY_LIMIT = 10;
 const myState = { page: 1, limit: MY_LIMIT, total: 0, pages: 1 };
 
 function cardHtml(x) {
   const img = x.image || 'https://placehold.co/520x340?text=No+photo';
   const mm  = [x.make, x.model].filter(Boolean).join(' ') || '—';
-  const price = x.price_usd ? `$ ${Number(x.price_usd).toLocaleString('en-US')}` : '—';
+  const price = fmtPriceUSD(x.price_usd);
   const mileage = x.mileage_km ? `${Number(x.mileage_km).toLocaleString('uk-UA')} км` : '—';
   const bodyFuel = [x.body, x.fuel].filter(Boolean).join(' / ') || '—';
   const driveTr  = [x.drive, x.transmission].filter(Boolean).join(' / ') || '—';
@@ -103,7 +124,6 @@ function cardHtml(x) {
           <span class="badge good">${price}</span>
         </div>
         <div class="muted">${x.city || '—'} · ${bodyFuel} · ${driveTr}</div>
-        <div class="mt-3"></div>
       </div>
     </a>
   </article>`;
@@ -229,11 +249,11 @@ async function loadMyListings(page = 1, { scrollTop = false } = {}) {
   }
 }
 
-/* ---- saved listings ---- */
+ 
 function savedCardHtml(x) {
   const img = x.image || 'https://placehold.co/520x340?text=No+photo';
   const mm  = [x.make, x.model].filter(Boolean).join(' ') || '—';
-  const price = x.price_usd ? `$ ${Number(x.price_usd).toLocaleString('en-US')}` : '—';
+  const price = fmtPriceUSD(x.price_usd);
   const mileage = x.mileage_km ? `${Number(x.mileage_km).toLocaleString('uk-UA')} км` : '—';
   const bodyFuel = [x.body, x.fuel].filter(Boolean).join(' / ') || '—';
   const driveTr  = [x.drive, x.transmission].filter(Boolean).join(' / ') || '—';
@@ -315,8 +335,9 @@ async function loadSaved() {
   list.appendChild(frag);
 }
 
-/* взаємодія з кнопками у збережених */
+ 
 document.addEventListener('click', (e) => {
+   
   const savedSection = $('savedListings');
   if (!savedSection || savedSection.style.display === 'none') return;
 
@@ -354,7 +375,7 @@ $('clearSavedBtn')?.addEventListener('click', () => {
   if ($('savedEmpty')) $('savedEmpty').style.display = '';
 });
 
-/* ---- init ---- */
+ 
 document.addEventListener('DOMContentLoaded', async () => {
   const me = await apiMe();
   if (!me) {
@@ -364,6 +385,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  currentUser = me;
+
   setSavedUser(me.id);
   fillProfile(me);
 
@@ -371,19 +394,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     b.addEventListener('click', () => setActiveTab(b.dataset.tab));
   });
 
-  if ($('editBtn')) {
-    $('editBtn').addEventListener('click', () => {
-      if ($('profileView')) $('profileView').style.display = 'none';
-      if ($('profileEdit')) $('profileEdit').style.display = '';
-    });
-  }
+  $('editBtn')?.addEventListener('click', () => {
+    if ($('profileView')) $('profileView').style.display = 'none';
+    if ($('profileEdit')) $('profileEdit').style.display = '';
+  });
 
-  if ($('cancelEditBtn')) {
-    $('cancelEditBtn').addEventListener('click', () => {
-      if ($('profileEdit')) $('profileEdit').style.display = 'none';
-      if ($('profileView')) $('profileView').style.display = '';
-    });
-  }
+  $('cancelEditBtn')?.addEventListener('click', () => {
+    if ($('profileEdit')) $('profileEdit').style.display = 'none';
+    if ($('profileView')) $('profileView').style.display = '';
+  });
 
   if ($('profileForm')) {
     $('profileForm').addEventListener('submit', async (e) => {
@@ -435,7 +454,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const updatedUser = data.user || (data.data && data.data.user) || null;
-        if (updatedUser) fillProfile(updatedUser);
+        if (updatedUser) {
+          currentUser = updatedUser;
+          fillProfile(updatedUser);
+        }
 
         if ($('profileEdit')) $('profileEdit').style.display = 'none';
         if ($('profileView')) $('profileView').style.display = '';
@@ -458,18 +480,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  const logoutBtn = $('logoutBtn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', async () => {
-      try {
-        await fetch('api/auth/logout.php', {
-          method: 'POST',
-          credentials: 'include'
-        });
-      } catch {}
-      location.href = 'index.html';
-    });
-  }
+  $('logoutBtn')?.addEventListener('click', async () => {
+    try {
+      await fetch('api/auth/logout.php', {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch {}
+    location.href = 'index.html';
+  });
 
   setActiveTab('profile');
 });

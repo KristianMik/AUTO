@@ -1,9 +1,9 @@
-// listing-detail.js — сторінка перегляду одного оголошення
+ 
 
 const viewEl = document.getElementById('view');
 const titleEl = document.getElementById('ttl');
 
-// Лайтбокс елементи
+ 
 const viewer    = document.getElementById('imgViewer');
 const viewerImg = document.getElementById('imgViewerImg');
 const viewerCap = document.getElementById('imgViewerCap');
@@ -11,8 +11,8 @@ const btnPrev   = viewer?.querySelector('.lb-prev');
 const btnNext   = viewer?.querySelector('.lb-next');
 const btnClose  = viewer?.querySelector('.lb-close');
 
-let images = [];      // масив URL-ів
-let current = -1;     // індекс активного фото
+let images = [];       
+let current = -1;      
 
 function qs(name){
   const v = new URLSearchParams(location.search).get(name);
@@ -53,7 +53,7 @@ function stepViewer(delta){
   viewerCap.innerHTML = `${current+1}/${images.length} · <a href="${url}" target="_blank" rel="noopener">Відкрити у вкладці</a>`;
 }
 
-// Події лайтбокса
+ 
 btnClose?.addEventListener('click', closeViewer);
 btnPrev ?.addEventListener('click', () => stepViewer(-1));
 btnNext ?.addEventListener('click', () => stepViewer(+1));
@@ -110,7 +110,7 @@ async function load(){
 
   const main = images[0];
 
-  // Рендер
+   
   viewEl.innerHTML = `
     <div class="layout">
       <!-- Галерея -->

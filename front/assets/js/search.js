@@ -1,4 +1,4 @@
-// assets/js/search.js — фільтри/сортування + сценарії + нумерована пагінація + ЗБЕРЕЖЕНІ
+ 
 import { isSaved, toggleSaved, onSavedChange } from './saved.js';
 
 const listEl    = document.getElementById('list');
@@ -211,7 +211,7 @@ async function loadPage(page=1, {scrollTop=false} = {}){
   }
 }
 
-/* форма <-> URL */
+ 
 function applyFormToQuery(){
   const sp = qs();
   const fd = new FormData(form);
@@ -236,7 +236,7 @@ function fillFormFromQuery(){
   if(sortSel) sortSel.value = sp.get('sort') || 'new';
 }
 
-/* ЗБЕРЕЖЕНІ: делегування */
+ 
 listEl.addEventListener('click', (e)=>{
   const btn = e.target.closest('.save-btn');
   if(!btn) return;
@@ -256,7 +256,7 @@ onSavedChange(() => {
   });
 });
 
-/* сценарії */
+ 
 const SCENARIOS = {
   city:      { body:'hatchback', transmission:'AT', year_min:'2012', mileage_max:'160000', sort:'new' },
   family:    { body:'minivan',   year_min:'2010',   price_max:'15000',             sort:'new' },
@@ -274,7 +274,7 @@ function applyScenarioIfAny() {
   history.replaceState(null, '', location.pathname + '?' + sp.toString());
 }
 
-/* події */
+ 
 let qDebounce = null;
 form?.q?.addEventListener('input', ()=>{
   if(qDebounce) clearTimeout(qDebounce);
@@ -305,7 +305,7 @@ sortSel?.addEventListener('change', ()=>{
   loadPage(1, {scrollTop:true});
 });
 
-/* старт */
+ 
 document.addEventListener('DOMContentLoaded', ()=>{
   applyScenarioIfAny();    
   const p = Math.max(1, parseInt(qs().get('page') || '1', 10));

@@ -1,5 +1,4 @@
 <?php
-// front/api/listings/nearest.php
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=UTF-8');
@@ -21,7 +20,6 @@ set_exception_handler(function(Throwable $e) {
 
 $pdo = db();
 
-// ---- поточний користувач ----
 $u = function_exists('current_user') ? current_user() : null;
 if (!$u && !empty($_SESSION['user_id'])) {
   $u = ['id' => (int)$_SESSION['user_id']];
@@ -36,7 +34,6 @@ if (!$u || empty($u['id'])) {
 }
 $uid = (int)$u['id'];
 
-// ---- карта міст -> координати (можеш доповнювати за потреби) ----
 $cityCoords = [
   'Київ'             => [50.450001, 30.523333],
   'Вінниця'          => [49.2331, 28.4682],
@@ -62,17 +59,11 @@ $cityCoords = [
   'Чернівці'         => [48.2915, 25.9403],
   'Чернігів'         => [51.5055, 31.2849],
   'Луцьк'            => [50.7472, 25.3254],
-  // можеш додати всі міста з select у кабінеті
 ];
-
-// ---- координати користувача ----
-// 1) спочатку пробуємо GET ?lat=...&lng=... (якщо колись захочеш юзати геолокацію браузера)
-// 2) якщо їх немає – беремо city з users.city і мапимо через $cityCoords
 
 $ulat = null;
 $ulng = null;
 
-// 1) з GET (опційно)
 if (isset($_GET['lat'], $_GET['lng'])) {
   $tmpLat = (float)$_GET['lat'];
   $tmpLng = (float)$_GET['lng'];
@@ -82,7 +73,6 @@ if (isset($_GET['lat'], $_GET['lng'])) {
   }
 }
 
-// 2) з профілю (місто)
 if ($ulat === null || $ulng === null) {
   $stmt = $pdo->prepare("SELECT city FROM users WHERE id = ? LIMIT 1");
   $stmt->execute([$uid]);
@@ -104,18 +94,15 @@ if ($ulat === null || $ulng === null) {
   exit;
 }
 
-// ---- ліміт результатів ----
 $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
 if ($limit < 1)  $limit = 1;
 if ($limit > 50) $limit = 50;
 
-// скільки оголошень беремо з БД для підрахунку (джерельний набір)
-$sourceLimit = max($limit * 8, 80);   // чим більше, тим точніше, але повільніше
+$sourceLimit = max($limit * 8, 80);  
 if ($sourceLimit > 500) {
   $sourceLimit = 500;
 }
 
-// ---- тягнемо оголошення, у яких є місто ----
 $stmt = $pdo->prepare("
   SELECT
     id,
@@ -137,13 +124,12 @@ $stmt->execute();
 
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// ---- рахунок відстаней у PHP ----
+
 $results = [];
 
 foreach ($rows as $row) {
   $cityName = trim((string)$row['city']);
   if ($cityName === '' || !isset($cityCoords[$cityName])) {
-    // якщо місто не у словнику – пропускаємо
     continue;
   }
 
@@ -158,7 +144,6 @@ foreach ($rows as $row) {
   $results[] = $row;
 }
 
-// сортуємо за відстанню
 usort($results, function(array $a, array $b) {
   $da = $a['distance_km'] ?? 0;
   $db = $b['distance_km'] ?? 0;
@@ -166,7 +151,6 @@ usort($results, function(array $a, array $b) {
   return ($da < $db) ? -1 : 1;
 });
 
-// топ N
 $items = array_slice($results, 0, $limit);
 
 echo json_encode([
@@ -176,10 +160,9 @@ echo json_encode([
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
 
-// ====== Haversine ======
 function haversineDistanceKm(float $lat1, float $lon1, float $lat2, float $lon2): float
 {
-  $R = 6371.0; // радіус Землі, км
+  $R = 6371.0; 
 
   $dLat = deg2rad($lat2 - $lat1);
   $dLon = deg2rad($lon2 - $lon1);

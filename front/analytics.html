@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="assets/css/analytics.css"/>
   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
 
-  <!-- Leaflet для мапи -->
+   
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-  <!-- Chart.js для графіків -->
+   
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -35,10 +35,7 @@
       <a class="btn primary" href="register.html">Реєстрація</a>
     </nav>
 
-    <button id="themeToggle"
-            class="btn ghost"
-            type="button"
-            aria-label="Перемкнути тему">🌙</button>
+    <button id="themeToggle" class="btn ghost" type="button" aria-label="Перемкнути тему">🌙</button>
   </div>
 </header>
 
@@ -46,7 +43,9 @@
   <div class="container mt-4">
     <div class="section">
       <h2>Середні ціни за моделями</h2>
-      <canvas id="avgChart"></canvas>
+      <div class="chart-wrap">
+        <canvas id="avgChart"></canvas>
+      </div>
     </div>
 
     <div class="section mt-4">
@@ -61,6 +60,9 @@
       <div id="map"></div>
 
       <ul id="nearestList" class="nearest-list mt-2"></ul>
+
+       
+      <div id="nearestPagination" class="pagination" style="display:none"></div>
     </div>
   </div>
 </main>
@@ -75,7 +77,5 @@
 <script type="module" src="assets/js/auth.js"></script>
 <script type="module" src="assets/js/analytics.js"></script>
 <script src="assets/js/theme.js"></script>
-<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script defer src="assets/js/nearby.js"></script>
 </body>
 </html>

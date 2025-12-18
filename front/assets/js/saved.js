@@ -1,16 +1,10 @@
-// assets/js/saved.js
+ 
 
-// Базовий ключ (глобальний / гість)
+ 
 let KEY = 'saved:listings';
 
-/**
- * Прив’язуємо ключ localStorage до конкретного користувача.
- * Викликаємо ПІСЛЯ того, як знаємо userId (наприклад, me.id).
- *
- * Для користувача з id = 5 ключ буде:
- *   saved:listings:u5
- * Якщо userId немає (гість) — повертаємось до 'saved:listings'.
- */
+
+
 export function setSavedUser(userId) {
   if (userId === undefined || userId === null || String(userId).trim() === '') {
     KEY = 'saved:listings';
@@ -25,7 +19,7 @@ export function setSavedUser(userId) {
   KEY = `saved:listings:${suffix}`;
 }
 
-// внутрішнє читання
+ 
 function _read() {
   try {
     const raw = localStorage.getItem(KEY);
@@ -40,7 +34,7 @@ function _read() {
   }
 }
 
-// внутрішній запис
+ 
 function _write(set) {
   const arr = Array.from(set);
   localStorage.setItem(KEY, JSON.stringify(arr));
@@ -49,7 +43,7 @@ function _write(set) {
   );
 }
 
-// публічні функції
+ 
 export function getSavedIds() {
   return Array.from(_read());
 }

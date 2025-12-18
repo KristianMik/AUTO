@@ -9,19 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 
-
   <link rel="stylesheet" href="assets/css/styles.css"/>
-
-
-
   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
   <link rel="stylesheet" href="assets/css/index.css"/>
 </head>
+
 <body>
 <header class="header">
   <div class="container nav">
     <div class="brand"><span class="logo"></span> AutoMind</div>
-
 
     <nav class="links">
       <a href="index.html">Головна</a>
@@ -40,7 +36,6 @@
   </div>
 </header>
 
-
 <main>
   <section class="hero">
     <div class="container">
@@ -55,6 +50,22 @@
         </div>
         <button class="btn primary" type="submit">Знайти авто</button>
       </form>
+
+       
+      <div class="feat-section mt-5">
+        <div class="feat-head">
+          <h2 class="feat-title">Рекомендовані оголошення</h2>
+        </div>
+
+        <div class="feat-shell">
+          <button class="feat-float prev" id="featPrev" type="button" aria-label="Назад">‹</button>
+          <button class="feat-float next" id="featNext" type="button" aria-label="Вперед">›</button>
+
+          <div class="feat-track" id="featTrack"></div>
+        </div>
+
+        <p class="muted feat-msg" id="featMsg"></p>
+      </div>
 
       <div class="chips">
         <a class="chip"
@@ -114,9 +125,11 @@
     <div class="mt-3"><small>© 2025 AutoMind</small></div>
   </div>
 </footer>
+
 <script type="module" src="assets/js/app.js"></script>
-<script src="assets/js/auth.js"></script> 
+<script src="assets/js/auth.js"></script>
 <script src="assets/js/search.js"></script>
 <script src="assets/js/theme.js"></script>
+<script src="assets/js/home-slider.js"></script>
 </body>
 </html>

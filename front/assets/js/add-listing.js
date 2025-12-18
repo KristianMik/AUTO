@@ -1,10 +1,7 @@
-// assets/js/add-listing.js
-
 console.info('[add-listing.js] loaded');
 
 const $ = (id) => document.getElementById(id);
 
-// Фіксовані координати для міст України
 const fallbackCities = {
   'Київ':             [50.450001, 30.523333],
   'Львів':            [49.842957, 24.031111],
@@ -36,10 +33,8 @@ let currentUser = null;
 const form = $('listingForm');
 const msg  = $('msg');
 
-// Функція, яку фото-блок використає, щоб підкинути існуючі фото при редагуванні
 let applyExistingPhotos = null;
 
-/* ---- повідомлення ---- */
 function setMsg(text, kind = 'warn') {
   if (!msg) return;
   msg.className = 'note ' + (kind === 'err' ? 'danger' : kind);
@@ -51,7 +46,6 @@ function clearMsg() {
   msg.style.display = 'none';
 }
 
-/* ---- apiMe ---- */
 async function apiMe() {
   const r = await fetch('api/auth/me.php', {
     headers: { 'Accept': 'application/json' },
@@ -65,7 +59,6 @@ async function apiMe() {
   }
 }
 
-/* ---- helpers ---- */
 function qsId() {
   const id = new URLSearchParams(location.search).get('id');
   return id && /^\d+$/.test(id) ? Number(id) : null;
@@ -86,7 +79,6 @@ function getNum(form, name) {
   return Number.isFinite(n) ? n : null;
 }
 
-/* ---- координати по місту ---- */
 function updateLatLngFromCity() {
   if (!form) return;
   const cityEl = form.elements['city'];
@@ -106,25 +98,20 @@ function updateLatLngFromCity() {
   }
 }
 
-/* ---- заповнюємо select "Місто" ---- */
 function populateCitySelect() {
   if (!form) return;
   const cityEl = form.elements['city'] || $('city');
   if (!cityEl) return;
 
-  // зберігаємо поточне значення, якщо є
   const current = cityEl.value;
 
-  // шукаємо плейсхолдер "Місто"
   const placeholder =
     cityEl.querySelector('option[value=""]') ||
     cityEl.options[0] ||
     null;
 
-  // чистимо список
   cityEl.innerHTML = '';
 
-  // додаємо плейсхолдер
   if (placeholder) {
     placeholder.value = '';
     placeholder.textContent = placeholder.textContent || 'Місто';
@@ -136,7 +123,6 @@ function populateCitySelect() {
     cityEl.appendChild(opt);
   }
 
-  // додаємо міста
   const cities = Object.keys(fallbackCities).sort((a, b) => a.localeCompare(b, 'uk'));
   for (const name of cities) {
     const opt = document.createElement('option');
@@ -145,13 +131,11 @@ function populateCitySelect() {
     cityEl.appendChild(opt);
   }
 
-  // якщо редагуємо й місто вже є — виставляємо його
   if (current && fallbackCities[current]) {
     cityEl.value = current;
   }
 }
 
-/* ---- формуємо payload з форми (для чисел/булів) ---- */
 function formToPayload(form) {
   const payload = {
     title:          getVal(form, 'title'),
@@ -207,7 +191,6 @@ function formToPayload(form) {
     service_book:        0
   };
 
-  // чекбокси boolean (1/0)
   const boolNames = [
     'vin_public',
     'customs_cleared',
@@ -223,14 +206,13 @@ function formToPayload(form) {
     payload[name] = el.checked ? 1 : 0;
   });
 
-  // опції features[] (чекбокси)
+
   const featNodes = form.querySelectorAll('input[name="features[]"]:checked');
   const feats = Array.from(featNodes).map(el => el.value);
   if (feats.length) {
     payload.features = feats;
   }
 
-  // координати по місту
   const city = (payload.city || '').trim();
   if (city && fallbackCities[city]) {
     const [lat, lng] = fallbackCities[city];
@@ -246,13 +228,11 @@ function formToPayload(form) {
   return payload;
 }
 
-/* ---- заповнення форми даними оголошення ---- */
 function setField(name, value) {
   if (!form) return;
   let el = form.elements[name] || document.getElementById(name);
   if (!el) return;
 
-  // якщо RadioNodeList / NodeList — пропускаємо (для features[] є окрема логіка)
   if (NodeList.prototype.isPrototypeOf(el) || Array.isArray(el)) {
     return;
   }
@@ -343,7 +323,6 @@ function fillFormFromListing(x) {
   if (submitBtn) submitBtn.textContent = 'Зберегти зміни';
 }
 
-/* ---- завантаження оголошення для редагування ---- */
 async function loadForEdit(id) {
   setMsg('Завантаження оголошення…', 'info');
 
@@ -371,7 +350,6 @@ async function loadForEdit(id) {
   const item = data.item;
   fillFormFromListing(item);
 
-  // підкинемо існуючі фото в превʼю, якщо фото-блок уже ініціалізувався
   if (typeof applyExistingPhotos === 'function') {
     applyExistingPhotos(item);
   }
@@ -379,11 +357,9 @@ async function loadForEdit(id) {
   clearMsg();
 }
 
-/* ---- старт ---- */
 document.addEventListener('DOMContentLoaded', async () => {
   if (!form) return;
 
-  // заповнюємо список міст
   populateCitySelect();
 
   const cityEl = form.elements['city'] || $('city');
@@ -391,7 +367,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     cityEl.addEventListener('change', updateLatLngFromCity);
   }
 
-  /* ====== ФОТО: превʼю + існуючі фото при редагуванні ====== */
 
   const dropzone = $('dropzone');
   const imgInput = $('imagesInput');
@@ -399,7 +374,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const imgErr   = $('imgErr');
   const imgCount = $('imgCount');
 
-  // лайтбокс
+
   const viewer    = $('imgViewer');
   const viewerImg = $('imgViewerImg');
   const viewerCap = $('imgViewerCap');
@@ -408,17 +383,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   const btnClose  = viewer ? viewer.querySelector('.lb-close') : null;
 
   const MAX_FILES = 10;
-  const MAX_SIZE  = 6 * 1024 * 1024; // 6MB
+  const MAX_SIZE  = 6 * 1024 * 1024; 
   const ALLOWED   = ['image/jpeg', 'image/png', 'image/webp'];
 
-  // існуючі фото з сервера
-  let existingImages = []; // {id?, url, name?}
 
-  // нові фото з клієнта
-  let selected = [];       // File[]
+  let existingImages = []; 
 
-  // спільна галерея для превʼю/лайтбокса
-  let gallery = [];        // [{kind:'existing',...} | {kind:'new',...}]
+
+  let selected = [];       
+
+
+  let gallery = [];        
   let currentIndex = -1;
 
   const showErr = (m) => {
@@ -660,7 +635,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateCount();
   };
 
-  /* ====== КІНЕЦЬ ФОТО-БЛОКУ ====== */
 
   currentUser = await apiMe();
 
@@ -674,7 +648,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const payload = formToPayload(form);
     const fd = new FormData();
 
-    // додаємо всі скалярні поля payload
+    // додано всі скалярні поля payload
     for (const [k, v] of Object.entries(payload)) {
       if (v === null || v === undefined) continue;
       if (Array.isArray(v)) {
@@ -684,7 +658,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    // додаткові поля (id при оновленні тощо)
+    // додаткові поля 
     for (const [k, v] of Object.entries(extraFields)) {
       if (v === null || v === undefined) continue;
       fd.append(k, String(v));
@@ -734,7 +708,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       let data;
       if (editingId) {
-        // оновлення: відправляємо FormData з id + новими фото
+        // оновлення: відправка FormData з id + новими фото
         data = await apiMultipart('api/listings/update.php', { id: editingId });
       } else {
         // створення

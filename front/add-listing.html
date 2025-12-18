@@ -39,7 +39,7 @@
     <h2>Додати оголошення</h2>
 
     <form id="listingForm" class="listing-form" enctype="multipart/form-data">
-      <!-- Базова інформація -->
+       
       <div class="block">
         <h3 class="block-title">Основна інформація</h3>
 
@@ -92,29 +92,29 @@
         </div>
       </div>
 
-      <!-- Локація -->
+       
       <div class="block">
         <h3 class="block-title">Локація</h3>
 
         <div class="grid-3">
           <select class="input" id="city" name="city">
             <option value="">Місто</option>
-            <!-- Міста підставляються з add-listing.js -->
+             
  
         </div>
 
-        <!-- Приховані координати міста (записує add-listing.js) -->
+         
         <input type="hidden" name="lat" id="lat">
         <input type="hidden" name="lng" id="lng">
       </div>
 
-      <!-- Опис -->
+       
       <div class="block">
         <h3 class="block-title">Опис авто</h3>
         <textarea class="input" name="description" placeholder="Опишіть стан авто, комплектацію, історію обслуговування" rows="5"></textarea>
       </div>
 
-      <!-- Фото -->
+       
       <div class="block">
         <h3 class="block-title">Фото</h3>
 
@@ -144,7 +144,7 @@
         </div>
       </div>
 
-      <!-- Технічні -->
+       
       <details class="section-subtle">
         <summary><strong>Технічні характеристики</strong></summary>
         <div class="grid-3" style="margin-top:10px">
@@ -195,7 +195,7 @@
         </div>
       </details>
 
-      <!-- Документи -->
+       
       <details class="section-subtle">
         <summary><strong>Документи та історія</strong></summary>
         <div class="grid-3" style="margin-top:10px">
@@ -222,7 +222,7 @@
         </div>
       </details>
 
-      <!-- Опції -->
+       
       <details class="section-subtle">
         <summary><strong>Опції та безпека</strong></summary>
         <div class="checklist" style="margin-top:10px">
@@ -248,7 +248,7 @@
         </div>
       </details>
 
-      <!-- Контакти -->
+       
       <details class="section-subtle">
         <summary><strong>Контакти та умови продажу</strong></summary>
         <div class="grid-3" style="margin-top:10px">
@@ -273,7 +273,7 @@
         </div>
       </details>
 
-      <!-- Кнопка збереження -->
+       
       <div class="form-actions">
         <button class="btn primary" type="submit">Зберегти</button>
         <span id="msg" class="note" style="display:none;margin-left:10px"></span>
@@ -293,7 +293,7 @@
 <script src="assets/js/add-listing.js?v=50"></script>
 <script src="assets/js/theme.js"></script>
 
-<!-- Лайтбокс -->
+ 
 <div id="imgViewer" class="lightbox" hidden>
   <button type="button" class="lb-btn lb-close" aria-label="Закрити">&times;</button>
   <button type="button" class="lb-btn lb-prev"  aria-label="Попереднє">&#10094;</button>

@@ -1,5 +1,4 @@
 <?php
-// front/api/listings/update.php
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=UTF-8');
@@ -18,7 +17,6 @@ set_exception_handler(function($e){
 
 $pdo = db();
 
-/* ---- поточний користувач ---- */
 $u = function_exists('current_user') ? current_user() : null;
 if(!$u && !empty($_SESSION['user_id'])){
     $u = ['id' => (int)$_SESSION['user_id']];
@@ -30,9 +28,8 @@ if(!$u){
 }
 $uid = (int)$u['id'];
 
-/* ---- константи для фото ---- */
 $MAX_FILES = 10;
-$MAX_SIZE  = 6 * 1024 * 1024; // 6MB
+$MAX_SIZE  = 6 * 1024 * 1024; 
 
 function collectUploads(): array {
     $out = [];
@@ -53,15 +50,12 @@ function collectUploads(): array {
     return $out;
 }
 
-/* ---- вхідні дані: JSON або FormData ---- */
 $ct = $_SERVER['CONTENT_TYPE'] ?? '';
 
 if (stripos($ct, 'application/json') !== false) {
-    // старий варіант — JSON
     $raw = file_get_contents('php://input');
     $payload = json_decode($raw, true);
 } else {
-    // новий варіант — FormData (multipart/form-data)
     $payload = $_POST;
 }
 
@@ -71,7 +65,6 @@ if (!is_array($payload)) {
     exit;
 }
 
-/* ---- id оголошення ---- */
 $id = 0;
 if (isset($payload['id'])) {
     $id = (int)$payload['id'];
@@ -85,7 +78,6 @@ if ($id <= 0) {
     exit;
 }
 
-/* ---- перевіряємо, що це оголошення цього користувача ---- */
 $stmt = $pdo->prepare('SELECT id, user_id, image FROM listings WHERE id = :id LIMIT 1');
 $stmt->execute([':id' => $id]);
 $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -104,8 +96,6 @@ if((int)$row['user_id'] !== $uid){
 
 $currentCover = $row['image'] ?? null;
 
-/* ---- які поля дозволено змінювати ---- */
-/*  Розширив список, щоб можна було редагувати всі поля з форми add-listing.html  */
 $allowed = [
     'title', 'description',
     'make', 'model', 'year',
@@ -123,7 +113,6 @@ $allowed = [
     'contact_telegram', 'contact_viber', 'contact_whatsapp',
     'contact_hours',
 
-    // додаткові поля з create.php
     'wheel_size', 'tire_season', 'tire_year', 'tire_condition',
     'customs_cleared', 'first_reg_ua', 'service_book',
     'service_history', 'accident_notes',
@@ -132,7 +121,6 @@ $allowed = [
     'region', 'district',
 ];
 
-/* ---- формуємо SET для UPDATE ---- */
 $set    = [];
 $params = [':id' => $id];
 
@@ -143,10 +131,8 @@ foreach ($allowed as $field) {
     }
 }
 
-/* ---- features[] (опції) ---- */
 $hasFeaturesPost = isset($_POST['features']) && is_array($_POST['features']);
 
-/* ---- нові фото з форми ---- */
 $uploads = collectUploads();
 $hasUploads = !empty($uploads);
 
@@ -156,25 +142,21 @@ if ($hasUploads && count($uploads) > $MAX_FILES) {
     exit;
 }
 
-/* Якщо взагалі немає змін — повертаємо помилку */
 if (!$set && !$hasFeaturesPost && !$hasUploads) {
     echo json_encode(['ok'=>false, 'error'=>'Немає полів для оновлення'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-/* ---- починаємо транзакцію ---- */
 $pdo->beginTransaction();
 
 try {
 
-    /* ---- оновлюємо основні поля listings ---- */
     if ($set) {
         $sql = 'UPDATE listings SET '.implode(', ', $set).' WHERE id = :id';
         $st  = $pdo->prepare($sql);
         $st->execute($params);
     }
 
-    /* ---- оновлення features_json, якщо є колонка і прийшли features[] ---- */
     $colsExisting = [];
     foreach ($pdo->query("DESCRIBE listings") as $r) {
         $colsExisting[] = $r['Field'];
@@ -191,10 +173,8 @@ try {
         ]);
     }
 
-    /* ---- додавання нових фото ---- */
     if ($hasUploads) {
-        // Папка uploads/listings (як у create.php)
-        $webRoot = realpath(dirname(__DIR__, 2)); // .../front
+        $webRoot = realpath(dirname(__DIR__, 2)); 
         if ($webRoot === false) {
             throw new RuntimeException('Не знайдено web root');
         }
@@ -203,7 +183,6 @@ try {
             throw new RuntimeException('Не вдалося створити папку uploads/listings');
         }
 
-        // поточний max sort_order
         $stmtMax = $pdo->prepare("SELECT COALESCE(MAX(sort_order), -1) AS max_sort FROM listing_images WHERE listing_id = :lid");
         $stmtMax->execute([':lid' => $id]);
         $maxSort = (int)$stmtMax->fetchColumn();
@@ -246,37 +225,33 @@ try {
             }
             @chmod($dest, 0644);
 
-            // База застосунку (без /api) — так само, як у create.php
+
             $appBase = rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/'))), '/');
             if ($appBase === '/' || $appBase === '\\') {
                 $appBase = '';
             }
             $url = $appBase . '/uploads/listings/' . $name;
 
-            // додаємо в listing_images
+
             $stmtImg->execute([
                 ':lid'  => $id,
                 ':url'  => $url,
                 ':sort' => $sort++,
             ]);
 
-            // якщо обкладинки ще немає — перше нове фото стає обкладинкою
             if ($imageCover === null || $imageCover === '') {
                 $imageCover = $url;
             }
         }
 
-        // якщо обкладинка змінилась — оновлюємо listings.image
         if ($imageCover !== $currentCover && $imageCover !== null && $imageCover !== '') {
             $pdo->prepare("UPDATE listings SET image = :img WHERE id = :id")
                 ->execute([':img' => $imageCover, ':id' => $id]);
         }
     }
 
-    /* ---- коміт ---- */
     $pdo->commit();
 
-    // повертаємо оновлений запис
     $stmt = $pdo->prepare('SELECT * FROM listings WHERE id = :id');
     $stmt->execute([':id' => $id]);
     $item = $stmt->fetch(PDO::FETCH_ASSOC);

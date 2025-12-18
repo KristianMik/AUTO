@@ -9,7 +9,7 @@ const car = CARS.find(x=>x.id===id);
 if(!car){ $('.container').innerHTML = '<div class="section">Авто не знайдено</div>'; return; }
 
 
-// заголовки
+ 
 $('#title').textContent = `${car.make} ${car.model} ${car.year} – ${fmt(car.price_usd)} $`;
 $('#desc').textContent = car.description||'';
 $('#city').textContent = car.city||'';
@@ -28,7 +28,7 @@ $('#market').classList.add(devCls);
 $('#market').textContent = `Ринок: ${dev>0?'+':''}${dev}%`;
 
 
-// графік ціни
+ 
 const key = `${car.make}|${car.model}|${car.year}`;
 const series = PRICE_HISTORY[key] || [];
 if(series.length){

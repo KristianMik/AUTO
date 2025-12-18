@@ -1,11 +1,7 @@
-/* ===== СПИСОК ОГОЛОШЕНЬ ========================================= */
-
-/* секція списку */
 .section{
   margin:24px 0;
 }
 
-/* верхня панель: заголовок + "Знайдено N..." */
 .toolbar{
   display:flex;
   justify-content:space-between;
@@ -13,35 +9,27 @@
   gap:12px;
   margin-bottom:16px;
 }
-.toolbar h2{
-  margin:0;
-}
-.toolbar .muted{
-  font-size:14px;
-}
+.toolbar h2{ margin:0; }
+.toolbar .muted{ font-size:14px; }
 
-/* контейнер із картками — базовий режим: список */
 #list{
   display:flex;
   flex-direction:column;
   gap:12px;
 }
 
-/* режим "картки в ряд" (якщо JS додає клас .cards) */
 #list.cards{
   display:flex;
   flex-direction:column;
   gap:12px;
 }
 
-/* режим "сітка" для сторінки "Усі оголошення" */
 #list.grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(520px,1fr));
   gap:12px;
 }
 
-/* сама картка оголошення */
 .card{
   border-radius:16px;
   background:var(--panel);
@@ -49,20 +37,17 @@
   padding:10px 14px;
 }
 
-/* рядок усередині картки: зліва картинка, справа текст */
 .rowh{
   display:flex;
   gap:16px;
   align-items:stretch;
 }
 
-/* у режимі сітки — трохи компактніше й із внутрішнім відступом */
 #list.grid .rowh{
   gap:12px;
   padding:12px;
 }
 
-/* обгортка для прев’ю (загальний стиль) */
 .thumb-wrap{
   flex:0 0 220px;
   max-width:220px;
@@ -81,7 +66,6 @@
   display:block;
 }
 
-/* у режимі сітки — більша картинка й інший фон */
 #list.grid .thumb-wrap{
   flex:0 0 260px;
   width:260px;
@@ -90,14 +74,9 @@
   background:#0b1220;
 }
 
-#list.grid .thumb{
-  object-fit:contain;
-}
+#list.grid .thumb{ object-fit:contain; }
 
-/* текстова частина */
-.card-body{
-  color:var(--text);
-}
+.card-body{ color:var(--text); }
 
 .card-body h3{
   margin:0 0 8px;
@@ -109,7 +88,6 @@
   color:var(--muted);
 }
 
-/* бейджі під заголовком */
 .badges{
   display:flex;
   flex-wrap:wrap;
@@ -117,36 +95,49 @@
   margin:6px 0;
 }
 
-/* ===== ПАГІНАЦІЯ (така ж, як на search.html) ===================== */
-
 .pagination{
   display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  justify-content:center;
   align-items:center;
-  margin-top:16px;
+  justify-content:center;
+  gap:6px;
+
+  width:max-content;
+  max-width:100%;
+  margin:16px auto 0;
+
+  padding:6px;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--border);
+
+  flex-wrap:nowrap;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
 }
 
 .page-btn{
+  height:32px;
   min-width:32px;
-  padding:6px 10px;
-  border-radius:999px;
+  padding:0 10px;
+  border-radius:10px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
   border:1px solid var(--border);
   background:var(--panel-2);
   color:var(--text);
-  font:500 14px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  font:600 14px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   cursor:pointer;
-  transition:
-    background .15s ease,
-    color .15s ease,
-    transform .06s ease,
-    opacity .15s ease;
+
+  transition: background .15s ease, transform .06s ease, opacity .15s ease;
 }
 
-.page-btn:hover:not(:disabled){
-  transform:translateY(1px);
+.page-btn:hover:not(:disabled):not(.active){
   background:var(--panel);
+  transform:translateY(1px);
 }
 
 .page-btn.active{
@@ -154,26 +145,24 @@
   border-color:var(--primary);
   color:#001018;
   cursor:default;
+  transform:none;
 }
 
 .page-btn:disabled{
-  opacity:.5;
+  opacity:.55;
   cursor:default;
+  transform:none;
 }
 
 .page-ellipsis{
-  padding:0 4px;
+  padding:0 6px;
   color:var(--muted);
+  user-select:none;
 }
 
-/* ===== АДАПТИВ =================================================== */
-
 @media (max-width: 768px){
-  .rowh{
-    flex-direction:column;
-  }
+  .rowh{ flex-direction:column; }
 
-  /* у сітці картинка на всю ширину на мобільних */
   #list.grid .thumb-wrap{
     width:100%;
     max-width:none;

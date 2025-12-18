@@ -1,5 +1,4 @@
 <?php
-// front/api/auth/me.php
 declare(strict_types=1);
 
 require __DIR__ . '/../_bootstrap.php';

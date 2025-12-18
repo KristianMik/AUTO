@@ -1,4 +1,4 @@
-// assets/js/list-all.js — усі оголошення з нумерованою пагінацією
+ 
 const listEl   = document.getElementById('list');
 const pagerEl  = document.getElementById('pagerAll');
 const summaryEl= document.getElementById('summary');

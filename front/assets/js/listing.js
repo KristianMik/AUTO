@@ -1,4 +1,4 @@
-// Вивід усіх оголошень з пагінацією по 12 шт на сторінку
+ 
 
 const listEl    = document.getElementById('list');
 const pagerEl   = document.getElementById('pagerAll');
@@ -39,7 +39,7 @@ function cardHtml(x){
 }
 
 let currentPage = 1;
-const limit = 12; // ✅ ТУТ: максимум 12 оголошень на сторінку
+const limit = 12;  
 
 let totalItems = 0;
 let totalPages = 1;
@@ -89,7 +89,7 @@ async function fetchPage(page){
 
   const items = data.items || [];
 
-  // Очікується від API: total, page, total_pages (якщо зробиш на бекенді)
+   
   totalItems = typeof data.total === 'number' ? data.total : items.length;
   totalPages = data.total_pages || Math.max(1, Math.ceil(totalItems / limit));
   currentPage = data.page || page;
@@ -156,7 +156,7 @@ function renderPager(){
     pagerEl.appendChild(span);
   };
 
-  // Кнопка "Назад"
+   
   makeBtn('‹', currentPage - 1, { disabled: currentPage === 1 });
 
   
@@ -177,7 +177,7 @@ function renderPager(){
     addPageBtn(totalPages);
   }
 
-  // Кнопка "Вперед"
+   
   makeBtn('›', currentPage + 1, { disabled: currentPage === totalPages });
 }
 

@@ -1,5 +1,3 @@
-/* ===== Перемикач теми ===== */
-
 :root {
   --switch-track-light: #ffe7a3;
   --switch-thumb-light: #ffcf3b;
@@ -47,7 +45,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateX(32px); /* за замовчуванням – темна тема, кружечок справа */
+  transform: translateX(32px); 
   transition: transform .25s ease, background .25s ease;
 }
 
@@ -78,7 +76,7 @@ html.theme-light .theme-switch__track {
 
 html.theme-light .theme-switch__thumb {
   background: var(--switch-thumb-light);
-  transform: translateX(0); /* світла тема – кружечок зліва */
+  transform: translateX(0); 
 }
 
 html.theme-light .theme-switch__icon--sun {

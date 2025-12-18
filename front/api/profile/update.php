@@ -14,14 +14,13 @@ $pref = trim($in['pref'] ?? '');
 $pdo = db();
 $pdo->beginTransaction();
 try {
-  // опційно оновити ім'я
+
   if($name !== null){
     if(mb_strlen($name) < 2) { $pdo->rollBack(); json_err('Імʼя закоротке'); }
     $st1 = $pdo->prepare('UPDATE users SET name=? WHERE id=?');
     $st1->execute([$name, $user['id']]);
   }
 
-  // профіль
   $st2 = $pdo->prepare('INSERT INTO user_profiles (user_id,city,phone,pref)
                         VALUES (?,?,?,?)
                         ON DUPLICATE KEY UPDATE
@@ -33,8 +32,8 @@ try {
 
   $pdo->commit();
 
-  // побудувати оновленого користувача
-  $_SESSION['uid'] = $user['id']; // гарантуємо активність
+
+  $_SESSION['uid'] = $user['id']; 
   $updated = current_user();
   json_ok(['user'=>$updated]);
 

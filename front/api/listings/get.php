@@ -15,7 +15,6 @@ set_exception_handler(function($e){
 
 $pdo = db();
 
-// id має пріоритет над slug
 $id   = isset($_GET['id'])   ? (int)$_GET['id'] : 0;
 $slug = isset($_GET['slug']) ? trim((string)$_GET['slug']) : '';
 
@@ -25,14 +24,12 @@ if ($id <= 0 && $slug === '') {
   exit;
 }
 
-// Абсолютний URL (враховує підкаталог застосунку, працює за проксі)
 function abs_url(string $u): string {
   $u = trim($u);
   if ($u === '') return $u;
   if (preg_match('~^https?://~i', $u)) return $u;
 
-  // база застосунку (без /api)
-  $appBase = rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/'))), '/'); // "/practic" або ""
+  $appBase = rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/'))), '/'); 
   if ($appBase === '/' || $appBase === '\\') $appBase = '';
 
   if ($u[0] !== '/') $u = '/'.$u;
@@ -47,7 +44,6 @@ function abs_url(string $u): string {
   return $proto.'://'.$host.$u;
 }
 
-// --- сам лістинг
 if ($id > 0) {
   $stmt = $pdo->prepare("SELECT * FROM listings WHERE id = ? LIMIT 1");
   $stmt->execute([$id]);
@@ -63,29 +59,24 @@ if (!$row) {
   exit;
 }
 
-// --- фото
 $imgs = $pdo->prepare("SELECT url FROM listing_images WHERE listing_id = ? ORDER BY sort_order ASC, id ASC");
 $imgs->execute([(int)$row['id']]);
 $images = array_map(fn($r)=> (string)$r['url'], $imgs->fetchAll(PDO::FETCH_ASSOC));
 
-// додати обкладинку першим (і прибрати дубль)
 if (!empty($row['image'])) {
   $cover = (string)$row['image'];
   $images = array_values(array_unique(array_merge([$cover], $images)));
 }
 
-// перетворити в абсолютні URL
 $images = array_map('abs_url', $images);
 if (!empty($row['image'])) $row['image'] = abs_url((string)$row['image']);
 
-// features_json -> features[]
 $features = [];
 if (!empty($row['features_json'])) {
   $tmp = json_decode((string)$row['features_json'], true);
   if (is_array($tmp)) $features = $tmp;
 }
 
-// привести bool-поля до 0/1
 $bools = ['vin_public','customs_cleared','first_reg_ua','service_book','price_negotiable','trade_in_possible','financing_possible'];
 foreach ($bools as $b) {
   if (array_key_exists($b, $row)) $row[$b] = (int)$row[$b];

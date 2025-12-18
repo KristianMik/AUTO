@@ -1,5 +1,4 @@
 <?php
-// front/api/listings/delete.php
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=UTF-8');
@@ -18,7 +17,6 @@ set_exception_handler(function($e){
 
 $pdo = db();
 
-// поточний користувач
 $u = function_exists('current_user') ? current_user() : null;
 if(!$u && !empty($_SESSION['user_id'])){
     $u = ['id' => (int)$_SESSION['user_id']];
@@ -30,7 +28,6 @@ if(!$u){
 }
 $uid = (int)$u['id'];
 
-// читаємо JSON { "id": 123 }
 $raw = file_get_contents('php://input');
 $payload = json_decode($raw, true);
 $id = isset($payload['id']) ? (int)$payload['id'] : 0;
@@ -41,7 +38,6 @@ if($id <= 0){
     exit;
 }
 
-// перевіряємо, що оголошення існує і належить користувачу
 $stmt = $pdo->prepare('SELECT id, user_id FROM listings WHERE id = :id LIMIT 1');
 $stmt->execute([':id' => $id]);
 $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -58,12 +54,8 @@ if((int)$row['user_id'] !== $uid){
     exit;
 }
 
-// видаляємо (якщо є повʼязані таблиці, можна додати каскад)
 $pdo->beginTransaction();
 try {
-    // приклад: якщо є таблиця із фото, видаляємо спочатку їх
-    // $pdo->prepare('DELETE FROM listing_images WHERE listing_id = :id')->execute([':id'=>$id]);
-
     $pdo->prepare('DELETE FROM listings WHERE id = :id')->execute([':id' => $id]);
     $pdo->commit();
 

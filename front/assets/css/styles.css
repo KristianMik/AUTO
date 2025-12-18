@@ -1,13 +1,10 @@
-/* ===== ТЕМИ ===================================================== */
-/* Порожній стан "Мої оголошення" */
-/* Шапка "Мої оголошення" — по центру */
 #myListings .toolbar{
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
   gap:8px;
-  margin-bottom:24px; /* відстань між кнопкою та списком оголошень */
+  margin-bottom:24px; 
 }
 
 #myListings .toolbar h3{
@@ -19,12 +16,10 @@
   max-width:520px;
 }
 
-/* кнопка під текстом, теж по центру */
 #myListings .toolbar .btn{
   margin-top:6px;
 }
 
-/* трохи повітря перед картками (якщо хочеш ще більше) */
 #myListings .list-grid{
   margin-top:4px;
 }
@@ -45,7 +40,6 @@
   margin:0 0 14px;
 }
 
-/* Темна тема за замовчуванням */
 :root{
   color-scheme: dark;
 
@@ -65,7 +59,6 @@
   --info:#3B82F6;
 }
 
-/* Світла тема – коли <html data-theme="light"> */
 html[data-theme="light"]{
   color-scheme: light;
 
@@ -85,7 +78,6 @@ html[data-theme="light"]{
   --info:#2563EB;
 }
 
-/* ===== БАЗА ===================================================== */
 
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -96,13 +88,11 @@ body{
   font:16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
   letter-spacing:.2px;
 
-  /* липкий футер */
   min-height:100vh;
   display:flex;
   flex-direction:column;
 }
 
-/* головний контент розтягуємо, щоб футер йшов униз */
 main{
   flex:1;
 }
@@ -116,7 +106,6 @@ a:hover{text-decoration:underline}
 img{max-width:100%; display:block}
 .container{width:min(1200px,92%); margin:0 auto}
 
-/* ===== КНОПКИ =================================================== */
 
 .btn{
   display:inline-flex; align-items:center; justify-content:center;
@@ -135,7 +124,6 @@ img{max-width:100%; display:block}
 }
 :focus-visible{outline:2px solid var(--primary-2); outline-offset:2px}
 
-/* ===== ІНПУТИ/СЕЛЕКТИ ========================================== */
 
 .input, select{
   width:100%; padding:10px 12px; border-radius:10px;
@@ -145,7 +133,6 @@ img{max-width:100%; display:block}
 }
 .input::placeholder{color:#92A2BD}
 
-/* ===== HEADER =================================================== */
 
 .header{
   position:sticky; top:0; z-index:50;
@@ -174,7 +161,6 @@ html[data-theme="light"] .header{
   display:flex; gap:16px; align-items:center;
 }
 
-/* Текст у хедері: білий у темній, чорний у світлій */
 .links a{
   color:var(--text);
 }
@@ -182,13 +168,11 @@ html[data-theme="light"] .header{
   color:var(--primary);
 }
 
-/* Кнопка теми – завжди праворуч */
 #themeToggle{
   flex-shrink:0;
   margin-left:12px;
 }
 
-/* ===== HERO ===================================================== */
 
 .hero{
   padding:60px 0;
@@ -203,8 +187,6 @@ html[data-theme="light"] .hero{
   background:radial-gradient(1200px 600px at 80% -10%, rgba(14,165,233,.18), #e5f4ff 70%);
 }
 
-/* ===== ЧІПИ ===================================================== */
-
 .chips{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
 .chip{
   padding:8px 12px; border-radius:999px;
@@ -213,8 +195,6 @@ html[data-theme="light"] .hero{
 html[data-theme="light"] .chip{
   color:#0f172a;
 }
-
-/* ===== CARDS & GRIDS ============================================ */
 
 .grid{display:grid; gap:16px}
 .cards{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
@@ -228,9 +208,6 @@ html[data-theme="light"] .chip{
 .card-body{padding:12px; flex:1}
 .card h3{margin:0 0 6px}
 
-/* ===== БЕЙДЖІ =================================================== */
-
-/* ===== БЕЙДЖІ =================================================== */
 
 .badges{
   display:flex;
@@ -263,7 +240,6 @@ html[data-theme="light"] .chip{
 
 .muted{color:var(--muted)}
 
-/* --- Світла тема: робимо бейджі світлими й читабельними --- */
 
 html[data-theme="light"] .badge{
   background:#E5E7EB;
@@ -286,9 +262,6 @@ html[data-theme="light"] .badge.info{
 }
 
 
-
-/* ===== LAYOUT SEARCH ============================================ */
-
 .results{display:grid; grid-template-columns:1fr; gap:16px; margin:22px auto}
 @media(min-width:1100px){.results{grid-template-columns:320px 1fr}}
 .filter-panel{
@@ -296,7 +269,6 @@ html[data-theme="light"] .badge.info{
   border-radius:12px; padding:12px; position:sticky; top:80px; align-self:start;
 }
 
-/* ===== DETAILS / VIEW =========================================== */
 
 .gallery{display:grid; grid-template-columns:1fr; gap:12px}
 @media(min-width:900px){.gallery{grid-template-columns:1.2fr 1fr}}
@@ -304,7 +276,6 @@ html[data-theme="light"] .badge.info{
 .section{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px}
 .kv{display:grid; grid-template-columns:160px 1fr; gap:8px}
 
-/* Більше повітря в картках справа */
 .layout > div:last-child .card{
   padding:16px 20px;
 }
@@ -320,8 +291,6 @@ html[data-theme="light"] .badge.info{
   row-gap:10px;
 }
 
-/* ===== FOOTER =================================================== */
-
 .footer{
   margin-top:40px;
   padding:28px 0;
@@ -330,7 +299,6 @@ html[data-theme="light"] .badge.info{
   color:var(--text);
 }
 
-/* у світлій темі лише фон інший, кольори беруться зі змінних */
 html[data-theme="light"] .footer{
   background:#E5E7EB;
 }
@@ -341,12 +309,9 @@ html[data-theme="light"] .footer{
   gap:18px;
 }
 
-/* дрібний текст — приглушений */
 .footer small{
   color:var(--muted);
 }
-
-/* ===== UTILITIES ================================================= */
 
 .mt-2{margin-top:8px}
 .mt-3{margin-top:12px}
@@ -358,8 +323,6 @@ html[data-theme="light"] .footer{
 .form-row label{color:var(--muted);font-size:14px}
 .error{color:var(--bad);font-size:13px;margin-top:4px;display:none}
 .note{color:var(--muted);font-size:14px}
-
-/* ===== UPLOADER ================================================= */
 
 .visually-hidden{
   position:absolute !important;
@@ -374,7 +337,6 @@ html[data-theme="light"] .footer{
 .thumbx img{width:100%;height:100%;object-fit:cover}
 .thumbx button{position:absolute;top:4px;right:4px;border:0;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:2px 6px;cursor:pointer}
 
-/* ===== <details> БЛОКИ ========================================= */
 
 .section-subtle{
   padding:12px;
@@ -449,30 +411,25 @@ html[data-theme="light"] .footer{
   overflow: auto;
 }
 
-/* ===== ОВЕРРАЙДИ ДЛЯ СВІТЛОЇ ТЕМИ =============================== */
 
-/* Інпути у формі пошуку — чорний текст, білий фон */
 html[data-theme="light"] .search-bar .input{
   background:#FFFFFF;
   color:#020617;
   border-color:#CBD5E1;
 }
 
-/* Плейсхолдери теж темні */
 html[data-theme="light"] .search-bar .input::placeholder{
   color:#020617;
 }
 
-/* Текст під заголовком у hero — чорний */
 html[data-theme="light"] .hero p{
   color:#020617;
 }
-/* Поки не знаємо, авторизований юзер чи ні — ховаємо праві кнопки */
+
 body.auth-pending .links .btn{
   visibility: hidden;
 }
 
-/* Коли auth.js все відрендерив — показуємо */
 body.auth-ready .links .btn{
   visibility: visible;
 }

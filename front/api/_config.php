@@ -1,4 +1,9 @@
 <?php
+
+if (!defined('FEATURE_PRICE_UAH')) define('FEATURE_PRICE_UAH', 20.00);
+if (!defined('FEATURE_DAYS'))      define('FEATURE_DAYS', 7);
+if (!defined('FEATURE_LIMIT'))     define('FEATURE_LIMIT', 12);
+
 return [
   'db' => [
     'host' => getenv('DB_HOST') ?: '127.0.0.1',
@@ -10,7 +15,7 @@ return [
   ],
   'session' => [
     'name' => 'AUTOMINDSESSID',
-    'secure' => false,   // true на HTTPS
+    'secure' => false,  
     'httponly' => true,
     'samesite' => 'Lax',
   ],

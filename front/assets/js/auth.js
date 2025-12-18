@@ -1,4 +1,4 @@
-// ===== API HELPERS =================================================
+ 
 
 async function api(path, method = 'GET', body) {
   const init = {
@@ -30,7 +30,7 @@ async function getMe() {
   }
 }
 
-// ===== NAV / ХЕДЕР ================================================
+ 
 
 function renderNav(user) {
   const nav = document.querySelector('.links');
@@ -89,10 +89,10 @@ function renderNav(user) {
   }
 }
 
-// ===== УТИЛІТИ ====================================================
+ 
 
 function on(p) {
-  // profile.html, login.html тощо
+   
   return location.pathname.endsWith(p);
 }
 
@@ -103,7 +103,7 @@ function isEmail(v) {
   return d.includes('.');
 }
 
-// ===== LOGIN ======================================================
+ 
 
 function initLogin() {
   const form = document.getElementById('loginForm');
@@ -136,7 +136,7 @@ function initLogin() {
   });
 }
 
-// ===== REGISTER ===================================================
+ 
 
 function initRegister() {
   const form = document.getElementById('registerForm');
@@ -157,7 +157,7 @@ function initRegister() {
       el.style.display = msg ? 'block' : 'none';
     };
 
-    // Скидаємо попередні помилки
+     
     show('nameErr');
     show('emailErr');
     show('passwordErr');
@@ -183,31 +183,31 @@ function initRegister() {
   });
 }
 
-// ===== PROFILE ====================================================
+ 
 
 async function initProfile(meFromNav) {
   if (!on('profile.html')) return;
 
   let me = meFromNav || null;
 
-  // Якщо з хедера ще не приходив user – запитую тут
+   
   if (!me) {
     try { me = await getMe(); } catch { me = null; }
   }
 
   if (!me) {
-    // Не авторизований – перекидаємо на login з redirect назад в профіль
+     
     location.href = 'login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
     return;
   }
 
-  // Шапка профілю
+   
   const uName = document.getElementById('uName');
   const uEmailHead = document.getElementById('uEmail');
   if (uName) uName.textContent = me.name || 'користувач';
   if (uEmailHead) uEmailHead.textContent = me.email || '';
 
-  // VIEW
+   
   const vName  = document.getElementById('vName');
   const vEmail = document.getElementById('vEmail');
   const vCity  = document.getElementById('vCity');
@@ -223,7 +223,7 @@ async function initProfile(meFromNav) {
   };
   fillView(me);
 
-  // EDIT
+   
   const viewSection = document.getElementById('viewSection');
   const editSection = document.getElementById('editSection');
   const editBtn     = document.getElementById('editBtn');
@@ -259,7 +259,7 @@ async function initProfile(meFromNav) {
         pref:  form.pref.value.trim()
       };
       try {
-        const r = await api('api/profile/update.php', 'POST', payload); // {profile:{...}} або {user:{...}}
+        const r = await api('api/profile/update.php', 'POST', payload);  
         if (r.user) {
           me = r.user;
         } else if (r.profile) {
@@ -283,7 +283,7 @@ async function initProfile(meFromNav) {
     });
   }
 
-  // Logout кнопка всередині сторінки профілю (якщо є)
+   
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
@@ -296,7 +296,7 @@ async function initProfile(meFromNav) {
   }
 }
 
-// ===== STARTUP ====================================================
+ 
 
 if (document.body) {
   document.body.classList.add('auth-pending');

@@ -4,10 +4,11 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Кабінет – AutoMind</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+
   <link rel="stylesheet" href="assets/css/styles.css"/>
   <link rel="stylesheet" href="assets/css/profile.css"/>
   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
@@ -35,7 +36,14 @@
       <aside class="cab-sidebar">
         <div class="greet">
           <h2>Привіт, <span id="uName">користувач</span>!</h2>
+
           <p class="muted">Email: <span id="uEmail"></span></p>
+
+           
+          <p class="muted">
+            Баланс:
+            <strong><span id="uBalance">0.00</span> грн</strong>
+          </p>
         </div>
 
         <nav class="menu" id="sideMenu" aria-label="Меню кабінету">
@@ -46,32 +54,34 @@
       </aside>
 
       <section class="cab-content">
-        <!-- Перегляд профілю -->
+         
         <section id="profileView">
           <h3>Профіль</h3>
+
           <div class="kv">
             <div>Імʼя</div><div id="vName">—</div>
             <div>Email</div><div id="vEmail">—</div>
             <div>Місто</div><div id="vCity">—</div>
             <div>Телефон</div><div id="vPhone">—</div>
             <div>Побажання</div><div id="vPref">—</div>
+
+
           </div>
+
           <div class="mt-3">
             <button class="btn" id="editBtn">Змінити</button>
           </div>
         </section>
 
-        <!-- Редагування профілю -->
+         
         <section class="form-card mt-4" id="profileEdit" style="display:none">
           <h3>Редагувати профіль</h3>
           <form id="profileForm">
-            <!-- Місто як select -->
             <div class="form-row">
               <label for="city">Місто</label>
               <select class="input" id="city" name="city">
                 <option value="">Оберіть місто…</option>
 
-                <!-- Обласні центри -->
                 <option value="Київ">Київ</option>
                 <option value="Вінниця">Вінниця</option>
                 <option value="Дніпро">Дніпро</option>
@@ -96,7 +106,6 @@
                 <option value="Чернівці">Чернівці</option>
                 <option value="Чернігів">Чернігів</option>
 
-                <!-- Великі міста (приклади, список можна доповнювати) -->
                 <option value="Кривий Ріг">Кривий Ріг</option>
                 <option value="Маріуполь">Маріуполь</option>
                 <option value="Краматорськ">Краматорськ</option>
@@ -157,7 +166,7 @@
           </form>
         </section>
 
-        <!-- Мої оголошення -->
+         
         <section class="mt-4" id="myListings" style="display:none">
           <div class="toolbar" id="myToolbar">
             <h3>Мої оголошення</h3>
@@ -173,14 +182,12 @@
 
           <div id="myEmpty" class="empty-state" style="display:none">
             <h4>У вас ще немає оголошень</h4>
-            <p class="muted">
-              Зараз у вас немає жодного активного оголошення.
-            </p>
+            <p class="muted">Зараз у вас немає жодного активного оголошення.</p>
             <a class="btn primary mt-3" href="add-listing.html">+ Додати оголошення</a>
           </div>
         </section>
 
-        <!-- Збережені -->
+         
         <section class="mt-4" id="savedListings" style="display:none">
           <div class="toolbar">
             <h3>Збережені</h3>
@@ -204,7 +211,7 @@
 
 <script type="module" src="assets/js/app.js"></script>
 <script type="module" src="assets/js/auth.js"></script>
-<script type="module" src="assets/js/cabinet.js?v=3"></script>
+<script type="module" src="assets/js/cabinet.js?v=4"></script>
 <script type="module" src="assets/js/saved.js"></script>
 <script src="assets/js/theme.js"></script>
 </body>

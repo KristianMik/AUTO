@@ -1,55 +1,172 @@
-/* analytics.css */
+main > .container.mt-4{
+  margin-top:24px;
+}
+
+.section{
+  margin:24px 0;
+}
+
+.chart-wrap{
+  width:100%;
+  height:320px;       
+  margin-top:12px;
+}
+
+#avgChart{
+  width:100% !important;
+  height:100% !important;
+  display:block;
+}
 
 #map{
-  height: 420px;      /* без цього мапи не буде видно */
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  margin-top: 12px;
+  width:100%;
+  height:380px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  overflow:hidden;
+  margin-top:12px;
+}
+
+#nearestList.nearest-list{
+  list-style:none;
+  padding:0;
+  margin:12px 0 0;
+  display:grid;
+  grid-template-columns:1fr; 
+  gap:12px;
 }
 
 
-/* Відступ між хедером і контентом на сторінці Аналітики */
-main > .container.mt-4{
-  margin-top:24px; /* можеш змінити на 20/32, якщо хочеш більше/менше */
-}
-/* секція з графіком */
-.section {
-  margin: 24px 0;
+.near-card{
+  border-radius:16px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  overflow:hidden;
 }
 
-/* Фіксована висота для графіка, щоб він не тягнув сторінку */
-#avgChart {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 320px;       /* можна 260–360px, як тобі більше подобається */
+.near-card > a{
+  display:grid;
+  grid-template-columns:220px 1fr; 
+  text-decoration:none;
+  color:inherit;
 }
 
-/* Карта, щоб теж мала адекватний розмір */
-#map {
-  width: 100%;
-  height: 380px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-/* список оголошень поруч */
-#nearList {
-  margin-top: 8px;
-  padding-left: 20px;
+.near-thumb{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  display:block;
+  background:#020617;
 }
 
-#nearList li {
-  margin-bottom: 4px;
+.near-body{
+  padding:10px 14px;
+  display:grid;
+  gap:6px;
+  align-content:start;
 }
 
-/* саме посилання */
-#nearList a.near-link {
-  color: var(--accent, #4dabf7); /* блакитний, в тему до сайту */
-  text-decoration: none;
-  font-weight: 500;
+.near-title{
+  margin:0;
+  font-size:18px;
+  font-weight:800;
+  line-height:1.2;
 }
 
-/* при наведенні – підкреслення */
-#nearList a.near-link:hover {
-  text-decoration: underline;
+.near-sub{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.near-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:6px;
+  align-items:center;
+}
+
+.near-price{
+  font-weight:800;
+}
+
+.near-chip{
+  font-size:12px;
+  padding:3px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  color:var(--muted);
+}
+
+
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+
+  width:max-content;
+  margin:16px auto 0;    
+
+  padding:6px;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--border);
+}
+
+.pagination .page-btn{
+  height:32px;
+  min-width:32px;
+  padding:0 10px;          
+  border-radius:10px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  color:var(--text);
+
+  font:600 14px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor:pointer;
+
+  transition: background .15s ease, transform .06s ease, opacity .15s ease;
+}
+
+.pagination .page-btn:hover:not(:disabled):not(.active){
+  background:var(--panel);
+  transform:translateY(1px);
+}
+
+.pagination .page-btn.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#001018;
+  cursor:default;
+  transform:none;
+}
+
+.pagination .page-btn:disabled{
+  opacity:.55;
+  cursor:default;
+  transform:none;
+}
+
+.pagination .page-ellipsis{
+  padding:0 6px;
+  color:var(--muted);
+  user-select:none;
+}
+
+
+@media (max-width: 768px){
+  .near-card > a{
+    grid-template-columns:1fr; 
+  }
+
+  .near-thumb{
+    height:180px;
+  }
 }

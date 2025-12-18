@@ -1,63 +1,38 @@
-  :root{ --sidebar-w: 300px; }
+:root{ --sidebar-w: 300px; }
 
-    .cab-layout{ display:grid; grid-template-columns: var(--sidebar-w) 1fr; gap:16px; align-items:start; }
-    @media (max-width: 960px){ .cab-layout{ grid-template-columns: 1fr; } }
+.cab-layout{
+  display:grid;
+  grid-template-columns:var(--sidebar-w) 1fr;
+  gap:16px;
+  align-items:start;
+}
 
-    .cab-sidebar{ position:sticky; top:74px; }
-    @media (max-width: 960px){ .cab-sidebar{ position:static; } }
+@media (max-width: 960px){
+  .cab-layout{ grid-template-columns:1fr; }
+}
 
-    .greet{ padding:14px; border:1px solid var(--border,#1f2937); border-radius:12px; background:var(--bg,#0b1220); }
-    .greet h2{ margin:0 0 4px 0; }
-    .greet .muted{ margin:0; }
+.cab-sidebar{
+  position:sticky;
+  top:74px;
+}
 
-    .menu{ margin-top:10px; display:flex; flex-direction:column; gap:8px; padding:10px; border:1px solid var(--border,#1f2937); border-radius:12px; background:var(--bg,#0b1220); }
-    .menu .menu-item{ width:100%; text-align:left; padding:10px 12px; border:1px solid var(--border,#1f2937); background:transparent; color:inherit; border-radius:10px; cursor:pointer; }
-    .menu .menu-item.active{ background:#0ea5e9; border-color:#0ea5e9; color:#fff; }
-    .menu .row{ display:flex; gap:8px; flex-wrap:wrap; }
-
-    .cab-content .kv{ display:grid; grid-template-columns:max-content 1fr; gap:6px 12px; }
-    .mt-3{ margin-top:12px; } .mt-4{ margin-top:16px; }
-
-    .list-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(520px,1fr)); gap:12px; }
-    .list-grid .card{ padding:0; overflow:hidden; }
-    .list-grid .rowh{ display:flex; gap:12px; align-items:stretch; padding:12px; }
-    .list-grid .thumb-wrap{ flex:0 0 260px; width:260px; height:170px; border-radius:8px; overflow:hidden; background:#0b1220; display:flex; align-items:center; justify-content:center; position:relative; }
-    .list-grid .thumb{ width:100%; height:100%; object-fit:contain; display:block; }
-    .list-grid .badges{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
-
-    .save-btn{ position:absolute; top:8px; right:8px; border:1px solid var(--border,#1f2937); background:rgba(0,0,0,.35); color:#ffd43b; padding:6px 9px; border-radius:10px; cursor:pointer; }
-    .save-btn[aria-pressed="true"]{ background:#0ea5e9; border-color:#0ea5e9; color:#fff; }
-
-    @media (max-width:680px){
-      .list-grid{ grid-template-columns:1fr; }
-      .list-grid .rowh{ flex-direction:column; }
-      .list-grid .thumb-wrap{ width:100%; height:210px; }
-    }
-
-    .pagination{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center; margin-top:16px; }
-    .page-btn{ padding:6px 10px; border:1px solid var(--border,#1f2937); border-radius:10px; background:var(--bg,#0b1220); color:#e2e8f0; cursor:pointer; }
-    .page-btn[disabled]{ opacity:.5; cursor:not-allowed; }
-    .page-btn.active{ background:#0ea5e9; border-color:#0ea5e9; color:#fff; cursor:default; }
-    .page-ellipsis{ padding:6px 8px; opacity:.7 }
-
-    /* ==== Кабінет: привітання + меню в тому ж стилі, що і фон секції ==== */
+@media (max-width: 960px){
+  .cab-sidebar{ position:static; }
+}
 
 .cab-sidebar .greet{
   padding:14px;
   border-radius:12px;
-  background:var(--panel);      /* той самий фон, що й в .section / картках */
+  background:var(--panel);
   border:1px solid var(--border);
   box-shadow:none;
 }
 
-.cab-sidebar .greet h2{
-  margin:0 0 4px 0;
-}
+.cab-sidebar .greet h2{ margin:0 0 4px 0; }
+.cab-sidebar .greet .muted{ margin:0; }
+.cab-sidebar .greet .muted + .muted{ margin-top:6px; } 
 
-.cab-sidebar .greet .muted{
-  margin:0;
-}
-
+/* Меню */
 .cab-sidebar .menu{
   margin-top:10px;
   display:flex;
@@ -65,12 +40,11 @@
   gap:8px;
   padding:10px;
   border-radius:12px;
-  background:var(--panel);      /* теж фон картки, НЕ var(--bg) */
+  background:var(--panel);
   border:1px solid var(--border);
   box-shadow:none;
 }
 
-/* вкладки залишаємо як були */
 .cab-sidebar .menu .menu-item{
   width:100%;
   text-align:left;
@@ -88,7 +62,170 @@
   color:#fff;
 }
 
+.cab-sidebar .menu .row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* Контент */
+.cab-content .kv{
+  display:grid;
+  grid-template-columns:max-content 1fr;
+  gap:6px 12px;
+}
+
+.mt-3{ margin-top:12px; }
+.mt-4{ margin-top:16px; }
+
+/* Список оголошень в кабінеті */
+.list-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(520px, 1fr));
+  gap:12px;
+}
+
+.list-grid .card{
+  padding:0;
+  overflow:hidden;
+}
+
+.list-grid .rowh{
+  display:flex;
+  gap:12px;
+  align-items:stretch;
+  padding:12px;
+}
+
+.list-grid .thumb-wrap{
+  flex:0 0 260px;
+  width:260px;
+  height:170px;
+  border-radius:8px;
+  overflow:hidden;
+  background:#0b1220;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.list-grid .thumb{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.list-grid .badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:6px 0;
+}
+
+/* save button */
+.save-btn{
+  position:absolute;
+  top:8px;
+  right:8px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.35);
+  color:#ffd43b;
+  padding:6px 9px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.save-btn[aria-pressed="true"]{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+}
+
+.card-actions{
+  padding:0 12px 12px;
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.badge.warn{
+  border-color: rgba(255, 196, 0, .25);
+}
+
+@media (max-width: 680px){
+  .list-grid{ grid-template-columns:1fr; }
+  .list-grid .rowh{ flex-direction:column; }
+  .list-grid .thumb-wrap{ width:100%; height:210px; }
+}
+
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+
+  width:max-content;
+  max-width:100%;
+  margin:16px auto 0;
+
+  padding:6px;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--border);
+
+  flex-wrap:nowrap;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+.page-btn{
+  height:32px;
+  min-width:32px;
+  padding:0 10px;
+  border-radius:10px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  color:var(--text);
+
+  font:600 14px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor:pointer;
+
+  transition: background .15s ease, transform .06s ease, opacity .15s ease;
+}
+
+.page-btn:hover:not(:disabled):not(.active){
+  background:var(--panel);
+  transform:translateY(1px);
+}
+
+.page-btn.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#001018;
+  cursor:default;
+  transform:none;
+}
+
+.page-btn:disabled{
+  opacity:.55;
+  cursor:default;
+  transform:none;
+}
+
+.page-ellipsis{
+  padding:0 6px;
+  color:var(--muted);
+  user-select:none;
+}
+
 /* Відступ між хедером і контентом кабінету */
 .cab-layout.section{
-  margin-top:24px;   /* можеш поставити 16/20/32 — як більше подобається */
+  margin-top:24px;
 }

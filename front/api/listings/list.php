@@ -48,12 +48,10 @@ $offset = ($page - 1) * $limit;
 $with_total = (get('with_total','0') === '1');
 $mine       = (get('mine','0') === '1');
 
-// стовпці таблиці
 $cols = [];
 foreach($pdo->query("DESCRIBE listings") as $r){ $cols[] = $r['Field']; }
 $hasCreatedAt = in_array('created_at', $cols, true);
 
-// фільтри
 $where = [];
 $params = [];
 
@@ -79,9 +77,7 @@ if($year_max !== null){  $where[] = "year <= ?";       $params[] = $year_max; }
 if($price_min !== null){ $where[] = "price_usd >= ?";  $params[] = $price_min; }
 if($price_max !== null){ $where[] = "price_usd <= ?";  $params[] = $price_max; }
 
-// "мої" оголошення
 if ($mine) {
-  // очікуємо, що в listings є стовпець user_id
   $uid = $_SESSION['user_id'] ?? null;
   if (!$uid) { http_response_code(401); echo json_encode(['error'=>'Потрібен вхід'], JSON_UNESCAPED_UNICODE); exit; }
   $where[] = "user_id = ?";
@@ -90,7 +86,6 @@ if ($mine) {
 
 $sqlWhere = $where ? ('WHERE '.implode(' AND ', $where)) : '';
 
-// сортування
 switch($sort){
   case 'price_asc':    $order = "price_usd ASC, id DESC"; break;
   case 'price_desc':   $order = "price_usd DESC, id DESC"; break;
@@ -105,7 +100,6 @@ switch($sort){
 
 $fields = "id,title,make,model,year,mileage_km,price_usd,city,body,fuel,drive,transmission,image";
 
-// total
 $total = null;
 if ($with_total) {
   $stmtCnt = $pdo->prepare("SELECT COUNT(*) FROM listings $sqlWhere");
@@ -113,7 +107,6 @@ if ($with_total) {
   $total = (int)$stmtCnt->fetchColumn();
 }
 
-// вибірка (limit+1 -> has_more)
 $sql = "SELECT $fields FROM listings $sqlWhere ORDER BY $order LIMIT ".($limit+1)." OFFSET ".$offset;
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
@@ -125,7 +118,6 @@ if(count($rows) > $limit){
   array_pop($rows);
 }
 
-// абсолютні URL до зображень, якщо зберігаєш /uploads/...
 function abs_url(string $u): string {
   $u = trim($u);
   if ($u === '') return $u;
@@ -148,6 +140,6 @@ echo json_encode([
   'page'     => $page,
   'limit'    => $limit,
   'has_more' => $has_more,
-  'total'    => $total,        // нове!
+  'total'    => $total,       
   'items'    => $rows,
 ], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);

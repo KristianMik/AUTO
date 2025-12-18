@@ -1,6 +1,3 @@
-/* assets/css/theme-light.css */
-
-/* Світла тема — перевизначає змінні та кілька фонів */
 :root{
   color-scheme: light;
 
@@ -20,7 +17,6 @@
   --info:#2563EB;
 }
 
-/* Світлий фон для хедера, hero і футера */
 .header{
   background:rgba(255,255,255,.9);
 }
@@ -29,7 +25,6 @@
   background:radial-gradient(1200px 600px at 80% -10%, rgba(14,165,233,.18), #e5f4ff 70%);
 }
 
-/* Кнопка "Знайти авто" в hero — білий текст у світлій темі */
 .hero .btn.primary{
   color:#ffffff;
 }
@@ -38,7 +33,6 @@
   background:#E5E7EB;
 }
 
-/* Текст у футері */
 .footer small{
   color:var(--muted);
 }
@@ -51,25 +45,19 @@
   color:#0284C7;
 }
 
-/* Чіпи на світлому — темніший текст */
 .chip{
   color:#0f172a;
 }
 
-/* ===== КАРТКИ ОГОЛОШЕНЬ ПІД СВІТЛУ ТЕМУ ===================== */
-
-/* Весь текст в картках оголошень (і формі-фільтрі, бо вона також .card) робимо темним */
 .card,
 .card *{
   color:#020617;
 }
 
-/* muted в описі – трохи світліший */
 .card .muted{
   color:#4b5563;
 }
 
-/* Бейджі під світлу тему */
 .badge{
   background:#E5E7EB;
   border-color:#CBD5E1;
@@ -91,7 +79,6 @@
   color:#1D4ED8;
 }
 
-/* Пагінація під світлу тему */
 .pagination{
   color:#020617;
 }
@@ -123,7 +110,6 @@
   opacity:.7;
 }
 
-/* Кнопка "Застосувати" у фільтрах – БІЛИЙ текст у СВІТЛІЙ темі */
 .filters .btn.primary{
   color:#ffffff;
 }

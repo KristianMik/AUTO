@@ -18,7 +18,6 @@ if(!$u && !empty($_SESSION['user_id'])) $u = ['id'=>(int)$_SESSION['user_id']];
 if(!$u){ http_response_code(401); echo json_encode(['error'=>'Потрібна авторизація'], JSON_UNESCAPED_UNICODE); exit; }
 $uid = (int)$u['id'];
 
-// ---------- helpers ----------
 function strf(string $key, int $min=0, int $max=255): array {
   $v = isset($_POST[$key]) ? trim((string)$_POST[$key]) : '';
   if($min && mb_strlen($v)<$min) return [null,"Поле $key закоротке"];
@@ -30,9 +29,9 @@ function intf(string $key, ?int $min=null, ?int $max=null, bool $required=false)
     return $required ? [null,"Поле $key обовʼязкове"] : [null,null];
   }
   $raw = (string)$_POST[$key];
-  // прибираємо пробіли, NBSP, тонкий NBSP, тисячні розділювачі
+
   $raw = str_replace(["\xC2\xA0",' ', "\xE2\x80\xAF"], '', $raw);
-  // якщо прилетіла кома/крапка — усе після неї відкидаємо (ціле поле)
+
   $raw = preg_replace('/[.,].*$/', '', $raw);
   $raw = trim($raw);
   if($raw === '') return $required ? [null,"Поле $key обовʼязкове"] : [null,null];
@@ -62,7 +61,6 @@ function slugify(string $s): string {
   $s = trim($s, '-');
   return $s ?: 'listing';
 }
-// -----------------------------
 
 list($title,$e)=strf('title',3,120); if($e){ http_response_code(400); echo json_encode(['error'=>$e]); exit; }
 list($make)  =strf('make',0,60);
@@ -132,7 +130,6 @@ $data = [
   'image'         => null,
 ];
 
-// === розширені поля — мапа "input → column"
 $map = [
   'region'            => 'region',
   'district'          => 'district',
@@ -171,7 +168,7 @@ $map = [
   'contact_telegram'  => 'contact_telegram',
   'contact_viber'     => 'contact_viber',
   'contact_whatsapp'  => 'contact_whatsapp',
-  // ...
+
   'contact_hours'     => 'contact_hours',
   'price_negotiable'  => 'price_negotiable',  // bool
   'trade_in_possible' => 'trade_in_possible', // bool
@@ -181,10 +178,9 @@ $map = [
   'lat'               => 'lat',               // float
   'lng'               => 'lng',               // float
 
-  // імпортні/системні поля:
   'source_url'        => 'source_url',
   'source_id'         => 'source_id',
-  // ...
+
 
   'detail'            => 'detail',
   'json'              => 'json',
@@ -196,7 +192,6 @@ $intKeys   = ['engine_capacity_cc','engine_power_hp','engine_power_kw','seats','
 $floatKeys = ['consumption_city','consumption_highway','consumption_mixed','lat','lng'];
 $dateKeys  = ['inspection_valid','insurance_valid'];
 
-// фактичні колонки таблиці
 $colsExisting = [];
 foreach($pdo->query("DESCRIBE listings") as $row){ $colsExisting[] = $row['Field']; }
 
@@ -238,7 +233,6 @@ foreach($map as $input => $column){
 
 $pdo->beginTransaction();
 try{
-  // INSERT
   $cols = array_keys($data);
   $ph   = array_map(fn($k)=>':'.$k, $cols);
   $sql  = 'INSERT INTO listings ('.implode(',', $cols).') VALUES ('.implode(',', $ph).')';
@@ -247,7 +241,6 @@ try{
 
   $listingId = (int)$pdo->lastInsertId();
 
-  // slug -> якщо порожній — генеруємо унікальний
   if(in_array('slug', $colsExisting, true) && empty($data['slug'])){
     $base = $title ?: trim($make.' '.$model.' '.$year);
     $slug = slugify($base);
@@ -261,7 +254,6 @@ try{
     $pdo->prepare("UPDATE listings SET slug=? WHERE id=?")->execute([$slugUnique, $listingId]);
   }
 
-  // фото
   $sort = 0; $imageCover = null;
   $stmtImg = $pdo->prepare("INSERT INTO listing_images(listing_id,url,sort_order) VALUES(:lid,:url,:sort)");
 
@@ -282,10 +274,9 @@ try{
     if(!move_uploaded_file($uFile['tmp'], $dest)) throw new RuntimeException('Не вдалося зберегти файл');
     @chmod($dest, 0644);
 
-    // База застосунку (без /api)
-    $appBase = rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/'))), '/'); // "/practic" або ""
+    $appBase = rtrim(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/'))), '/'); 
     if ($appBase === '/' || $appBase === '\\') $appBase = '';
-    $url = $appBase . '/uploads/listings/' . $name; // root-relative
+    $url = $appBase . '/uploads/listings/' . $name; 
 
     if($imageCover === null) $imageCover = $url;
     $stmtImg->execute(['lid'=>$listingId, 'url'=>$url, 'sort'=>$sort++]);
