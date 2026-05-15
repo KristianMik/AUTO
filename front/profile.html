@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -12,11 +12,15 @@
   <link rel="stylesheet" href="assets/css/styles.css"/>
   <link rel="stylesheet" href="assets/css/profile.css"/>
   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+  <link rel="stylesheet" href="assets/css/switch-button.css"/>
+  <link rel="stylesheet" href="assets/css/inspection-report.css"/>
 </head>
+
 <body>
 <header class="header">
   <div class="container nav">
     <div class="brand"><span class="logo"></span> AutoMind</div>
+
     <nav class="links">
       <a href="index.html">Головна</a>
       <a href="listing.html">Оголошення</a>
@@ -26,7 +30,58 @@
       <a class="btn" href="login.html">Увійти</a>
       <a class="btn primary" href="register.html">Реєстрація</a>
     </nav>
-    <button id="themeToggle" class="btn ghost" type="button" aria-label="Перемкнути тему">🌙</button>
+
+    <button
+      id="themeToggle"
+      class="theme-switch"
+      type="button"
+      aria-label="Перемкнути тему"
+      title="Перемкнути тему"
+    >
+      <span class="theme-switch__track">
+        <span class="theme-switch__bg-icon theme-switch__bg-icon--sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.9" y1="4.9" x2="7" y2="7"></line>
+            <line x1="17" y1="17" x2="19.1" y2="19.1"></line>
+            <line x1="4.9" y1="19.1" x2="7" y2="17"></line>
+            <line x1="17" y1="7" x2="19.1" y2="4.9"></line>
+          </svg>
+        </span>
+
+        <span class="theme-switch__bg-icon theme-switch__bg-icon--moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+          </svg>
+        </span>
+
+        <span class="theme-switch__thumb"></span>
+
+        <span class="theme-switch__thumb-icon theme-switch__thumb-icon--sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.9" y1="4.9" x2="7" y2="7"></line>
+            <line x1="17" y1="17" x2="19.1" y2="19.1"></line>
+            <line x1="4.9" y1="19.1" x2="7" y2="17"></line>
+            <line x1="17" y1="7" x2="19.1" y2="4.9"></line>
+          </svg>
+        </span>
+
+        <span class="theme-switch__thumb-icon theme-switch__thumb-icon--moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+          </svg>
+        </span>
+      </span>
+    </button>
   </div>
 </header>
 
@@ -39,7 +94,6 @@
 
           <p class="muted">Email: <span id="uEmail"></span></p>
 
-           
           <p class="muted">
             Баланс:
             <strong><span id="uBalance">0.00</span> грн</strong>
@@ -50,38 +104,55 @@
           <button class="menu-item active" data-tab="profile">Профіль</button>
           <button class="menu-item" data-tab="mylistings">Мої оголошення</button>
           <button class="menu-item" data-tab="saved">Збережені</button>
+          <button class="menu-item" data-tab="inspections">Мої перевірки</button>
         </nav>
       </aside>
 
       <section class="cab-content">
-         
-        <section id="profileView">
-          <h3>Профіль</h3>
+<section id="profileView">
+  <h3>Профіль</h3>
 
-          <div class="kv">
-            <div>Імʼя</div><div id="vName">—</div>
-            <div>Email</div><div id="vEmail">—</div>
-            <div>Місто</div><div id="vCity">—</div>
-            <div>Телефон</div><div id="vPhone">—</div>
-            <div>Побажання</div><div id="vPref">—</div>
+  <div class="kv">
+    <div>Імʼя</div><div id="vName">—</div>
+    <div>Email</div><div id="vEmail">—</div>
+    <div>Місто</div><div id="vCity">—</div>
+    <div>Телефон</div><div id="vPhone">—</div>
+    <div>Побажання</div><div id="vPref">—</div>
+    <div>Баланс</div><div id="vBalance">0.00 грн</div>
+  </div>
 
+  <div id="inspectorStatsBox" style="display:none; margin-top:12px">
+    <div class="section-subtle">
+      <strong>Статистика інспектора</strong>
 
-          </div>
+      <div class="kv mt-2">
+        <div>Оцінка</div>
+        <div id="vInspectorRating">—</div>
 
-          <div class="mt-3">
-            <button class="btn" id="editBtn">Змінити</button>
-          </div>
-        </section>
+        <div>Виконано перевірок</div>
+        <div id="vInspectorCompleted">0</div>
+      </div>
+    </div>
+  </div>
 
-         
+  <div class="mt-3">
+    <button class="btn" id="editBtn">Змінити</button>
+  </div>
+</section>
+
         <section class="form-card mt-4" id="profileEdit" style="display:none">
           <h3>Редагувати профіль</h3>
+
           <form id="profileForm">
+            <div class="form-row">
+              <label for="name">Імʼя</label>
+              <input class="input" id="name" name="name" placeholder="Ваше імʼя">
+            </div>
+
             <div class="form-row">
               <label for="city">Місто</label>
               <select class="input" id="city" name="city">
                 <option value="">Оберіть місто…</option>
-
                 <option value="Київ">Київ</option>
                 <option value="Вінниця">Вінниця</option>
                 <option value="Дніпро">Дніпро</option>
@@ -105,7 +176,6 @@
                 <option value="Черкаси">Черкаси</option>
                 <option value="Чернівці">Чернівці</option>
                 <option value="Чернігів">Чернігів</option>
-
                 <option value="Кривий Ріг">Кривий Ріг</option>
                 <option value="Маріуполь">Маріуполь</option>
                 <option value="Краматорськ">Краматорськ</option>
@@ -160,13 +230,13 @@
               <input class="input" id="pref" name="pref" placeholder="Напр.: седан, автомат, дизель">
             </div>
 
-            <button class="btn primary" type="submit">Зберегти</button>
+            <button class="btn primary" type="submit" id="saveProfileBtn">Зберегти</button>
             <button class="btn" type="button" id="cancelEditBtn" style="margin-left:8px">Скасувати</button>
+
             <div class="note" id="savedMsg" style="display:none; margin-top:8px">Збережено ✔</div>
           </form>
         </section>
 
-         
         <section class="mt-4" id="myListings" style="display:none">
           <div class="toolbar" id="myToolbar">
             <h3>Мої оголошення</h3>
@@ -187,15 +257,50 @@
           </div>
         </section>
 
-         
         <section class="mt-4" id="savedListings" style="display:none">
           <div class="toolbar">
             <h3>Збережені</h3>
-            <button id="clearSavedBtn" class="btn">Очистити список</button>
+            <button id="clearSavedBtn" class="btn" type="button">Очистити список</button>
           </div>
+
           <div id="savedList" class="list-grid"></div>
+
           <div id="savedEmpty" class="muted" style="display:none">
             Поки що немає збережених оголошень.
+          </div>
+        </section>
+
+        <section class="mt-4" id="inspectionsView" style="display:none">
+          <div class="toolbar">
+            <h3>Мої перевірки</h3>
+            <p class="muted small">
+              Тут показані ваші замовлення на перевірку авто, їхній статус та звіти інспектора.
+            </p>
+          </div>
+
+          <div id="inspectionsList" class="list-grid"></div>
+
+          <div id="inspectionsEmpty" class="empty-state" style="display:none">
+            <h4>У вас ще немає перевірок</h4>
+            <p class="muted">Коли ви замовите перевірку авто, вона зʼявиться тут.</p>
+            <a class="btn primary mt-3" href="listing.html">Перейти до оголошень</a>
+          </div>
+        </section>
+
+        <section class="mt-4" id="inspectorOrdersView" style="display:none">
+          <div class="toolbar">
+            <h3>Замовлення інспектора</h3>
+            <p class="muted small">
+              Тут інспектор бачить нові замовлення, може прийняти або відхилити їх,
+              а після перевірки створити звіт з чеклістом.
+            </p>
+          </div>
+
+          <div id="inspectorOrdersList" class="list-grid"></div>
+
+          <div id="inspectorOrdersEmpty" class="empty-state" style="display:none">
+            <h4>Для вас ще немає замовлень</h4>
+            <p class="muted">Коли клієнт обере вас інспектором, замовлення зʼявиться тут.</p>
           </div>
         </section>
       </section>
@@ -211,8 +316,10 @@
 
 <script type="module" src="assets/js/app.js"></script>
 <script type="module" src="assets/js/auth.js"></script>
-<script type="module" src="assets/js/cabinet.js?v=4"></script>
-<script type="module" src="assets/js/saved.js"></script>
+<script type="module" src="assets/js/cabinet.js?v=25"></script>
+<script type="module" src="assets/js/profile-city.js?v=1"></script>
+
 <script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/inspection-report.js?v=2"></script>
 </body>
 </html>

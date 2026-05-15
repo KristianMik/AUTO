@@ -1,4 +1,3 @@
- 
 import { isSaved, toggleSaved, onSavedChange } from './saved.js';
 
 const listEl    = document.getElementById('list');
@@ -21,6 +20,45 @@ function setQS(sp){
 }
 function nonEmpty(v){ return v !== null && v !== undefined && String(v).trim() !== ''; }
 
+function fmtPriceUSD(v){
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? `$ ${n.toLocaleString('en-US')}` : '—';
+}
+
+function escapeHtml(s){
+  return String(s ?? '')
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'","&#039;");
+}
+
+function valueHtml(v){
+  if (!v) return '';
+  const cls = v.status === 'good' ? 'good'
+            : v.status === 'expensive' ? 'danger'
+            : 'info';
+
+  const diff = Number(v.diff_pct || 0);
+  const diffText = diff === 0
+    ? 'на рівні ринку'
+    : diff < 0
+      ? `${Math.abs(diff)}% дешевше за ринок`
+      : `${Math.abs(diff)}% дорожче за ринок`;
+
+  return `
+    <div class="value-box ${cls}">
+      <div class="value-top">
+        <span class="value-pill ${cls}">${escapeHtml(v.label)}</span>
+        <span class="value-market">Ринок: ${fmtPriceUSD(v.avg_price_usd)}</span>
+      </div>
+      <div class="value-note">
+        ${escapeHtml(diffText)} · ${escapeHtml(v.sample_count)} схожих авто
+      </div>
+    </div>
+  `;
+}
 
 function cardHtml(x){
   const img = x.image || 'https://placehold.co/520x340?text=No+photo';
@@ -37,19 +75,19 @@ function cardHtml(x){
         <img class="thumb" src="${img}" alt="" loading="lazy" width="260" height="170">
       </div>
       <div class="card-body">
-        <h3>${x.title || mm}</h3>
+        <h3>${escapeHtml(x.title || mm)}</h3>
         <div class="badges">
-          <span class="badge info">${mm}</span>
-          <span class="badge">${x.year || '—'}</span>
-          <span class="badge">${mileage}</span>
-          <span class="badge good">${price}</span>
+          <span class="badge info">${escapeHtml(mm)}</span>
+          <span class="badge">${escapeHtml(x.year || '—')}</span>
+          <span class="badge">${escapeHtml(mileage)}</span>
+          <span class="badge good">${escapeHtml(price)}</span>
         </div>
-        <div class="muted">${x.city || '—'} · ${bodyFuel} · ${driveTr}</div>
+        <div class="muted">${escapeHtml(x.city || '—')} · ${escapeHtml(bodyFuel)} · ${escapeHtml(driveTr)}</div>
+        ${valueHtml(x.value_score)}
       </div>
     </a>
   </article>`;
 }
-
 
 function buildApiQS({page=1} = {}){
   const sp = qs();
@@ -211,7 +249,6 @@ async function loadPage(page=1, {scrollTop=false} = {}){
   }
 }
 
- 
 function applyFormToQuery(){
   const sp = qs();
   const fd = new FormData(form);
@@ -236,7 +273,6 @@ function fillFormFromQuery(){
   if(sortSel) sortSel.value = sp.get('sort') || 'new';
 }
 
- 
 listEl.addEventListener('click', (e)=>{
   const btn = e.target.closest('.save-btn');
   if(!btn) return;
@@ -256,7 +292,6 @@ onSavedChange(() => {
   });
 });
 
- 
 const SCENARIOS = {
   city:      { body:'hatchback', transmission:'AT', year_min:'2012', mileage_max:'160000', sort:'new' },
   family:    { body:'minivan',   year_min:'2010',   price_max:'15000',             sort:'new' },
@@ -274,7 +309,6 @@ function applyScenarioIfAny() {
   history.replaceState(null, '', location.pathname + '?' + sp.toString());
 }
 
- 
 let qDebounce = null;
 form?.q?.addEventListener('input', ()=>{
   if(qDebounce) clearTimeout(qDebounce);
@@ -305,9 +339,8 @@ sortSel?.addEventListener('change', ()=>{
   loadPage(1, {scrollTop:true});
 });
 
- 
 document.addEventListener('DOMContentLoaded', ()=>{
-  applyScenarioIfAny();    
+  applyScenarioIfAny();
   const p = Math.max(1, parseInt(qs().get('page') || '1', 10));
   fillFormFromQuery();
   loadPage(p);

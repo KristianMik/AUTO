@@ -1,4 +1,3 @@
- 
 const listEl   = document.getElementById('list');
 const pagerEl  = document.getElementById('pagerAll');
 const summaryEl= document.getElementById('summary');
@@ -12,6 +11,44 @@ function qs(){ return new URLSearchParams(location.search); }
 function setQS(sp){
   const url = location.pathname + (sp.toString() ? ('?' + sp.toString()) : '');
   history.replaceState(null, '', url);
+}
+
+function fmtPriceUSD(v){
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? `$ ${n.toLocaleString('en-US')}` : '—';
+}
+
+function escapeHtml(s){
+  return String(s ?? '')
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'","&#039;");
+}
+
+function valueHtml(v){
+  if (!v) return '';
+  const cls = v.status === 'good' ? 'good'
+            : v.status === 'expensive' ? 'danger'
+            : 'info';
+
+  const diff = Number(v.diff_pct || 0);
+  const diffText = diff === 0
+    ? 'на рівні ринку'
+    : diff < 0
+      ? `${Math.abs(diff)}% дешевше за ринок`
+      : `${Math.abs(diff)}% дорожче за ринок`;
+
+  return `
+    <div class="value-box ${cls}">
+      <div class="value-top">
+        <span class="value-pill ${cls}">${escapeHtml(v.label)}</span>
+        <span class="value-market">Ринок: ${fmtPriceUSD(v.avg_price_usd)}</span>
+      </div>
+      <div class="value-note">${escapeHtml(diffText)} · ${escapeHtml(v.sample_count)} схожих авто</div>
+    </div>
+  `;
 }
 
 function cardHtml(x){
@@ -29,14 +66,15 @@ function cardHtml(x){
         <img class="thumb" src="${img}" alt="" loading="lazy" width="260" height="170">
       </div>
       <div class="card-body">
-        <h3>${x.title || mm}</h3>
+        <h3>${escapeHtml(x.title || mm)}</h3>
         <div class="badges">
-          <span class="badge info">${mm}</span>
-          <span class="badge">${x.year || '—'}</span>
-          <span class="badge">${mileage}</span>
-          <span class="badge good">${price}</span>
+          <span class="badge info">${escapeHtml(mm)}</span>
+          <span class="badge">${escapeHtml(x.year || '—')}</span>
+          <span class="badge">${escapeHtml(mileage)}</span>
+          <span class="badge good">${escapeHtml(price)}</span>
         </div>
-        <div class="muted">${x.city || '—'} · ${bodyFuel} · ${driveTr}</div>
+        <div class="muted">${escapeHtml(x.city || '—')} · ${escapeHtml(bodyFuel)} · ${escapeHtml(driveTr)}</div>
+        ${valueHtml(x.value_score)}
       </div>
     </a>
   </article>`;

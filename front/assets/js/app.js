@@ -23,7 +23,7 @@ function saveTheme(theme) {
  
 
  
-export function applyTheme(theme) {
+/*export function applyTheme(theme) {
   const root = document.documentElement;
   const isLight = theme === 'light';
 
@@ -32,9 +32,9 @@ export function applyTheme(theme) {
 
    
   root.style.colorScheme = isLight ? 'light' : 'dark';
-}
+}*/
 
-function updateToggleLabel(btn, isLight) {
+/*function updateToggleLabel(btn, isLight) {
   if (!btn) return;
   if (isLight) {
     btn.textContent = '☀️';
@@ -43,7 +43,7 @@ function updateToggleLabel(btn, isLight) {
     btn.textContent = '🌙';
     btn.title = 'Увімкнути світлу тему';
   }
-}
+}*/
 
 export function initTheme() {
   const saved = getSavedTheme();

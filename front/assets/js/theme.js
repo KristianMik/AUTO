@@ -1,69 +1,54 @@
- 
-
-(function () {
-  const THEME_KEY = 'automind-theme';
-  const lightLink = document.getElementById('lightTheme');  
+function initTheme() {
+  const key = 'automind-theme';
+  const lightLink = document.getElementById('lightTheme');
   const btn = document.getElementById('themeToggle');
 
-  if (!lightLink || !btn) {
-     
-    return;
-  }
+  if (!lightLink || !btn) return;
 
-  function getSavedTheme() {
+  function getTheme() {
     try {
-      return localStorage.getItem(THEME_KEY);
+      return localStorage.getItem(key) || 'dark';
     } catch {
-      return null;
+      return 'dark';
     }
   }
 
-  function saveTheme(theme) {
+  function setTheme(theme) {
     try {
-      localStorage.setItem(THEME_KEY, theme);
+      localStorage.setItem(key, theme);
     } catch {
-       
     }
   }
 
-  function applyTheme(theme) {
+  function apply(theme) {
     const isLight = theme === 'light';
 
-     
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
     lightLink.disabled = !isLight;
 
-     
-    document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
-
-     
-    if (isLight) {
-      btn.textContent = '☀️';
-      btn.title = 'Увімкнути темну тему';
-    } else {
-      btn.textContent = '🌙';
-      btn.title = 'Увімкнути світлу тему';
-    }
+    btn.title = isLight ? 'Увімкнути темну тему' : 'Увімкнути світлу тему';
+    btn.setAttribute(
+      'aria-label',
+      isLight ? 'Увімкнути темну тему' : 'Увімкнути світлу тему'
+    );
   }
 
-   
-  const saved = getSavedTheme();
-  const initial = saved || 'dark';
-  applyTheme(initial);
+  apply(getTheme());
 
-   
   btn.addEventListener('click', () => {
-    const current = lightLink.disabled ? 'dark' : 'light';
+    const current = document.documentElement.getAttribute('data-theme') === 'light'
+      ? 'light'
+      : 'dark';
+
     const next = current === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    saveTheme(next);
+    apply(next);
+    setTheme(next);
   });
-})();
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    highlightActiveNav();
-  });
+  document.addEventListener('DOMContentLoaded', initTheme);
 } else {
   initTheme();
-  highlightActiveNav();
 }

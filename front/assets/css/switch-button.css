@@ -1,96 +1,183 @@
-:root {
-  --switch-track-light: #ffe7a3;
-  --switch-thumb-light: #ffcf3b;
-  --switch-track-dark: #062436;
-  --switch-thumb-dark: #1ea0ff;
-}
+button.theme-switch {
+  --w: 108px;
+  --h: 52px;
+  --pad: 5px;
+  --thumb: 42px;
 
-.theme-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
+  --blue: #1f4fff;
+  --track-dark: #0f172a;
+  --track-light: #f4f4f4;
+
+  --icon-off-dark: #e5e7eb;
+  --icon-off-light: #9ca3af;
+
+  position: relative;
+  display: inline-block;
+  width: var(--w);
+  height: var(--h);
+  min-width: var(--w);
+  min-height: var(--h);
+  margin-left: 12px;
+  padding: 0;
   border: 0;
-  background: none;
+  background: transparent;
   cursor: pointer;
-  font: inherit;
-  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: visible;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
-.theme-switch__text {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.theme-switch__track {
-  position: relative;
-  width: 72px;
-  height: 36px;
-  border-radius: 999px;
-  padding: 4px;
+button.theme-switch,
+button.theme-switch * {
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  background: var(--switch-track-dark);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.35);
-  transition: background .25s ease, box-shadow .25s ease;
 }
 
-.theme-switch__thumb {
+button.theme-switch .theme-switch__track {
   position: relative;
-  width: 28px;
-  height: 28px;
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 999px;
-  background: var(--switch-thumb-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateX(32px); 
-  transition: transform .25s ease, background .25s ease;
+  overflow: hidden;
+  background: var(--track-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.04),
+    inset 0 -1px 0 rgba(0,0,0,.35),
+    0 10px 20px rgba(0,0,0,.18);
 }
 
-.theme-switch__icon {
+html[data-theme="light"] button.theme-switch .theme-switch__track {
+  background: var(--track-light);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(0,0,0,.05),
+    0 10px 20px rgba(0,0,0,.10);
+}
+
+button.theme-switch .theme-switch__thumb {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  transition: opacity .2s ease, transform .2s ease;
+  top: var(--pad);
+  left: calc(var(--w) - var(--thumb) - var(--pad));
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: var(--blue);
+  z-index: 2;
+  box-shadow:
+    0 6px 12px rgba(0,0,0,.22),
+    inset 0 1px 1px rgba(255,255,255,.18);
+  transition: left .24s ease, transform .18s ease;
 }
 
-.theme-switch__icon--sun {
-  opacity: 0;
-  transform: scale(.5) rotate(-20deg);
+html[data-theme="light"] button.theme-switch .theme-switch__thumb {
+  left: var(--pad);
 }
 
-.theme-switch__icon--moon {
+button.theme-switch .theme-switch__bg-icon,
+button.theme-switch .theme-switch__thumb-icon {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  display: block;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+button.theme-switch .theme-switch__bg-icon {
+  z-index: 1;
+}
+
+button.theme-switch .theme-switch__thumb-icon {
+  z-index: 3;
+  transition: left .24s ease, opacity .18s ease;
+}
+
+button.theme-switch .theme-switch__bg-icon svg,
+button.theme-switch .theme-switch__thumb-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button.theme-switch .theme-switch__bg-icon svg {
+  stroke-width: 2;
+}
+
+button.theme-switch .theme-switch__thumb-icon svg {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* DARK by default */
+button.theme-switch .theme-switch__bg-icon--sun {
+  left: 16px;
   opacity: 1;
-  transform: scale(1);
 }
 
-html.theme-light .theme-switch__track {
-  background: var(--switch-track-light);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+button.theme-switch .theme-switch__bg-icon--sun svg {
+  stroke: var(--icon-off-dark);
 }
 
-html.theme-light .theme-switch__thumb {
-  background: var(--switch-thumb-light);
-  transform: translateX(0); 
-}
-
-html.theme-light .theme-switch__icon--sun {
-  opacity: 1;
-  transform: scale(1);
-}
-
-html.theme-light .theme-switch__icon--moon {
+button.theme-switch .theme-switch__bg-icon--moon {
+  right: 16px;
   opacity: 0;
-  transform: scale(.5) rotate(20deg);
 }
 
-.theme-switch:focus-visible {
-  outline: 2px solid var(--primary, #1ea0ff);
-  outline-offset: 3px;
+button.theme-switch .theme-switch__thumb-icon {
+  left: calc(var(--w) - var(--thumb) - var(--pad) + 12px);
+}
+
+button.theme-switch .theme-switch__thumb-icon--sun {
+  opacity: 0;
+}
+
+button.theme-switch .theme-switch__thumb-icon--moon {
+  opacity: 1;
+}
+
+/* LIGHT */
+html[data-theme="light"] button.theme-switch .theme-switch__bg-icon--sun {
+  left: 16px;
+  opacity: 0;
+}
+
+html[data-theme="light"] button.theme-switch .theme-switch__bg-icon--moon {
+  right: 16px;
+  opacity: 1;
+}
+
+html[data-theme="light"] button.theme-switch .theme-switch__bg-icon--moon svg {
+  stroke: var(--icon-off-light);
+}
+
+html[data-theme="light"] button.theme-switch .theme-switch__thumb-icon {
+  left: 17px;
+}
+
+html[data-theme="light"] button.theme-switch .theme-switch__thumb-icon--sun {
+  opacity: 1;
+}
+
+html[data-theme="light"] button.theme-switch .theme-switch__thumb-icon--moon {
+  opacity: 0;
+}
+
+button.theme-switch:hover .theme-switch__thumb {
+  transform: scale(1.03);
+}
+
+button.theme-switch:active .theme-switch__thumb {
+  transform: scale(0.97);
+}
+
+button.theme-switch:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
   border-radius: 999px;
 }

@@ -9,8 +9,20 @@ if (!$u) json_err('Потрібна авторизація', 401);
 
 $uid = (int)$u['id'];
 
-$in = read_json();
-$listingId = (int)($in['listing_id'] ?? 0);
+/**
+ * Підтримка і JSON, і form-urlencoded
+ */
+$in = [];
+$contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+
+if (stripos($contentType, 'application/json') !== false) {
+  $in = read_json();
+  if (!is_array($in)) $in = [];
+} else {
+  $in = $_POST;
+}
+
+$listingId = (int)($in['listing_id'] ?? $in['listingId'] ?? $in['id'] ?? 0);
 if ($listingId <= 0) json_err('Некоректний listing_id', 400);
 
 $price = (float)FEATURE_PRICE_UAH;
@@ -29,7 +41,11 @@ try {
 
   if (!empty($l['featured_until']) && strtotime((string)$l['featured_until']) > time()) {
     $pdo->commit();
-    json_ok(['already'=>true,'listing_id'=>$listingId,'featured_until'=>$l['featured_until']]);
+    json_ok([
+      'already' => true,
+      'listing_id' => $listingId,
+      'featured_until' => $l['featured_until']
+    ]);
   }
 
   $st = $pdo->prepare('SELECT balance_uah FROM users WHERE id=? FOR UPDATE');
@@ -38,20 +54,28 @@ try {
 
   if ($bal < $price) {
     $pdo->rollBack();
-    json_err('Недостатньо коштів', 402, ['balance_uah'=>$bal,'need_uah'=>$price]);
+    json_err('Недостатньо коштів', 402, [
+      'balance_uah' => $bal,
+      'need_uah' => $price
+    ]);
   }
 
   $pdo->prepare('UPDATE users SET balance_uah = balance_uah - ? WHERE id=?')
       ->execute([$price, $uid]);
 
   $pdo->prepare('UPDATE listings
-                 SET is_featured=1,
+                 SET is_featured = 1,
                      featured_until = DATE_ADD(NOW(), INTERVAL ? DAY)
-                 WHERE id=?')
+                 WHERE id = ?')
       ->execute([$days, $listingId]);
 
   $pdo->prepare('INSERT INTO balance_transactions (user_id, amount, reason, meta) VALUES (?,?,?,?)')
-      ->execute([$uid, -$price, 'feature_listing', json_encode(['listing_id'=>$listingId,'days'=>$days], JSON_UNESCAPED_UNICODE)]);
+      ->execute([
+        $uid,
+        -$price,
+        'feature_listing',
+        json_encode(['listing_id' => $listingId, 'days' => $days], JSON_UNESCAPED_UNICODE)
+      ]);
 
   $st = $pdo->prepare('SELECT balance_uah FROM users WHERE id=?');
   $st->execute([$uid]);
@@ -64,13 +88,16 @@ try {
   $pdo->commit();
 
   json_ok([
-    'listing_id'=>$listingId,
-    'paid_uah'=>$price,
-    'balance_uah'=>$newBal,
-    'featured_until'=>$until
+    'listing_id' => $listingId,
+    'paid_uah' => $price,
+    'balance_uah' => $newBal,
+    'featured_until' => $until,
+    'message' => 'Оголошення додано в рекомендовані'
   ]);
 
 } catch (Throwable $e) {
-  $pdo->rollBack();
+  if ($pdo->inTransaction()) {
+    $pdo->rollBack();
+  }
   json_err('DB error: ' . $e->getMessage(), 500);
 }

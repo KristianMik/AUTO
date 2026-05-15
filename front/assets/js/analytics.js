@@ -1,4 +1,4 @@
- assets/js/analytics.js
+console.info('[analytics.js] loaded');
 
 const NEAR_PAGE_SIZE = 5;
 const NEAR_TOP_LIMIT = 15;
@@ -9,6 +9,8 @@ const nearState = {
   userLocation: null
 };
 
+
+const $ = (id) => document.getElementById(id);
 
 function escHtml(s){
   return String(s ?? '')
@@ -21,7 +23,7 @@ function escHtml(s){
 
 function fmtPriceUsd(v){
   const n = Number(v);
-  return Number.isFinite(n) && n > 0 ? ('$' + n.toLocaleString('en-US')) : '—';
+  return Number.isFinite(n) && n > 0 ? ('$ ' + n.toLocaleString('en-US')) : '—';
 }
 
 function fmtKm(v){
@@ -55,7 +57,6 @@ function getListingImage(c){
       if (Array.isArray(parsed) && parsed[0]) return parsed[0];
     } catch {}
   }
-
   return placeholderImgDataUri();
 }
 
@@ -69,11 +70,43 @@ function getMileageKm(c){
 async function loadListingsForAnalytics() {
   const url = 'api/listings/list.php?limit=50&with_total=0&sort=new';
   const res = await fetch(url, { headers: { 'Accept':'application/json' } });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const data = await res.json();
+
+  const text = await res.text();
+  let data = {};
+  try { data = JSON.parse(text); } catch { data = {}; }
+
+  if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
   if (!data.ok) throw new Error(data.error || 'Помилка API оголошень');
+
   return Array.isArray(data.items) ? data.items : [];
 }
+
+async function loadNearestFromApi(limit = NEAR_TOP_LIMIT, coords = null) {
+  const params = new URLSearchParams();
+  params.set('limit', String(limit));
+
+  if (coords && Number.isFinite(Number(coords.lat)) && Number.isFinite(Number(coords.lng))) {
+    params.set('lat', String(coords.lat));
+    params.set('lng', String(coords.lng));
+  }
+
+  const res = await fetch('api/listings/nearest.php?' + params.toString(), {
+    headers: { 'Accept':'application/json' },
+    credentials: 'include'
+  });
+
+  const text = await res.text();
+  let data = {};
+  try { data = JSON.parse(text); } catch { data = {}; }
+
+  if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+
+  const items = Array.isArray(data.items) ? data.items : [];
+  data.items = items.slice(0, NEAR_TOP_LIMIT);
+
+  return data;
+}
+
 
 function buildTop10Avg(modelsSource) {
   const byModel = new Map();
@@ -84,7 +117,7 @@ function buildTop10Avg(modelsSource) {
     const price = Number(c.price_usd);
 
     if (!make || !model) return;
-    if (!price || !Number.isFinite(price) || price <= 0) return;
+    if (!Number.isFinite(price) || price <= 0) return;
 
     const key = `${make} ${model}`;
     const stat = byModel.get(key) || { sum: 0, count: 0 };
@@ -105,14 +138,21 @@ function buildTop10Avg(modelsSource) {
 let avgChartInstance = null;
 
 function renderAvgPriceChart(cars) {
-  const canvas = document.getElementById('avgChart');
-  if (!canvas || typeof Chart === 'undefined') return;
-
-  const top10 = buildTop10Avg(cars);
-
+  const canvas = $('avgChart');
+  if (!canvas) return;
 
   const section = canvas.closest('.section');
   section?.querySelectorAll('.avg-note').forEach(el => el.remove());
+
+  if (typeof Chart === 'undefined') {
+    const p = document.createElement('p');
+    p.className = 'note avg-note';
+    p.textContent = 'Chart.js не завантажився (перевір підключення).';
+    section?.appendChild(p);
+    return;
+  }
+
+  const top10 = buildTop10Avg(cars);
 
   if (avgChartInstance) { avgChartInstance.destroy(); avgChartInstance = null; }
 
@@ -171,9 +211,14 @@ function getCoordsFromListing(c) {
 let analyticsMap = null;
 let markersLayer = null;
 
-function renderMap(cars, userLocation) {
-  const mapEl = document.getElementById('map');
-  if (!mapEl || typeof L === 'undefined') return;
+function ensureMap(){
+  const mapEl = $('map');
+  if (!mapEl) return false;
+
+  if (typeof L === 'undefined') {
+    console.warn('Leaflet не завантажився');
+    return false;
+  }
 
   if (!analyticsMap) {
     analyticsMap = L.map('map', { scrollWheelZoom:false }).setView([49.0,31.0], 6);
@@ -182,16 +227,20 @@ function renderMap(cars, userLocation) {
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(analyticsMap);
 
-
     setTimeout(() => analyticsMap.invalidateSize(), 150);
   }
 
   if (!markersLayer) markersLayer = L.layerGroup().addTo(analyticsMap);
   else markersLayer.clearLayers();
 
+  return true;
+}
+
+function renderMap(cars, userLocation) {
+  if (!ensureMap()) return;
+
   const bounds = [];
 
-   
   const counter = new Map();
   const MAX_PER_RING = 8;
   const BASE_RADIUS_KM = 1.5;
@@ -238,7 +287,7 @@ function renderMap(cars, userLocation) {
   if (bounds.length) analyticsMap.fitBounds(bounds, { padding:[20,20] });
 }
 
- 
+
 function getBrowserLocation({ timeout = 10000 } = {}) {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) return reject(new Error('Ваш браузер не підтримує геолокацію.'));
@@ -256,31 +305,6 @@ function getBrowserLocation({ timeout = 10000 } = {}) {
   });
 }
 
- 
-async function loadNearestFromApi(limit = NEAR_TOP_LIMIT, coords = null) {
-  const params = new URLSearchParams();
-  params.set('limit', String(limit));
-
-  if (coords && Number.isFinite(Number(coords.lat)) && Number.isFinite(Number(coords.lng))) {
-    params.set('lat', String(coords.lat));
-    params.set('lng', String(coords.lng));
-  }
-
-  const res = await fetch('api/listings/nearest.php?' + params.toString(), {
-    headers: { 'Accept':'application/json' },
-    credentials: 'include'
-  });
-
-  let data = {};
-  try { data = await res.json(); } catch { data = {}; }
-  if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
-
-  const items = Array.isArray(data.items) ? data.items : [];
-  data.items = items.slice(0, NEAR_TOP_LIMIT);  
-  return data;
-}
-
- 
 function getNearTotalPages(){
   return Math.max(1, Math.ceil(nearState.cars.length / NEAR_PAGE_SIZE));
 }
@@ -339,14 +363,10 @@ function renderNearestCards(listEl, cars){
   });
 }
 
- 
 function renderPaginationCapsule(rootEl, page, totalPages, onGo){
   rootEl.innerHTML = '';
 
-  if (totalPages <= 1) {
-    rootEl.style.display = 'none';
-    return;
-  }
+  if (totalPages <= 1) { rootEl.style.display = 'none'; return; }
   rootEl.style.display = 'flex';
 
   const addBtn = (label, p, { active=false, disabled=false } = {}) => {
@@ -366,10 +386,8 @@ function renderPaginationCapsule(rootEl, page, totalPages, onGo){
     rootEl.appendChild(s);
   };
 
-   
   addBtn('‹', page - 1, { disabled: page <= 1 });
 
-   
   const show = new Set([1, totalPages, page - 1, page, page + 1]);
   const pages = [...show].filter(p => p >= 1 && p <= totalPages).sort((a,b)=>a-b);
 
@@ -380,13 +398,12 @@ function renderPaginationCapsule(rootEl, page, totalPages, onGo){
     last = p;
   }
 
-   
   addBtn('›', page + 1, { disabled: page >= totalPages });
 }
 
 function renderNearestPage(){
-  const listEl = document.getElementById('nearestList');
-  const pagEl  = document.getElementById('nearestPagination');
+  const listEl = $('nearestList');
+  const pagEl  = $('nearestPagination');
   if (!listEl || !pagEl) return;
 
   const totalPages = getNearTotalPages();
@@ -400,14 +417,12 @@ function renderNearestPage(){
     renderNearestPage();
   });
 
-   
   renderMap(pageCars, nearState.userLocation);
 }
 
- 
 async function handleNearestClick(){
-  const btn   = document.getElementById('nearestBtn');
-  const msgEl = document.getElementById('nearestMsg');
+  const btn   = $('nearestBtn');
+  const msgEl = $('nearestMsg');
 
   if (msgEl) { msgEl.style.display = 'none'; msgEl.textContent = ''; }
 
@@ -434,8 +449,8 @@ async function handleNearestClick(){
     nearState.page = 1;
 
     if (!nearState.cars.length) {
-      document.getElementById('nearestList')?.replaceChildren();
-      const pag = document.getElementById('nearestPagination');
+      $('nearestList')?.replaceChildren();
+      const pag = $('nearestPagination');
       if (pag) pag.style.display = 'none';
       renderMap([], nearState.userLocation);
       return;
@@ -454,13 +469,24 @@ async function handleNearestClick(){
   }
 }
 
- 
+
 (async function initAnalytics(){
+ 
+  const msgEl = $('nearestMsg');
+
   let cars = [];
-  try { cars = await loadListingsForAnalytics(); } catch(e){ console.error(e); }
+  try {
+    cars = await loadListingsForAnalytics();
+  } catch(e) {
+    console.error(e);
+    if (msgEl) {
+      msgEl.textContent = 'Не вдалося завантажити оголошення для аналітики: ' + (e.message || '');
+      msgEl.style.display = 'block';
+    }
+  }
 
   try { renderAvgPriceChart(cars); } catch(e){ console.error(e); }
   try { renderMap(cars, null); } catch(e){ console.error(e); }
 
-  document.getElementById('nearestBtn')?.addEventListener('click', handleNearestClick);
+  $('nearestBtn')?.addEventListener('click', handleNearestClick);
 })();

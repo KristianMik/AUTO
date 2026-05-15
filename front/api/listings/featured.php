@@ -23,7 +23,7 @@ if ($limit < 1)  $limit = 1;
 if ($limit > 30) $limit = 30;
 
 $sql = "SELECT
-          id, title, make, model, year, price_usd, mileage_km, city, image
+          id, title, make, model, year, price_usd, mileage_km, city, image, fuel, transmission
         FROM listings
         WHERE is_featured = 1
           AND featured_until IS NOT NULL

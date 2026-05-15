@@ -1,0 +1,51 @@
+.report-box{
+  margin-top:14px;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--panel);
+}
+
+.report-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.report-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.report-table th,
+.report-table td{
+  padding:10px 12px;
+  border:1px solid var(--border);
+  text-align:left;
+  vertical-align:top;
+}
+
+.report-table th{
+  background:var(--panel-2);
+}
+
+.report-card,
+.report-edit-item{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel-2);
+  margin-top:10px;
+}
+
+.report-category{
+  margin-top:18px;
+  margin-bottom:8px;
+}
+
+.report-edit-grid{
+  display:grid;
+  gap:12px;
+}

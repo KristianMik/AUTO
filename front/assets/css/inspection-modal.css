@@ -1,0 +1,199 @@
+/* ===== MODAL BACKDROP ===== */
+.inspection-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Відкрита */
+.inspection-modal.open {
+  display: flex;
+}
+
+/* ===== MODAL BOX ===== */
+.inspection-modal__box {
+  position: relative;
+
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: var(--panel);
+  color: var(--text);
+
+  border-radius: 18px;
+  border: 1px solid var(--border);
+
+  padding: 22px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* LIGHT THEME */
+html[data-theme="light"] .inspection-modal__box {
+  background: #ffffff;
+}
+
+/* ===== TITLE ===== */
+.inspection-modal__box h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+/* ===== CLOSE BUTTON ===== */
+.inspection-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 12px;
+  border: 1px solid var(--border);
+
+  background: var(--panel-2);
+  color: var(--text);
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.15s;
+}
+
+.inspection-modal__close:hover {
+  background: var(--primary);
+  color: #001018;
+}
+
+/* ===== FORM ===== */
+.inspection-modal .form-row {
+  margin-top: 12px;
+}
+
+/* ===== PACKAGES ===== */
+.inspection-packages {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.inspection-package {
+  padding: 12px;
+
+  border-radius: 14px;
+  border: 1px solid var(--border);
+
+  background: var(--panel-2);
+
+  cursor: pointer;
+
+  transition: 0.15s;
+}
+
+.inspection-package:hover {
+  border-color: var(--primary);
+}
+
+.inspection-package.active {
+  border-color: var(--primary);
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.inspection-package h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.inspection-package p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ===== INSPECTORS ===== */
+.inspection-inspectors {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.inspection-inspector {
+  padding: 12px;
+
+  border-radius: 14px;
+  border: 1px solid var(--border);
+
+  background: var(--panel-2);
+
+  cursor: pointer;
+
+  transition: 0.15s;
+}
+
+.inspection-inspector:hover {
+  border-color: var(--primary);
+}
+
+.inspection-inspector.active {
+  border-color: var(--primary);
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.inspection-inspector h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.inspection-inspector p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ===== BUTTON ===== */
+#createInspectionBtn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* ===== MESSAGE ===== */
+#inspectionMsg {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ===== SCROLL ===== */
+.inspection-modal__box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inspection-modal__box::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .inspection-modal__box {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .inspection-package,
+  .inspection-inspector {
+    padding: 10px;
+  }
+}

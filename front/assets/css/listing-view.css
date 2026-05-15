@@ -431,3 +431,107 @@ body[data-theme="light"] .am-toast .close:hover{
   font-size:13px;
   backdrop-filter: blur(6px);
 }
+
+.value-detail{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.value-headline{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+.value-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+  border:1px solid transparent;
+}
+.value-pill.good{
+  background:rgba(34,197,94,.16);
+  color:#86efac;
+  border-color:rgba(34,197,94,.35);
+}
+.value-pill.info{
+  background:rgba(14,165,233,.16);
+  color:#7dd3fc;
+  border-color:rgba(14,165,233,.35);
+}
+.value-pill.danger{
+  background:rgba(239,68,68,.16);
+  color:#fca5a5;
+  border-color:rgba(239,68,68,.35);
+}
+.value-kv{
+  display:grid;
+  grid-template-columns:max-content 1fr;
+  gap:6px 12px;
+}
+
+.similar-list{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.similar-card{
+  display:flex;
+  gap:12px;
+  align-items:stretch;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  text-decoration:none;
+  color:inherit;
+}
+
+.similar-card:hover{
+  background:rgba(255,255,255,.05);
+}
+
+.similar-thumb-wrap{
+  flex:0 0 150px;
+  width:150px;
+  height:100px;
+  border-radius:10px;
+  overflow:hidden;
+  background:#111;
+}
+
+.similar-thumb{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.similar-body{
+  flex:1 1 auto;
+}
+
+.similar-body h4{
+  margin:0 0 8px;
+  font-size:16px;
+}
+
+@media (max-width: 640px){
+  .similar-card{
+    flex-direction:column;
+  }
+
+  .similar-thumb-wrap{
+    width:100%;
+    height:180px;
+    flex:none;
+  }
+}
+
+#valueScoreAction{
+  width: max-content;
+}

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/css/styles.css"/>
   <link rel="stylesheet" href="assets/css/search.css"/>
   <link rel="stylesheet" href="assets/css/theme-light.css" id="lightTheme" disabled>
+    <link rel="stylesheet" href="assets/css/switch-button.css"/>
 </head>
 <body>
 <header class="header">
@@ -24,7 +25,57 @@
       <a class="btn" href="login.html">Увійти</a>
       <a class="btn primary" href="register.html">Реєстрація</a>
     </nav>
-    <button id="themeToggle" class="btn ghost" type="button" aria-label="Перемкнути тему">🌙</button>
+<button
+  id="themeToggle"
+  class="theme-switch"
+  type="button"
+  aria-label="Перемкнути тему"
+  title="Перемкнути тему"
+>
+  <span class="theme-switch__track">
+    <span class="theme-switch__bg-icon theme-switch__bg-icon--sun" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="5"></line>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="5" y2="12"></line>
+        <line x1="19" y1="12" x2="22" y2="12"></line>
+        <line x1="4.9" y1="4.9" x2="7" y2="7"></line>
+        <line x1="17" y1="17" x2="19.1" y2="19.1"></line>
+        <line x1="4.9" y1="19.1" x2="7" y2="17"></line>
+        <line x1="17" y1="7" x2="19.1" y2="4.9"></line>
+      </svg>
+    </span>
+
+    <span class="theme-switch__bg-icon theme-switch__bg-icon--moon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+      </svg>
+    </span>
+
+    <span class="theme-switch__thumb"></span>
+
+    <span class="theme-switch__thumb-icon theme-switch__thumb-icon--sun" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="5"></line>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="5" y2="12"></line>
+        <line x1="19" y1="12" x2="22" y2="12"></line>
+        <line x1="4.9" y1="4.9" x2="7" y2="7"></line>
+        <line x1="17" y1="17" x2="19.1" y2="19.1"></line>
+        <line x1="4.9" y1="19.1" x2="7" y2="17"></line>
+        <line x1="17" y1="7" x2="19.1" y2="4.9"></line>
+      </svg>
+    </span>
+
+    <span class="theme-switch__thumb-icon theme-switch__thumb-icon--moon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+      </svg>
+    </span>
+  </span>
+</button>
   </div>
 </header>
 

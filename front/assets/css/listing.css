@@ -168,3 +168,52 @@
     max-width:none;
   }
 }
+
+.value-box{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+}
+.value-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.value-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  border:1px solid transparent;
+}
+.value-pill.good{
+  background:rgba(34,197,94,.16);
+  color:#86efac;
+  border-color:rgba(34,197,94,.35);
+}
+.value-pill.info{
+  background:rgba(14,165,233,.16);
+  color:#7dd3fc;
+  border-color:rgba(14,165,233,.35);
+}
+.value-pill.danger{
+  background:rgba(239,68,68,.16);
+  color:#fca5a5;
+  border-color:rgba(239,68,68,.35);
+}
+.value-market{
+  font-size:13px;
+  color:var(--muted);
+}
+.value-note{
+  margin-top:8px;
+  font-size:13px;
+  color:var(--muted);
+}
